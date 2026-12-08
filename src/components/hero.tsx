@@ -112,12 +112,12 @@ function SearchField({
   className?: string;
 }) {
   return (
-    <label className={cn("relative flex min-w-0 flex-1 flex-col px-4 py-1 text-left", className)}>
+    <label className={cn("relative flex min-w-0 flex-1 flex-col px-3 py-1 text-left sm:px-4", className)}>
       <span className="text-[11px] text-muted">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full cursor-pointer appearance-none bg-transparent pr-6 text-[13px] font-medium outline-none"
+        className="h-6 w-full cursor-pointer appearance-none bg-transparent pr-5 text-[13px] font-medium outline-none"
       >
         {options.map(([v, l]) => (
           <option key={v} value={v}>
@@ -125,7 +125,7 @@ function SearchField({
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-4 bottom-2 size-3.5 text-ink" />
+      <ChevronDown className="pointer-events-none absolute right-3 bottom-2.5 size-3.5 text-ink sm:right-4" />
     </label>
   );
 }
@@ -158,7 +158,7 @@ function SearchBar({
         label={<LocalizedText en="Location" th="ทำเล" />}
         value={area}
         onChange={onArea}
-        options={[["", t("All of Bangkok", "ทั่วกรุงเทพฯ")], ...AREAS.map((a): [string, string] => [a, t(a, AREA_LABELS_TH[a] ?? a)])]}
+        options={[["", t("All areas", "ทุกทำเล")], ...AREAS.map((a): [string, string] => [a, t(a, AREA_LABELS_TH[a] ?? a)])]}
       />
       <span className="h-8 w-px bg-line" />
       <SearchField
@@ -640,7 +640,7 @@ export function Hero() {
           </div>
         )}
 
-        <a href="https://www.openstreetmap.org/copyright" className="absolute right-3 bottom-1.5 z-20 rounded-sm bg-white/90 px-1 text-[10px] text-muted hover:underline">
+        <a href="https://www.openstreetmap.org/copyright" className="absolute right-3 bottom-1 z-20 inline-flex min-h-6 items-center rounded-sm bg-white/90 px-1.5 text-[10px] text-muted hover:underline">
           © OpenStreetMap
         </a>
       </div>

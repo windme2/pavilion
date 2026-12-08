@@ -51,7 +51,7 @@ export function Features() {
             </p>
             <Link
               href="/properties"
-              className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
+              className="mt-5 inline-flex min-h-6 items-center gap-2 text-[13px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
             >
               <LocalizedText en="Browse properties" th="ดูทรัพย์ที่เปิดให้ลงทุน" /> <ArrowRight className="size-4" />
             </Link>

@@ -380,7 +380,7 @@ export function SiteHeader({ active = "home" }: { active?: Page }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "relative py-1 text-[13px] whitespace-nowrap transition-colors after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100",
+                  "relative min-w-6 py-1 text-center text-[13px] whitespace-nowrap transition-colors after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100",
                   current ? "font-medium text-ink" : "text-muted hover:text-ink",
                 )}
               >

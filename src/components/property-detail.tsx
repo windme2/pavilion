@@ -213,7 +213,7 @@ function LocationMap({ p }: { p: Property }) {
         <MapPin className="size-4" />
       </span>
       <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[12px] font-medium shadow-sm">{p.location}</span>
-      <a href="https://www.openstreetmap.org/copyright" className="absolute right-2 bottom-1.5 rounded-sm bg-white/90 px-1 text-[10px] text-muted hover:underline">
+      <a href="https://www.openstreetmap.org/copyright" className="absolute right-2 bottom-1 inline-flex min-h-6 items-center rounded-sm bg-white/90 px-1.5 text-[10px] text-muted hover:underline">
         © OpenStreetMap
       </a>
     </div>
@@ -255,7 +255,7 @@ function ReturnsCalculator({ p }: { p: Property }) {
         value={amount}
         onChange={(e) => setAmount(+e.target.value)}
         aria-label={t("Investment amount", "จำนวนเงินลงทุน")}
-        className="mt-3 w-full accent-ink"
+        className="mt-3 h-7 w-full accent-ink"
       />
       <div className="mt-5 flex h-36 items-end gap-2" aria-hidden>
         {rows.map((r) => (
@@ -306,9 +306,9 @@ export function PropertyDetail({ id }: { id: string }) {
     <>
       <div className="mx-auto max-w-[1200px] px-4 pt-5 pb-12 sm:px-6 sm:pt-6 sm:pb-16">
         <nav className="flex flex-wrap items-center gap-1.5 text-[12px] text-muted" aria-label={t("Breadcrumb", "เส้นทางหน้าเว็บ")}>
-          <Link href="/properties" className="hover:text-ink">{t("Properties", "รายการทรัพย์")}</Link>
+          <Link href="/properties" className="inline-flex min-h-6 items-center hover:text-ink">{t("Properties", "รายการทรัพย์")}</Link>
           <ChevronRight className="size-3" />
-          <Link href={`/properties?area=${encodeURIComponent(p.area)}`} className="hover:text-ink">{area}</Link>
+          <Link href={`/properties?area=${encodeURIComponent(p.area)}`} className="inline-flex min-h-6 items-center hover:text-ink">{area}</Link>
           <ChevronRight className="size-3" />
           <span className="text-ink">{p.title}</span>
         </nav>

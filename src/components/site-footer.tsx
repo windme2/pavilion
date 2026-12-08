@@ -86,7 +86,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2.5">
                 {g.links.map(([en, th, href]) => (
                   <li key={href}>
-                    <Link href={href} className="text-[13px] text-muted transition-colors hover:text-ink">
+                    <Link href={href} className="inline-flex min-h-6 items-center text-[13px] text-muted transition-colors hover:text-ink">
                       <LocalizedText en={en} th={th} />
                     </Link>
                   </li>

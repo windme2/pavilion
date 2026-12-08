@@ -148,12 +148,12 @@ function Planner({ initial, standalone }: { initial: IncomePlan; standalone: boo
                   setPlan((current) => ({ ...current, goal: nextGoal, allocations: allocatePlan(nextGoal) }));
                 }}
                 aria-label={t("Target monthly rental income", "เป้าหมายค่าเช่าต่อเดือน")}
-                className="mt-5 w-full accent-ink"
+                className="mt-5 h-7 w-full accent-ink"
               />
               <div className="mt-1 grid grid-cols-3 gap-1 text-[11px] text-muted [&>span:last-child]:text-right [&>span:nth-child(2)]:text-center">
-                <span><Money amount={GOAL.min} /><LocalizedText en="/mo" th="/เดือน" /></span>
-                <span><Money amount={GOAL.max / 2} /><LocalizedText en="/mo" th="/เดือน" /></span>
-                <span><Money amount={GOAL.max} /><LocalizedText en="/mo" th="/เดือน" /></span>
+                <span className="whitespace-nowrap"><Money amount={GOAL.min} />{t("/mo", "/เดือน")}</span>
+                <span className="whitespace-nowrap"><Money amount={GOAL.max / 2} />{t("/mo", "/เดือน")}</span>
+                <span className="whitespace-nowrap"><Money amount={GOAL.max} />{t("/mo", "/เดือน")}</span>
               </div>
             </div>
 
@@ -175,8 +175,8 @@ function Planner({ initial, standalone }: { initial: IncomePlan; standalone: boo
                           <Image src={p.images[0]} alt={p.title} fill sizes="48px" className="object-cover" />
                         </span>
                         <span className="min-w-0">
-                          <span className="flex items-center gap-1.5 text-[13px] font-semibold">
-                            <span className="truncate">{p.title}</span>
+                          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] font-semibold min-[480px]:flex-nowrap">
+                            <span className="min-[480px]:truncate">{p.title}</span>
                             {role && (
                               <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-muted ring-1 ring-line">
                                 {t(role[0], role[1])}
@@ -208,7 +208,7 @@ function Planner({ initial, standalone }: { initial: IncomePlan; standalone: boo
               </ul>
               <div className="mt-5 flex items-center justify-between gap-3">
                 <ShareLink href={incomePlanHref(plan)} label={t("Copy plan link", "คัดลอกลิงก์แผน")} />
-                <Link href="/properties" className="text-[12px] font-medium text-muted underline-offset-4 hover:text-ink hover:underline">
+                <Link href="/properties" className="inline-flex min-h-6 items-center text-right text-[12px] font-medium text-muted underline-offset-4 hover:text-ink hover:underline">
                   <LocalizedText en="Browse all properties →" th="ดูทรัพย์ทั้งหมด →" />
                 </Link>
               </div>

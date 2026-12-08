@@ -23,7 +23,7 @@ export function ShareLink({ href, label }: { href: string; label: string }) {
             setResult({ href, url, copied: false });
           }
         }}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-canvas"
+        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-canvas whitespace-nowrap"
       >
         <Link2 className="size-4" /> {label}
       </button>

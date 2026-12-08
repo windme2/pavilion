@@ -42,23 +42,25 @@ export function PropertiesSection() {
               />
             </p>
           </div>
-          <div className="flex flex-wrap gap-1 rounded-full bg-white p-1 ring-1 ring-line">
-            {tabs.map((item) => (
-              <button
-                key={item}
-                onClick={() => setTab(item)}
-                className={cn(
-                  "rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors",
-                  tab === item ? "bg-ink text-white" : "text-muted hover:text-ink",
-                )}
-              >
-                {item === "All" ? (
-                  <LocalizedText en="All" th="ทั้งหมด" />
-                ) : (
-                  <LocalizedText en={item} th={PROPERTY_TYPE_LABELS_TH[item] ?? item} />
-                )}
-              </button>
-            ))}
+          <div className="no-scrollbar -mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
+            <div className="flex w-max gap-1 rounded-full bg-white p-1 ring-1 ring-line">
+              {tabs.map((item) => (
+                <button
+                  key={item}
+                  onClick={() => setTab(item)}
+                  className={cn(
+                    "min-h-9 shrink-0 rounded-full px-4 text-[12px] font-medium whitespace-nowrap transition-colors",
+                    tab === item ? "bg-ink text-white" : "text-muted hover:text-ink",
+                  )}
+                >
+                  {item === "All" ? (
+                    <LocalizedText en="All" th="ทั้งหมด" />
+                  ) : (
+                    <LocalizedText en={item} th={PROPERTY_TYPE_LABELS_TH[item] ?? item} />
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -68,10 +70,10 @@ export function PropertiesSection() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <div className="mx-auto mt-10 flex max-w-[360px] flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link
             href={tab === "All" ? "/properties" : `/properties?type=${encodeURIComponent(tab)}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-6 py-3 text-[13px] font-medium text-white transition-colors hover:bg-black"
+            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full text-center bg-ink px-6 text-[13px] font-medium text-white transition-colors hover:bg-black"
           >
             <LocalizedText
               en={`Explore all ${properties.length} properties`}
@@ -81,7 +83,7 @@ export function PropertiesSection() {
           </Link>
           <Link
             href="/planner"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 text-[13px] font-medium ring-1 ring-line transition-colors hover:bg-cream"
+            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full text-center bg-white px-6 text-[13px] font-medium ring-1 ring-line transition-colors hover:bg-cream"
           >
             <LocalizedText en="Try income planner" th="ลองวางแผนรายได้ต่อเดือน" />
           </Link>

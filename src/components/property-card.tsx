@@ -53,14 +53,17 @@ export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void 
             </button>
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-2 flex justify-center gap-1">
+        <div className="absolute inset-x-0 bottom-0.5 flex justify-center">
           {p.images.map((src, i) => (
             <button
               key={src}
               aria-label={`Photo ${i + 1}`}
+              aria-pressed={i === slide}
               onClick={() => setSlide(i)}
-              className={cn("h-1.5 rounded-full bg-white transition-all", i === slide ? "w-4" : "w-1.5 opacity-60")}
-            />
+              className="grid h-6 min-w-6 place-items-center px-0.5"
+            >
+              <span className={cn("h-1.5 rounded-full bg-white transition-all", i === slide ? "w-4" : "w-1.5 opacity-60")} />
+            </button>
           ))}
         </div>
       </div>

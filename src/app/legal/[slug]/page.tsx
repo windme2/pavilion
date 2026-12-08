@@ -91,7 +91,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
     <div className="min-h-screen bg-white">
       <SiteHeader />
       <main className="mx-auto max-w-[820px] px-6 py-14">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-[13px] text-muted hover:text-ink">
+        <Link href="/" className="inline-flex min-h-6 items-center gap-1.5 text-[13px] text-muted hover:text-ink">
           <ArrowLeft className="size-3.5" /> Back to home
         </Link>
 
