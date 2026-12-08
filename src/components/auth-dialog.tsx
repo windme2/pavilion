@@ -66,7 +66,12 @@ export function AuthDialog({
   };
 
   return (
-    <Modal open onClose={onClose} label={isLogin ? loginLabel : signupLabel}>
+    <Modal
+      open
+      onClose={onClose}
+      label={isLogin ? loginLabel : signupLabel}
+      className="max-sm:max-h-[85svh] max-sm:motion-safe:animate-[auth-sheet-in_.22s_ease-out]"
+    >
       <LogoMark className="size-4.5" />
       <h2 className="mt-4 pr-8 text-[24px] font-medium tracking-[-0.03em]">
         {isLogin ? t("Welcome back", "ยินดีต้อนรับกลับ") : signupLabel}

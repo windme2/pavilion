@@ -25,7 +25,7 @@ Pavilion lets you own a slice of a Bangkok home from ฿10,000 and collect your 
 - The income planner works backwards from the rent you want each month to the capital needed, splits it across three properties and lets you test changes in occupancy and rent. Plans can be shared by link.
 - A demo e-KYC and risk profile, notifications in the header, an FAQ, a how-it-works page and terms, privacy and risk disclosure pages.
 - English and Thai throughout, with prices in US dollars in English and in baht in Thai. Headline figures count up to the new amount when the language changes, and the language is remembered between visits.
-- On phones, dialogs open as bottom sheets.
+- On phones, dialogs open as bottom sheets with scrollable content.
 
 ![Income planner](docs/planner.jpg)
 

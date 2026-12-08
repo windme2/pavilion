@@ -47,11 +47,11 @@ export function Modal({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className="fixed inset-0 m-0 size-full max-h-none max-w-none items-end justify-center overflow-hidden bg-transparent text-ink open:flex backdrop:bg-black/45 backdrop:backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 m-0 size-full max-h-none max-w-none items-end justify-center overflow-clip bg-transparent text-ink open:flex backdrop:bg-black/45 backdrop:backdrop-blur-[2px] sm:items-center sm:p-4"
     >
       <div
         className={cn(
-          "relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[24px] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl motion-safe:animate-[sheet-in_.3s_cubic-bezier(.2,1,.4,1)] sm:max-w-[440px] sm:rounded-[24px] sm:p-7",
+          "relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[24px] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-h-[92dvh] sm:max-w-[440px] sm:rounded-[24px] sm:p-7 sm:motion-safe:animate-[sheet-in_.3s_cubic-bezier(.2,1,.4,1)]",
           className,
         )}
       >
