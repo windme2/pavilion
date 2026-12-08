@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type TouchList } from "react";
 import { ChevronDown, Layers, List, Map as MapIcon, Minus, Plus, Search, Star, TrendingUp, X } from "lucide-react";
 import { AREA_LABELS_TH, AREAS, BUDGETS, clusters, MAP_CENTER, MAP_ZOOM, properties, PROPERTY_TYPE_LABELS_TH, PROPERTY_TYPES, toTile } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
@@ -243,6 +243,9 @@ function MarketPulse() {
   );
 }
 
+const clampZoom = (z: number) => Math.min(1.6, Math.max(0.7, +z.toFixed(2)));
+const touchDistance = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
 export function Hero() {
   const { t, money } = useLang();
   const { user } = useStore();
@@ -255,6 +258,7 @@ export function Hero() {
   const [budget, setBudget] = useState("");
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const pinch = useRef<{ dist: number; zoom: number } | null>(null);
   const [layout, setLayout] = useState<Layout>({ stageW: 1200, stageH: 560, ax: 720, ay: 820, ready: false });
 
   const hasFilter = Boolean(area || type || budget);
@@ -432,8 +436,19 @@ export function Hero() {
       <div
         id="map"
         ref={stageRef}
-        className="relative mx-auto mt-4 h-[560px] max-w-[1400px]"
+        className="relative mx-auto mt-4 h-[560px] max-w-[1400px] touch-pan-x touch-pan-y"
         onClick={(e) => e.target === e.currentTarget && setActiveId(null)}
+        onTouchStart={(e) => {
+          if (e.touches.length === 2) pinch.current = { dist: touchDistance(e.touches), zoom };
+        }}
+        onTouchMove={(e) => {
+          if (e.touches.length !== 2 || !pinch.current) return;
+          const next = pinch.current.zoom * (touchDistance(e.touches) / pinch.current.dist);
+          setZoom(clampZoom(next));
+        }}
+        onTouchEnd={(e) => {
+          if (e.touches.length < 2) pinch.current = null;
+        }}
       >
         {hasFilter && (
           <div className="absolute top-4 left-4 z-40 flex flex-col items-start gap-2">
@@ -466,12 +481,12 @@ export function Hero() {
           </div>
           {view === "map" && (
             <>
-              <div className="hidden flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line sm:flex">
-                <button aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))} className="grid size-8 place-items-center hover:bg-canvas">
+              <div className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
+                <button aria-label="Zoom in" onClick={() => setZoom((z) => clampZoom(z + 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
                   <Plus className="size-3.5" />
                 </button>
                 <span className="h-px bg-line" />
-                <button aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.7, +(z - 0.15).toFixed(2)))} className="grid size-8 place-items-center hover:bg-canvas">
+                <button aria-label="Zoom out" onClick={() => setZoom((z) => clampZoom(z - 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
                   <Minus className="size-3.5" />
                 </button>
               </div>
