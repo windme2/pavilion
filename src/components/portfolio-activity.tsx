@@ -5,7 +5,7 @@ import { ArrowDownLeft, ArrowUpRight, Building2, Download, PiggyBank, Plus } fro
 import { getProperty } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import type { Txn, TxnType } from "@/lib/store";
-import { baht, cn, formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 
 const TXN: Record<TxnType, { label: [string, string]; sign: 1 | -1; icon: typeof Plus; tone: string }> = {
   deposit: { label: ["Top-up", "เติมเงิน"], sign: 1, icon: Plus, tone: "bg-canvas text-ink" },
@@ -18,7 +18,7 @@ const TXN: Record<TxnType, { label: [string, string]; sign: 1 | -1; icon: typeof
 const PAGE_SIZE = 10;
 
 export function PortfolioActivity({ transactions, locale }: { transactions: Txn[]; locale: string }) {
-  const { t } = useLang();
+  const { t, money } = useLang();
   const [filter, setFilter] = useState<TxnType | "all">("all");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const matching = transactions.filter((item) => filter === "all" || item.type === filter);
@@ -91,7 +91,7 @@ export function PortfolioActivity({ transactions, locale }: { transactions: Txn[
                 </p>
               </div>
               <span className={cn("shrink-0 text-[13px] font-semibold", meta.sign > 0 ? "text-gain" : "text-ink")}>
-                {meta.sign > 0 ? "+" : "−"}{baht(txn.amount)}
+                {meta.sign > 0 ? "+" : "−"}{money(txn.amount)}
               </span>
             </li>
           );

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { actions, useStore, type RiskLevel } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { cn, usd } from "@/lib/utils";
 import { useUi } from "./app-provider";
 import { Field, inputCls, Modal } from "./modal";
 
@@ -13,14 +13,14 @@ const RISK_LEVELS: { id: RiskLevel; en: string; th: string; limitEn: string; lim
     id: "Moderate",
     en: "Moderate",
     th: "เสี่ยงปานกลาง (Moderate)",
-    limitEn: "Up to ฿500,000 per property",
+    limitEn: `Up to ${usd(500_000)} per property`,
     limitTh: "ลงทุนสูงสุด ฿500,000 ต่อทรัพย์",
   },
   {
     id: "Balanced",
     en: "Balanced",
     th: "สมดุล (Balanced)",
-    limitEn: "Up to ฿2,000,000 per property",
+    limitEn: `Up to ${usd(2_000_000)} per property`,
     limitTh: "ลงทุนสูงสุด ฿2,000,000 ต่อทรัพย์",
   },
   {

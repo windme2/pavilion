@@ -1,6 +1,9 @@
 import { getProperty } from "./data";
 
-export const GOAL = { min: 5_000, max: 100_000, step: 5_000, initial: 15_000 };
+/** Monthly goal in baht. ฿3,500 is $100, so every step is a round figure in both currencies. */
+export const GOAL = { min: 3_500, max: 105_000, step: 3_500, initial: 14_000 };
+/** Suggested amounts round up to ฿17,500 ($500). */
+const ALLOCATION_STEP = 17_500;
 export const OCCUPANCY_CHANGE = { min: -50, max: 20, step: 1, initial: 0 };
 export const RENT_CHANGE = { min: -50, max: 50, step: 1, initial: 0 };
 
@@ -24,7 +27,7 @@ export function allocatePlan(goal: number) {
   const capital = (goal * 12 * 100) / blendedYield;
   return picks.map(({ property, weight }) => ({
     id: property.id,
-    amount: Math.max(property.minInvest, Math.ceil((capital * weight) / 10_000) * 10_000),
+    amount: Math.max(property.minInvest, Math.ceil((capital * weight) / ALLOCATION_STEP) * ALLOCATION_STEP),
   }));
 }
 

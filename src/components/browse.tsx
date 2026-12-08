@@ -120,7 +120,7 @@ export function Browse() {
   const list = useMemo(() => {
     const b = BUDGETS.find((x) => x.id === budget);
     const query = q.toLowerCase().trim();
-    const criteria = parse(query);
+    const criteria = parse(query, isTh ? "THB" : "USD");
     const out = properties.filter(
       (p) =>
         (!query || matchesQuery(p, query, criteria)) &&
@@ -139,7 +139,7 @@ export function Browse() {
       new: (a, b) => Number(!!b.isNew) - Number(!!a.isNew) || b.built - a.built,
     };
     return out.sort(by[sort] ?? by.recommended);
-  }, [q, area, type, budget, minYield, sort, savedOnly, s]);
+  }, [q, area, type, budget, minYield, sort, savedOnly, s, isTh]);
 
   const selectedFilters = [area, type, budget, minYield].filter(Boolean).length;
   const active = selectedFilters + Number(!!q) + Number(savedOnly);

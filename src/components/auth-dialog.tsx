@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { actions } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { cn, usd } from "@/lib/utils";
 import { Field, inputCls, Modal } from "./modal";
 import { LogoMark } from "./logo";
 
@@ -74,7 +74,7 @@ export function AuthDialog({
       <p className="mt-1.5 text-[13px] text-muted">
         {isLogin
           ? t("Use the same email on this browser to return to your portfolio.", "ใช้อีเมลเดิมในเบราว์เซอร์นี้เพื่อกลับไปยังพอร์ตของคุณ")
-          : t("Start with ฿500,000 in simulated funds.", "เริ่มต้นด้วยเงินทดลอง ฿500,000")}
+          : t(`Start with ${usd(500_000)} in simulated funds.`, "เริ่มต้นด้วยเงินทดลอง ฿500,000")}
       </p>
 
       <div className="mt-5 grid grid-cols-2 rounded-full bg-canvas p-1 text-[13px] font-medium">

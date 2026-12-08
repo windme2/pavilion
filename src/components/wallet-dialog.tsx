@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, Building2, CheckCircle2, Loader2, QrCode, Wallet } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { actions, DemoError, useStore } from "@/lib/store";
-import { baht, cn } from "@/lib/utils";
+import { cn, formatCurrency, THB_PER_USD } from "@/lib/utils";
 import { useUi } from "./app-provider";
 import { Field, inputCls, Modal } from "./modal";
 import { Money } from "./money";
@@ -59,20 +59,24 @@ function PromptPayQr({ amount }: { amount: number }) {
 
 export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "withdraw"; email: string; onClose: () => void }) {
   const { wallet } = useStore();
-  const { t } = useLang();
+  const { t, money, isTh } = useLang();
   const { toast } = useUi();
   const withdrawing = kind === "withdraw";
-  const [input, setInput] = useState(String(withdrawing ? Math.min(10_000, wallet) : 100_000));
+  // Amounts are kept in baht. In English the field takes whole dollars (multiples of ฿35);
+  // PromptPay still moves baht, which the QR card shows alongside.
+  const rate = isTh ? 1 : THB_PER_USD;
+  const [amount, setAmount] = useState(() =>
+    withdrawing ? Math.min(isTh ? 10_000 : 300 * THB_PER_USD, wallet) : isTh ? 100_000 : 3_000 * THB_PER_USD,
+  );
   const [bankId, setBankId] = useState<(typeof BANKS)[number]["id"]>("kbank");
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<DemoError | null>(null);
 
-  const amount = input ? Number(input) : 0;
   const after = withdrawing ? wallet - amount : wallet + amount;
   const valid = Number.isSafeInteger(amount) && amount > 0 && Number.isSafeInteger(after);
   const problem = !valid
-    ? t("Enter a whole amount greater than zero within the available limit.", "กรุณากรอกจำนวนเต็มมากกว่า 0 บาทภายในวงเงิน")
+    ? t("Enter a whole number of dollars greater than zero within the available limit.", "กรุณากรอกจำนวนเต็มมากกว่า 0 บาทภายในวงเงิน")
     : after < 0
       ? t("The amount exceeds your wallet balance.", "จำนวนเงินเกินยอดคงเหลือในกระเป๋า")
       : null;
@@ -81,15 +85,18 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
     ? t("Withdraw to bank account", "ถอนเงินเข้าบัญชีธนาคาร")
     : t("Top up via PromptPay QR", "เติมเงินผ่าน PromptPay QR");
 
-  const presets = (withdrawing ? [1_000, 5_000, 10_000] : [25_000, 50_000, 100_000, 250_000])
-    .filter((value) => !withdrawing || value < wallet);
+  const presets = (
+    isTh
+      ? withdrawing ? [1_000, 5_000, 10_000] : [25_000, 50_000, 100_000, 250_000]
+      : (withdrawing ? [50, 100, 300] : [500, 1_000, 3_000, 7_500]).map((dollars) => dollars * rate)
+  ).filter((value) => !withdrawing || value < wallet);
   if (withdrawing && wallet > 0) presets.push(wallet);
 
   const selectedBank = BANKS.find((b) => b.id === bankId) ?? BANKS[0];
   const refCode = `PVL-${String(amount || 0).slice(0, 4).padStart(4, "0")}`;
 
-  const updateAmount = (next: string) => {
-    setInput(next);
+  const updateAmount = (next: number) => {
+    setAmount(next);
     setError(null);
   };
 
@@ -118,8 +125,8 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
               onClose();
               toast(
                 withdrawing
-                  ? t(`Withdrew ${baht(amount)} to ${selectedBank.en}`, `ถอนเงิน ${baht(amount)} เข้า${selectedBank.th}แล้ว`)
-                  : t(`PromptPay deposit of ${baht(amount)} confirmed`, `ยืนยันเติมเงิน PromptPay ${baht(amount)} เรียบร้อยแล้ว`),
+                  ? t(`Withdrew ${money(amount)} to ${selectedBank.en}`, `ถอนเงิน ${money(amount)} เข้า${selectedBank.th}แล้ว`)
+                  : t(`PromptPay deposit of ${money(amount)} confirmed`, `ยืนยันเติมเงิน PromptPay ${money(amount)} เรียบร้อยแล้ว`),
               );
             } catch (cause) {
               setBusy(false);
@@ -130,17 +137,20 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
         }}
       >
         <Field
-          label={t("Amount in baht (THB)", "จำนวนเงิน (บาท)")}
+          label={t("Amount in US dollars (USD)", "จำนวนเงิน (บาท)")}
           error={(submitted ? problem : null) ?? (error ? t(error.message, error.thai) : null)}
         >
           <input
             className={inputCls}
             type="text"
             inputMode="numeric"
-            value={input}
+            value={amount ? String(Math.round(amount / rate)) : ""}
             onChange={(event) => {
               const value = event.target.value.replace(/[,\s]/g, "");
-              if (/^\d*$/.test(value)) updateAmount(value);
+              if (!/^\d*$/.test(value)) return;
+              const next = Number(value) * rate;
+              // Typing the rounded full balance in dollars withdraws the exact balance.
+              updateAmount(withdrawing && next > wallet && Math.round(wallet / rate) === Number(value) ? wallet : next);
             }}
           />
         </Field>
@@ -151,13 +161,13 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
               key={value}
               type="button"
               aria-pressed={value === amount}
-              onClick={() => updateAmount(String(value))}
+              onClick={() => updateAmount(value)}
               className={cn(
                 "min-h-9 rounded-full px-3 text-[12px] font-medium ring-1 transition-colors",
                 value === amount ? "bg-ink text-white ring-ink" : "bg-white ring-line hover:bg-canvas",
               )}
             >
-              {withdrawing && value === wallet ? t("Full balance", "เต็มยอด") : baht(value)}
+              {withdrawing && value === wallet ? t("Full balance", "เต็มยอด") : money(value)}
             </button>
           ))}
         </div>
@@ -177,9 +187,8 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
                 <p className="text-[11px] text-muted">{t("Recipient", "ผู้รับเงิน")}</p>
                 <p className="text-[13px] font-semibold">Pavilion Escrow Trust Co., Ltd.</p>
                 <p className="mt-2 text-[11px] text-muted">{t("Amount due", "ยอดโอน")}</p>
-                <p className="text-[20px] font-semibold text-gain">
-                  <Money amount={amount} />
-                </p>
+                <p className="text-[20px] font-semibold text-gain">{money(amount)}</p>
+                {!isTh && <p className="text-[11px] text-muted">{formatCurrency(amount, "THB")} by PromptPay</p>}
                 <p className="mt-1.5 flex items-center justify-center gap-1 text-[11px] text-muted sm:justify-start">
                   <CheckCircle2 className="size-3.5 text-gain" /> Ref: {refCode}
                 </p>

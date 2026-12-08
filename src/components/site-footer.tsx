@@ -5,6 +5,7 @@ import { useLang } from "@/lib/i18n";
 import { LocalizedText } from "./localized-text";
 import { useUi } from "./app-provider";
 import { Logo } from "./logo";
+import { usd } from "@/lib/utils";
 
 export function SiteFooter() {
   const { t } = useLang();
@@ -55,7 +56,7 @@ export function SiteFooter() {
           <Logo />
           <p className="mt-4 max-w-[300px] text-[13px] leading-relaxed text-muted">
             <LocalizedText
-              en="Fractional real estate investing for everyone. Own a piece of high-yield property in Thailand from ฿10,000."
+              en={`Fractional real estate investing for everyone. Own a piece of high-yield property in Thailand from ${usd(10_000)}.`}
               th="ลงทุนอสังหาริมทรัพย์แบบแบ่งส่วนสำหรับทุกคน เป็นเจ้าของร่วมทรัพย์ทำเลทองในไทย เริ่มต้นเพียง ฿10,000"
             />
           </p>

@@ -151,9 +151,9 @@ function Planner({ initial, standalone }: { initial: IncomePlan; standalone: boo
                 className="mt-5 w-full accent-ink"
               />
               <div className="mt-1 grid grid-cols-3 gap-1 text-[11px] text-muted [&>span:last-child]:text-right [&>span:nth-child(2)]:text-center">
-                <span><Money amount={5_000} /><LocalizedText en="/mo" th="/เดือน" /></span>
-                <span><Money amount={50_000} /><LocalizedText en="/mo" th="/เดือน" /></span>
-                <span><Money amount={100_000} /><LocalizedText en="/mo" th="/เดือน" /></span>
+                <span><Money amount={GOAL.min} /><LocalizedText en="/mo" th="/เดือน" /></span>
+                <span><Money amount={GOAL.max / 2} /><LocalizedText en="/mo" th="/เดือน" /></span>
+                <span><Money amount={GOAL.max} /><LocalizedText en="/mo" th="/เดือน" /></span>
               </div>
             </div>
 

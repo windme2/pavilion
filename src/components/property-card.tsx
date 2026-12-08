@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { Bath, BedDouble, Heart, MapPin, Maximize, Star, Users, X } from "lucide-react";
 import type { Property } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 import { live, useStore } from "@/lib/store";
-import { baht, bahtShort, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useUi } from "./app-provider";
 
 export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void }) {
   const [slide, setSlide] = useState(0);
   const s = useStore();
+  const { money } = useLang();
   const { toggleSave, openInvest } = useUi();
   const l = live(p, s);
   const liked = s.saved.includes(p.id);
@@ -92,12 +94,12 @@ export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void 
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-black/10">
             <div className="h-full origin-left animate-[grow_.8s_ease-out] rounded-full bg-ink" style={{ width: `${l.funded}%` }} />
           </div>
-          <p className="mt-1.5 text-[10px] text-muted">Min. investment <span className="font-medium text-ink">{baht(p.minInvest)}</span></p>
+          <p className="mt-1.5 text-[10px] text-muted">Min. investment <span className="font-medium text-ink">{money(p.minInvest)}</span></p>
         </div>
 
         <div className="mt-3 flex items-center justify-between">
           <p className="text-[15px] font-semibold">
-            {bahtShort(p.price)} <span className="text-[11px] font-medium text-gain">({p.yield}%)</span>
+            {money(p.price, { short: true })} <span className="text-[11px] font-medium text-gain">({p.yield}%)</span>
           </p>
           <button
             onClick={() => openInvest(p.id)}

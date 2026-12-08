@@ -7,7 +7,7 @@ import { ChevronDown, Layers, List, Map as MapIcon, Minus, Plus, Search, Star, T
 import { AREA_LABELS_TH, AREAS, BUDGETS, clusters, MAP_CENTER, MAP_ZOOM, properties, PROPERTY_TYPE_LABELS_TH, PROPERTY_TYPES, toTile } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
-import { bahtShort, cn } from "@/lib/utils";
+import { cn, usd } from "@/lib/utils";
 import { DemoLauncher } from "./demo-launcher";
 import { LocalizedText } from "./localized-text";
 import { PropertyCard } from "./property-card";
@@ -23,10 +23,10 @@ const CARD_H = 368;
 const headlineHouses = ["/images/house-8.jpg", "/images/house-1.jpg", "/images/house-6.jpg", "/images/house-2.jpg"];
 
 const activity = [
-  { name: "Ploy", amount: "฿25,000", property: "Thonglor Garden Villa", avatar: "/images/avatar-6.jpg" },
-  { name: "Krit", amount: "฿10,000", property: "Sathorn Sky Residence", avatar: "/images/avatar-2.jpg" },
-  { name: "Mint", amount: "฿50,000", property: "Chao Phraya Riverside Estate", avatar: "/images/avatar-7.jpg" },
-  { name: "Ton", amount: "฿15,000", property: "Ari Courtyard House", avatar: "/images/avatar-3.jpg" },
+  { name: "Ploy", amount: 25_000, property: "Thonglor Garden Villa", avatar: "/images/avatar-6.jpg" },
+  { name: "Krit", amount: 10_000, property: "Sathorn Sky Residence", avatar: "/images/avatar-2.jpg" },
+  { name: "Mint", amount: 50_000, property: "Chao Phraya Riverside Estate", avatar: "/images/avatar-7.jpg" },
+  { name: "Ton", amount: 15_000, property: "Ari Courtyard House", avatar: "/images/avatar-3.jpg" },
 ];
 
 type Layout = { stageW: number; stageH: number; ax: number; ay: number; ready: boolean };
@@ -188,6 +188,7 @@ function SearchBar({
 }
 
 function LiveActivity() {
+  const { money } = useLang();
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI((v) => (v + 1) % activity.length), 3800);
@@ -204,7 +205,7 @@ function LiveActivity() {
         <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-gain ring-2 ring-white" />
       </span>
       <p className="text-[11px] leading-tight">
-        <span className="font-semibold">{a.name}</span> invested <span className="font-semibold text-gain">{a.amount}</span>
+        <span className="font-semibold">{a.name}</span> invested <span className="font-semibold text-gain">{money(a.amount)}</span>
         <br />
         <span className="text-muted">in {a.property} · just now</span>
       </p>
@@ -243,7 +244,7 @@ function MarketPulse() {
 }
 
 export function Hero() {
-  const { t } = useLang();
+  const { t, money } = useLang();
   const { user } = useStore();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -380,7 +381,7 @@ export function Hero() {
 
         <p className="mx-auto mt-5 max-w-[460px] animate-[fade-up_.7s_ease_.1s_both] text-[15px] leading-relaxed text-muted">
           <LocalizedText
-            en="Own a share of Bangkok's most sought-after homes, from riverside villas to Thonglor townhouses, and earn rental income every month from just ฿10,000."
+            en={`Own a share of Bangkok's most sought-after homes, from riverside villas to Thonglor townhouses, and earn rental income every month from just ${usd(10_000)}.`}
             th="เป็นเจ้าของร่วมอสังหาฯ ทำเลทองในกรุงเทพฯ ตั้งแต่วิลล่าริมแม่น้ำถึงบ้านย่านทองหล่อ รับรายได้ค่าเช่าทุกเดือน เริ่มต้นเพียง ฿10,000"
           />
         </p>
@@ -554,7 +555,7 @@ export function Hero() {
                       isActive ? "opacity-0" : "translate-x-[-4px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
                     )}
                   >
-                    {p.area} · {bahtShort(p.price)}
+                    {p.area} · {money(p.price, { short: true })}
                   </span>
                 </button>
               );
@@ -617,7 +618,7 @@ export function Hero() {
                     <span className="block truncate text-[13px] font-semibold">{p.title}</span>
                     <span className="block text-[11px] text-muted">{p.location}</span>
                     <span className="mt-1 block text-[12px] font-semibold">
-                      {bahtShort(p.price)} <span className="text-gain">({p.yield}%)</span>
+                      {money(p.price, { short: true })} <span className="text-gain">({p.yield}%)</span>
                     </span>
                   </span>
                 </Link>
