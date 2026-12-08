@@ -27,10 +27,18 @@ const notoSerifThai = Noto_Serif_Thai({
   weight: ["400", "500", "600"],
 });
 
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (vercelHost ? `https://${vercelHost}` : `http://localhost:${process.env.PORT || 3000}`),
+  ),
   title: { default: "Pavilion — Easily invest in real estate", template: "%s · Pavilion" },
   description:
     "Diversify your portfolio with secure, high-yield real estate properties.",
+  openGraph: { type: "website", siteName: "Pavilion" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
