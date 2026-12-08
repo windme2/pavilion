@@ -397,20 +397,16 @@ export function SiteHeader({ active = "home" }: { active?: Page }) {
               <UserMenu active={active} onOpenKyc={() => setKycOpen(true)} />
             </>
           ) : (
-            <>
-              <button
-                onClick={() => openAuth({ mode: "login" })}
-                className="hidden rounded-full border border-line px-4 py-1.5 text-[13px] font-medium whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:bg-canvas min-[480px]:inline-flex"
-              >
-                {t("Login", "เข้าสู่ระบบ")}
-              </button>
-              <button
-                onClick={() => openAuth({ mode: "signup" })}
-                className="flex items-center gap-1 rounded-full bg-ink px-2.5 py-2 text-[13px] font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_2px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-black sm:gap-1.5 sm:py-1.5 sm:pr-3 sm:pl-4"
-              >
-                {t("Join Now", "เริ่มต้นลงทุน")} <ChevronRight className="size-3.5" />
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => {
+                setMenu(false);
+                openAuth({ mode: "signup" });
+              }}
+              className="flex items-center gap-1 rounded-full bg-ink px-2.5 py-2 text-[13px] font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_2px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-black sm:gap-1.5 sm:py-1.5 sm:pr-3 sm:pl-4"
+            >
+              {t("Get started", "เริ่มต้นใช้งาน")} <ChevronRight className="size-3.5" />
+            </button>
           )}
         </div>
       </div>
@@ -430,7 +426,7 @@ export function SiteHeader({ active = "home" }: { active?: Page }) {
               {t(item.en, item.th)}
             </Link>
           ))}
-          {user ? (
+          {user && (
             <div className="mt-2 border-t border-line pt-2">
               <p className="px-3 py-1 text-[10px] font-medium tracking-wider text-muted uppercase">{t("Account", "บัญชีผู้ใช้")}</p>
               <Link
@@ -451,17 +447,6 @@ export function SiteHeader({ active = "home" }: { active?: Page }) {
                 <Heart className="size-4" /> {t("Saved properties", "ทรัพย์ที่บันทึกไว้")} ({saved.length})
               </Link>
             </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setMenu(false);
-                openAuth({ mode: "login" });
-              }}
-              className="mt-2 block w-full rounded-xl bg-canvas px-3 py-2.5 text-left text-[14px] font-medium min-[480px]:hidden"
-            >
-              {t("Login", "เข้าสู่ระบบ")}
-            </button>
           )}
         </nav>
       )}
