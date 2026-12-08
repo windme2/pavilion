@@ -74,7 +74,7 @@ export function SmartMatch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const suggestionsId = useId();
   const examples = [
-    t("Sathorn condo under $450K", "คอนโดสาทร ไม่เกิน 15 ล้าน"),
+    t("Condo under $450K", "คอนโด ไม่เกิน 15 ล้าน"),
     t("Villa with 7% yield", "วิลล่าผลตอบแทน 7%"),
     t("House in Ari", "บ้านอารีย์"),
   ];
@@ -129,7 +129,7 @@ export function SmartMatch() {
             aria-controls={showSuggestions ? suggestionsId : undefined}
             aria-label={t("Describe the property you're looking for", "ระบุทรัพย์ที่คุณกำลังมองหา")}
             placeholder={`${t("e.g.", "เช่น")} ${examples[0]}`}
-            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted"
+            className="h-7 min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted"
           />
         </label>
         {showSuggestions && (

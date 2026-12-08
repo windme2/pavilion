@@ -10,10 +10,10 @@ import { Field, inputCls, Modal } from "./modal";
 import { Money } from "./money";
 
 const BANKS = [
-  { id: "kbank", en: "Kasikornbank (KBank)", th: "ธนาคารกสิกรไทย (KBank)", acct: "xxx-x-x8421-x" },
-  { id: "scb", en: "Siam Commercial Bank (SCB)", th: "ธนาคารไทยพาณิชย์ (SCB)", acct: "xxx-x-x3109-x" },
-  { id: "bbl", en: "Bangkok Bank (BBL)", th: "ธนาคารกรุงเทพ (BBL)", acct: "xxx-x-x5520-x" },
-  { id: "bay", en: "Bank of Ayudhya (Krungsri)", th: "ธนาคารกรุงศรีอยุธยา (Krungsri)", acct: "xxx-x-x1947-x" },
+  { id: "kbank", en: "KBank", th: "กสิกรไทย", acct: "8421" },
+  { id: "scb", en: "SCB", th: "ไทยพาณิชย์", acct: "3109" },
+  { id: "bbl", en: "Bangkok Bank", th: "กรุงเทพ", acct: "5520" },
+  { id: "bay", en: "Krungsri", th: "กรุงศรี", acct: "1947" },
 ] as const;
 
 /** Crisp deterministic SVG QR visual that updates slightly with the deposit amount. */
@@ -125,7 +125,7 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
               onClose();
               toast(
                 withdrawing
-                  ? t(`Withdrew ${money(amount)} to ${selectedBank.en}`, `ถอนเงิน ${money(amount)} เข้า${selectedBank.th}แล้ว`)
+                  ? t(`Withdrew ${money(amount)} to ${selectedBank.en}`, `ถอนเงิน ${money(amount)} เข้าบัญชี${selectedBank.th}แล้ว`)
                   : t(`PromptPay deposit of ${money(amount)} confirmed`, `ยืนยันเติมเงิน PromptPay ${money(amount)} เรียบร้อยแล้ว`),
               );
             } catch (cause) {
@@ -211,7 +211,7 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
               >
                 {BANKS.map((b) => (
                   <option key={b.id} value={b.id}>
-                    {t(b.en, b.th)} · {b.acct}
+                    {t(b.en, b.th)} · {t("account ending", "บัญชีลงท้าย")} {b.acct}
                   </option>
                 ))}
               </select>

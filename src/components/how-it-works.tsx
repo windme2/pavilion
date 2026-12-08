@@ -94,7 +94,7 @@ export function HowItWorks({ standalone = false }: { standalone?: boolean }) {
               </li>
             ))}
           </ol>
-          <a href="#join" className="mt-8 inline-flex items-center gap-1.5 text-[13px] font-medium underline-offset-4 hover:underline">
+          <a href="#join" className="mt-8 inline-flex min-h-6 items-center gap-1.5 text-[13px] font-medium underline-offset-4 hover:underline">
             <LocalizedText en="Learn more about our process" th="เริ่มต้นสร้างบัญชีเลย" /> <ArrowUpRight className="size-4" />
           </a>
         </div>

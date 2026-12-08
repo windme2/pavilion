@@ -75,7 +75,7 @@ function SavedSection() {
         <h2 className="flex items-center gap-2 text-[22px] font-medium tracking-tight">
           <Heart className="size-5 fill-accent text-accent" /> {t("Saved properties", "ทรัพย์ที่บันทึกไว้")}
         </h2>
-        <Link href="/properties" className="text-[13px] font-medium underline-offset-4 hover:underline">
+        <Link href="/properties" className="inline-flex min-h-6 items-center text-[13px] font-medium underline-offset-4 hover:underline">
           {t("View all", "ดูทรัพย์ทั้งหมด")}
         </Link>
       </div>
@@ -185,7 +185,7 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
             step={1}
             value={pricePct}
             onChange={(e) => setPricePct(Number(e.target.value))}
-            className="mt-2.5 w-full accent-ink"
+            className="mt-2.5 h-7 w-full accent-ink"
           />
           <div className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3 text-[11px]">
             <div>
