@@ -23,7 +23,7 @@ import {
 import { AREA_LABELS_TH, getProperty, MAP_ZOOM, properties, PROPERTY_TYPE_LABELS_TH, toTile, type Property } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { live, monthlyIncome, useStore } from "@/lib/store";
-import { baht, bahtShort, cn } from "@/lib/utils";
+import { cn, THB_PER_USD } from "@/lib/utils";
 import { useUi } from "./app-provider";
 import { ListingCard } from "./listing-card";
 import { Modal } from "./modal";
@@ -31,6 +31,7 @@ import { Modal } from "./modal";
 type DocType = "Offering memorandum" | "Inspection report" | "Valuation report" | "Lease agreement";
 
 function DocumentModal({ p, doc, onClose }: { p: Property; doc: DocType; onClose: () => void }) {
+  const { money } = useLang();
   const grossMonthly = Math.round((p.price * (p.yield + 1.5)) / 100 / 12);
   const pricePerSqm = Math.round(p.price / p.sqm);
 
@@ -38,8 +39,8 @@ function DocumentModal({ p, doc, onClose }: { p: Property; doc: DocType; onClose
     "Offering memorandum": {
       subtitle: `SPV Series ${p.id.toUpperCase()} · Bangkok Fractional Trust`,
       rows: [
-        ["Acquisition price", baht(p.price)],
-        ["Minimum ticket", baht(p.minInvest)],
+        ["Acquisition price", money(p.price)],
+        ["Minimum ticket", money(p.minInvest)],
         ["Target net rental yield", `${p.yield}% / year`],
         ["Projected appreciation", `${p.appreciation}% / year`],
         ["Recommended hold", `${p.holdYears} years`],
@@ -62,9 +63,9 @@ function DocumentModal({ p, doc, onClose }: { p: Property; doc: DocType; onClose
     "Valuation report": {
       subtitle: "Independent RICS-aligned appraisal summary",
       rows: [
-        ["Appraised market value", baht(Math.round(p.price * 1.03))],
-        ["Pavilion acquisition price", baht(p.price)],
-        ["Price per m²", `${baht(pricePerSqm)} / m²`],
+        ["Appraised market value", money(Math.round(p.price * 1.03))],
+        ["Pavilion acquisition price", money(p.price)],
+        ["Price per m²", `${money(pricePerSqm)} / m²`],
         ["Submarket", `${p.area}, Bangkok`],
         ["3-yr area growth", `+${(p.appreciation * 3).toFixed(1)}%`],
         ["Valuation discount", "3.0% below market comp"],
@@ -77,7 +78,7 @@ function DocumentModal({ p, doc, onClose }: { p: Property; doc: DocType; onClose
         ["Occupancy rate", `${p.occupancy}%`],
         ["Tenant profile", p.tenantType],
         ["Lease remaining", p.leaseRemaining],
-        ["Est. gross monthly rent", baht(grossMonthly)],
+        ["Est. gross monthly rent", money(grossMonthly)],
         ["Security deposit", "2 months held in escrow"],
         ["Rent payout schedule", "1st of every month"],
       ],
@@ -220,8 +221,13 @@ function LocationMap({ p }: { p: Property }) {
 }
 
 function ReturnsCalculator({ p }: { p: Property }) {
-  const { t } = useLang();
-  const [amount, setAmount] = useState(100_000);
+  const { t, money, isTh } = useLang();
+  // Baht steps in Thai, $500 steps in English.
+  const step = isTh ? 10_000 : 500 * THB_PER_USD;
+  const min = isTh ? p.minInvest : Math.ceil(p.minInvest / step) * step;
+  const max = isTh ? 1_000_000 : 30_000 * THB_PER_USD;
+  const [chosen, setAmount] = useState<number | null>(null);
+  const amount = Math.min(max, Math.max(min, chosen ?? (isTh ? 100_000 : 3_000 * THB_PER_USD)));
   const income = monthlyIncome(amount, p) * 12;
   const years = Array.from({ length: p.holdYears }, (_, k) => k + 1);
   const rows = years.map((y) => {
@@ -234,18 +240,18 @@ function ReturnsCalculator({ p }: { p: Property }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[12px] text-muted">{t("If you invest", "หากลงทุน")}</p>
-          <p className="text-[28px] font-medium tracking-tight">{baht(amount)}</p>
+          <p className="text-[28px] font-medium tracking-tight">{money(amount)}</p>
         </div>
         <div className="text-right">
           <p className="text-[12px] text-muted">{t(`Estimated total after ${p.holdYears} years`, `มูลค่ารวมโดยประมาณหลัง ${p.holdYears} ปี`)}</p>
-          <p className="text-[28px] font-medium tracking-tight text-gain">{baht(maxTotal)}</p>
+          <p className="text-[28px] font-medium tracking-tight text-gain">{money(maxTotal)}</p>
         </div>
       </div>
       <input
         type="range"
-        min={p.minInvest}
-        max={1_000_000}
-        step={10_000}
+        min={min}
+        max={max}
+        step={step}
         value={amount}
         onChange={(e) => setAmount(+e.target.value)}
         aria-label={t("Investment amount", "จำนวนเงินลงทุน")}
@@ -254,7 +260,7 @@ function ReturnsCalculator({ p }: { p: Property }) {
       <div className="mt-5 flex h-36 items-end gap-2" aria-hidden>
         {rows.map((r) => (
           <div key={r.y} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-            <span className="text-[10px] font-medium">{bahtShort(r.total)}</span>
+            <span className="text-[10px] font-medium">{money(r.total, { short: true })}</span>
             <div className="flex w-full flex-col overflow-hidden rounded-t-md" style={{ height: `${(r.total / maxTotal) * 100}%` }}>
               <span className="bg-gain/80" style={{ flexGrow: r.income }} />
               <span className="bg-ink" style={{ flexGrow: r.value }} />
@@ -275,7 +281,8 @@ export function PropertyDetail({ id }: { id: string }) {
   const p = getProperty(id)!;
   const s = useStore();
   const { openInvest, toggleSave, toast } = useUi();
-  const { t } = useLang();
+  const { t, money, isTh } = useLang();
+  const incomeBase = isTh ? 100_000 : 3_000 * THB_PER_USD;
   const area = t(p.area, AREA_LABELS_TH[p.area] ?? p.area);
   const type = t(p.type, PROPERTY_TYPE_LABELS_TH[p.type]);
   const [activeDoc, setActiveDoc] = useState<DocType | null>(null);
@@ -311,7 +318,7 @@ export function PropertyDetail({ id }: { id: string }) {
             <div className="flex flex-wrap items-center gap-2">
               {p.isNew && <span className="rounded-md bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">{t("New", "ใหม่")}</span>}
               <span className="rounded-md bg-canvas px-2 py-0.5 text-[11px] font-medium">{type}</span>
-              {l.mine > 0 && <span className="rounded-md bg-gain/10 px-2 py-0.5 text-[11px] font-semibold text-gain">{t(`You own ${baht(l.mine)}`, `ลงทุนแล้ว ${baht(l.mine)}`)}</span>}
+              {l.mine > 0 && <span className="rounded-md bg-gain/10 px-2 py-0.5 text-[11px] font-semibold text-gain">{t(`You own ${money(l.mine)}`, `ลงทุนแล้ว ${money(l.mine)}`)}</span>}
             </div>
             <h1 className="mt-2 text-[32px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{p.title}</h1>
             <p className="mt-1 flex items-center gap-3 text-[13px] text-muted">
@@ -372,15 +379,15 @@ export function PropertyDetail({ id }: { id: string }) {
               <h2 className="text-[20px] font-medium tracking-tight">{t("Financials & tenancy", "ข้อมูลการเงินและการเช่า")}</h2>
               <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
                 {[
-                  [t("Property value", "มูลค่าทรัพย์"), baht(p.price)],
-                  [t("Est. gross rent / month", "ค่าเช่ารวมต่อเดือนโดยประมาณ"), baht((p.price * (p.yield + 1.5)) / 100 / 12)],
+                  [t("Property value", "มูลค่าทรัพย์"), money(p.price)],
+                  [t("Est. gross rent / month", "ค่าเช่ารวมต่อเดือนโดยประมาณ"), money((p.price * (p.yield + 1.5)) / 100 / 12)],
                   [t("Net rental yield", "ผลตอบแทนค่าเช่าสุทธิ"), t(`${p.yield}% per year`, `${p.yield}% ต่อปี`)],
                   [t("Projected appreciation", "มูลค่าเพิ่มโดยประมาณ"), t(`${p.appreciation}% per year`, `${p.appreciation}% ต่อปี`)],
                   [t("Occupancy rate", "อัตราเข้าพัก"), `${p.occupancy}%`],
                   [t("Lease remaining", "สัญญาเช่าคงเหลือ"), p.leaseRemaining],
                   [t("Tenant profile", "ประเภทผู้เช่า"), p.tenantType],
                   [t("Recommended hold", "ระยะเวลาถือครองที่แนะนำ"), t(`${p.holdYears} years`, `${p.holdYears} ปี`)],
-                  [t("Minimum investment", "ลงทุนขั้นต่ำ"), baht(p.minInvest)],
+                  [t("Minimum investment", "ลงทุนขั้นต่ำ"), money(p.minInvest)],
                   [t("Platform fee", "ค่าธรรมเนียมแพลตฟอร์ม"), t("1% of annual rent", "1% ของค่าเช่าต่อปี")],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-3 border-b border-line py-3 text-[13px]">
@@ -395,7 +402,7 @@ export function PropertyDetail({ id }: { id: string }) {
               <h2 className="text-[20px] font-medium tracking-tight">{t("Funding & payout timeline", "ขั้นตอนการระดมทุนและจ่ายรายได้")}</h2>
               <ol className="mt-4 grid gap-3 sm:grid-cols-4">
                 {[
-                  { step: "01", title: t("Open funding", "เปิดระดมทุน"), desc: t(`${Math.round(l.funded)}% funded · min ${baht(p.minInvest)}`, `ระดมทุนแล้ว ${Math.round(l.funded)}% · ขั้นต่ำ ${baht(p.minInvest)}`), done: true },
+                  { step: "01", title: t("Open funding", "เปิดระดมทุน"), desc: t(`${Math.round(l.funded)}% funded · min ${money(p.minInvest)}`, `ระดมทุนแล้ว ${Math.round(l.funded)}% · ขั้นต่ำ ${money(p.minInvest)}`), done: true },
                   { step: "02", title: t("Deed in trust", "โอนโฉนด"), desc: t("Title held by a dedicated company", "ถือกรรมสิทธิ์ผ่านบริษัทเฉพาะกิจ"), done: l.funded >= 100 },
                   { step: "03", title: t("Active lease", "มีสัญญาเช่า"), desc: t(`${p.occupancy}% occupied · ${p.leaseRemaining}`, `อัตราเข้าพัก ${p.occupancy}%`), done: false },
                   { step: "04", title: t("Monthly rent", "ค่าเช่ารายเดือน"), desc: t("Simulated payout to your wallet", "จำลองรายได้เข้ากระเป๋าเงิน"), done: false },
@@ -436,7 +443,7 @@ export function PropertyDetail({ id }: { id: string }) {
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-[12px] text-muted">{t("Property value", "มูลค่าทรัพย์")}</p>
-                  <p className="text-[26px] font-medium tracking-tight">{bahtShort(p.price)}</p>
+                  <p className="text-[26px] font-medium tracking-tight">{money(p.price, { short: true })}</p>
                 </div>
                 <span className="rounded-full bg-gain/10 px-2.5 py-1 text-[12px] font-semibold text-gain">{t(`${p.yield}% yield`, `ผลตอบแทน ${p.yield}%`)}</span>
               </div>
@@ -448,19 +455,19 @@ export function PropertyDetail({ id }: { id: string }) {
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-canvas">
                   <div className="h-full rounded-full bg-ink transition-[width] duration-700" style={{ width: `${l.funded}%` }} />
                 </div>
-                <p className="mt-2 text-[11px] text-muted">{t(`${baht(l.remaining)} left to fund`, `เหลือยอดระดมทุน ${baht(l.remaining)}`)}</p>
+                <p className="mt-2 text-[11px] text-muted">{t(`${money(l.remaining)} left to fund`, `เหลือยอดระดมทุน ${money(l.remaining)}`)}</p>
               </div>
               <dl className="mt-5 space-y-2 border-t border-line pt-4 text-[13px]">
-                <div className="flex justify-between"><dt className="text-muted">{t("Min. investment", "ลงทุนขั้นต่ำ")}</dt><dd className="font-medium">{baht(p.minInvest)}</dd></div>
-                <div className="flex justify-between"><dt className="text-muted">{t("Income on ฿100K", "รายได้จากเงินลงทุน ฿100,000")}</dt><dd className="font-medium text-gain">{t(`${baht(monthlyIncome(100_000, p))}/mo`, `${baht(monthlyIncome(100_000, p))} ต่อเดือน`)}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted">{t("Min. investment", "ลงทุนขั้นต่ำ")}</dt><dd className="font-medium">{money(p.minInvest)}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted">{t(`Income on ${money(incomeBase)}`, "รายได้จากเงินลงทุน ฿100,000")}</dt><dd className="font-medium text-gain">{t(`${money(monthlyIncome(incomeBase, p))}/mo`, `${money(monthlyIncome(incomeBase, p))} ต่อเดือน`)}</dd></div>
                 {l.mine > 0 && (
-                  <div className="flex justify-between"><dt className="text-muted">{t("Your stake", "สัดส่วนของคุณ")}</dt><dd className="font-semibold">{baht(l.mine)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-muted">{t("Your stake", "สัดส่วนของคุณ")}</dt><dd className="font-semibold">{money(l.mine)}</dd></div>
                 )}
               </dl>
               <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-white px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_0_rgba(0,0,0,0.06)] lg:static lg:mt-5 lg:block lg:border-0 lg:p-0 lg:shadow-none">
                 <div className="lg:hidden">
                   <p className="text-[11px] text-muted">{t("Min. investment", "ลงทุนขั้นต่ำ")}</p>
-                  <p className="text-[16px] font-semibold">{baht(p.minInvest)}</p>
+                  <p className="text-[16px] font-semibold">{money(p.minInvest)}</p>
                 </div>
                 <button
                   onClick={() => openInvest(p.id)}

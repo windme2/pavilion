@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Check, Wallet } from "lucide-react";
 import { getProperty } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { actions, DemoError, live, monthlyIncome, useStore } from "@/lib/store";
-import { baht, bahtShort, cn } from "@/lib/utils";
+import { cn, THB_PER_USD } from "@/lib/utils";
 import { Modal } from "./modal";
 
 type Step = "amount" | "review" | "done";
@@ -16,9 +16,14 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
   const p = getProperty(propertyId)!;
   const s = useStore();
   const l = live(p, s);
-  const { t } = useLang();
+  const { t, money, isTh } = useLang();
+  // Amounts are kept in baht. In English the field takes whole dollars, so every
+  // amount is a multiple of the exchange rate and the minimum rounds up to a dollar.
+  const rate = isTh ? 1 : THB_PER_USD;
+  const toStep = (thb: number, round: (n: number) => number) => round(thb / rate) * rate;
+  const minAmount = toStep(p.minInvest, Math.ceil);
   const [step, setStep] = useState<Step>("amount");
-  const [raw, setRaw] = useState(String(initialAmount ?? p.minInvest));
+  const [amount, setAmount] = useState(() => (initialAmount ? Math.max(minAmount, toStep(initialAmount, Math.round)) : minAmount));
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState<DemoError | Error | null>(null);
   const stageHeading = useRef<HTMLHeadingElement>(null);
@@ -27,17 +32,18 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
     if (step !== "amount") stageHeading.current?.focus();
   }, [step]);
 
-  const amount = Number(raw.replace(/[^\d]/g, "")) || 0;
-  const max = Math.min(s.wallet, Math.floor(l.remaining));
+  const max = toStep(Math.min(s.wallet, Math.floor(l.remaining)), Math.floor);
+  const presets = isTh ? [minAmount, 50_000, 100_000, 250_000] : [minAmount, 1_500 * rate, 3_000 * rate, 7_500 * rate];
+  const topUp = isTh ? 100_000 : 3_000 * rate;
   const shortfall = Number.isSafeInteger(amount) && amount <= l.remaining ? Math.max(0, amount - s.wallet) : 0;
   const monthly = monthlyIncome(amount, p);
   const futureValue = amount * (1 + p.appreciation / 100) ** p.holdYears + monthly * 12 * p.holdYears;
 
   const problem =
     (!Number.isSafeInteger(amount) || amount < p.minInvest)
-      ? t(`Enter an amount of at least ${baht(p.minInvest)}.`, `กรุณาระบุยอดลงทุนอย่างน้อย ${baht(p.minInvest)}`)
+      ? t(`Enter an amount of at least ${money(p.minInvest)}.`, `กรุณาระบุยอดลงทุนอย่างน้อย ${money(p.minInvest)}`)
       : amount > l.remaining
-        ? t(`Only ${baht(l.remaining)} left to fund.`, `เหลือยอดระดมทุนอีก ${baht(l.remaining)}`)
+        ? t(`Only ${money(l.remaining)} left to fund.`, `เหลือยอดระดมทุนอีก ${money(l.remaining)}`)
         : amount > s.wallet
           ? t("Your wallet balance is too low.", "เงินในกระเป๋าไม่เพียงพอ")
           : null;
@@ -74,12 +80,12 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
               {t("Investment amount", "จำนวนเงินลงทุน")}
             </label>
             <div className="mt-1 flex items-baseline gap-1">
-              <span className="text-[28px] font-medium">฿</span>
+              <span className="text-[28px] font-medium">{isTh ? "฿" : "$"}</span>
               <input
                 id="amount"
                 inputMode="numeric"
-                value={amount ? amount.toLocaleString("en-US") : ""}
-                onChange={(e) => setRaw(e.target.value)}
+                value={amount ? Math.round(amount / rate).toLocaleString("en-US") : ""}
+                onChange={(e) => setAmount((Number(e.target.value.replace(/[^\d]/g, "")) || 0) * rate)}
                 placeholder="0"
                 aria-invalid={!!problem}
                 aria-describedby={problem ? "investment-amount-error" : undefined}
@@ -87,50 +93,50 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
               />
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {[...new Set([p.minInvest, 50_000, 100_000, 250_000])].filter((value) => value >= p.minInvest && value <= max).map((v) => (
+              {[...new Set(presets)].filter((value) => value >= minAmount && value <= max).map((v) => (
                 <button
                   key={v}
                   type="button"
-                  onClick={() => setRaw(String(v))}
+                  onClick={() => setAmount(v)}
                   aria-pressed={amount === v}
                   className={cn(
                     "min-h-9 rounded-full px-3 py-1 text-[12px] font-medium ring-1 transition-colors",
                     amount === v ? "bg-ink text-white ring-ink" : "bg-white ring-line hover:ring-ink/30",
                   )}
                 >
-                  {bahtShort(v)}
+                  {money(v, { short: true })}
                 </button>
               ))}
               <button
                 type="button"
-                onClick={() => setRaw(String(max))}
-                disabled={max < p.minInvest}
+                onClick={() => setAmount(max)}
+                disabled={max < minAmount}
                 className="min-h-9 rounded-full bg-white px-3 py-1 text-[12px] font-medium ring-1 ring-line hover:ring-ink/30 disabled:opacity-40"
               >
                 {t("Max", "สูงสุด")}
               </button>
             </div>
-            {max > p.minInvest && <input
+            {max > minAmount && <input
               type="range"
               aria-label={t("Adjust investment amount", "ปรับจำนวนเงินลงทุน")}
-              min={p.minInvest}
+              min={minAmount}
               max={max}
-              step={1}
-              value={Math.max(p.minInvest, Math.min(amount, max))}
-              onChange={(e) => setRaw(e.target.value)}
+              step={rate}
+              value={Math.max(minAmount, Math.min(amount, max))}
+              onChange={(e) => setAmount(Number(e.target.value))}
               className="mt-3 h-7 w-full accent-ink"
             />}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 rounded-xl px-1 text-[12px]">
             <span className="flex items-center gap-1.5 text-muted">
-              <Wallet className="size-3.5" /> {t("Wallet balance", "ยอดเงินในกระเป๋า")} <span className="font-semibold text-ink">{baht(s.wallet)}</span>
+              <Wallet className="size-3.5" /> {t("Wallet balance", "ยอดเงินในกระเป๋า")} <span className="font-semibold text-ink">{money(s.wallet)}</span>
             </span>
             <button
               type="button"
               onClick={() => {
                 try {
-                  actions.deposit(shortfall || 100_000, s.user?.email);
+                  actions.deposit(shortfall || topUp, s.user?.email);
                   setError(null);
                 } catch (cause) {
                   setError(cause instanceof Error ? cause : new Error());
@@ -139,16 +145,16 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
               className="min-h-9 font-medium text-accent underline-offset-2 hover:underline"
             >
               {shortfall
-                ? t(`+ Add ${baht(shortfall)} to cover this amount`, `+ เติมเงินทดลอง ${baht(shortfall)} ให้พอสำหรับรายการนี้`)
-                : t("+ Add ฿100,000 in demo funds", "+ เติมเงินทดลอง ฿100,000")}
+                ? t(`+ Add ${money(shortfall)} to cover this amount`, `+ เติมเงินทดลอง ${money(shortfall)} ให้พอสำหรับรายการนี้`)
+                : t(`+ Add ${money(topUp)} in demo funds`, `+ เติมเงินทดลอง ${money(topUp)}`)}
             </button>
           </div>
 
           <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
             {[
-              [t("Monthly income", "รายได้ต่อเดือน"), baht(monthly)],
+              [t("Monthly income", "รายได้ต่อเดือน"), money(monthly)],
               [t("Ownership", "สัดส่วนที่ถือ"), `${((amount / p.price) * 100).toFixed(3)}%`],
-              [t(`Est. value in ${p.holdYears} yrs`, `มูลค่าคาดการณ์ใน ${p.holdYears} ปี`), bahtShort(futureValue)],
+              [t(`Est. value in ${p.holdYears} yrs`, `มูลค่าคาดการณ์ใน ${p.holdYears} ปี`), money(futureValue, { short: true })],
             ].map(([k, v]) => (
               <div key={k} className="min-w-0 rounded-xl px-1.5 py-3 ring-1 ring-line sm:px-2">
                 <dt className="text-[10px] text-muted">{k}</dt>
@@ -181,10 +187,10 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
         <>
           <dl className="mt-6 divide-y divide-line rounded-2xl ring-1 ring-line">
             {[
-              [t("Amount", "จำนวนเงิน"), baht(amount)],
-              [t("Paid from", "ชำระจาก"), t(`Demo wallet (${baht(s.wallet)})`, `กระเป๋าเงินทดลอง (${baht(s.wallet)})`)],
-              [t("Platform fee", "ค่าธรรมเนียมแพลตฟอร์ม"), "฿0"],
-              [t("Est. monthly payout", "รายได้ต่อเดือนโดยประมาณ"), baht(monthly)],
+              [t("Amount", "จำนวนเงิน"), money(amount)],
+              [t("Paid from", "ชำระจาก"), t(`Demo wallet (${money(s.wallet)})`, `กระเป๋าเงินทดลอง (${money(s.wallet)})`)],
+              [t("Platform fee", "ค่าธรรมเนียมแพลตฟอร์ม"), money(0)],
+              [t("Est. monthly payout", "รายได้ต่อเดือนโดยประมาณ"), money(monthly)],
               [t("Recommended hold", "ระยะเวลาถือครองที่แนะนำ"), t(`${p.holdYears} years`, `${p.holdYears} ปี`)],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 px-4 py-3 text-[13px]">
@@ -194,7 +200,7 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
             ))}
             <div className="flex justify-between px-4 py-3 text-[14px]">
               <dt className="font-semibold">{t("Total", "ยอดรวม")}</dt>
-              <dd className="font-semibold">{baht(amount)}</dd>
+              <dd className="font-semibold">{money(amount)}</dd>
             </div>
           </dl>
 
@@ -237,7 +243,7 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
           </span>
           <h2 ref={stageHeading} tabIndex={-1} className="mt-5 text-[24px] font-medium tracking-[-0.03em]">{t("Investment recorded", "บันทึกการลงทุนแล้ว")}</h2>
           <p className="mx-auto mt-2 max-w-[320px] text-[13px] leading-relaxed text-muted">
-            {t(`You invested ${baht(amount)} in ${p.title}. Estimated monthly income is ${baht(monthly)}.`, `คุณทดลองลงทุน ${baht(amount)} ใน ${p.title} รายได้ต่อเดือนโดยประมาณ ${baht(monthly)}`)}
+            {t(`You invested ${money(amount)} in ${p.title}. Estimated monthly income is ${money(monthly)}.`, `คุณทดลองลงทุน ${money(amount)} ใน ${p.title} รายได้ต่อเดือนโดยประมาณ ${money(monthly)}`)}
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <button onClick={onClose} className="flex-1 rounded-full py-3 text-[13px] font-medium ring-1 ring-line hover:bg-canvas">

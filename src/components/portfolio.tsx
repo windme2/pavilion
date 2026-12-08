@@ -28,7 +28,7 @@ import {
   type State,
   type User,
 } from "@/lib/store";
-import { baht, bahtShort, cn, formatDate } from "@/lib/utils";
+import { cn, formatDate, usd } from "@/lib/utils";
 import { useUi } from "./app-provider";
 import { DemoLauncher } from "./demo-launcher";
 import { ListingCard } from "./listing-card";
@@ -48,7 +48,7 @@ function SignedOut() {
       <div className="rounded-[28px] bg-ink bg-[radial-gradient(circle_13rem_at_right_3rem_top_3rem,color-mix(in_srgb,var(--color-accent)_30%,transparent)_15%,transparent)] px-6 py-16 text-center text-white sm:px-12">
         <h1 className="relative text-[32px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{t("Your portfolio", "พอร์ตการลงทุนของคุณ")}</h1>
         <p className="relative mx-auto mt-3 max-w-[420px] text-[14px] text-white/70">
-          {t("Log in to see your investments and simulated rental income. New accounts start with ฿500,000 in demo funds.", "เข้าสู่ระบบเพื่อดูทรัพย์ที่ลงทุนและรายได้ค่าเช่าจำลอง บัญชีใหม่เริ่มต้นด้วยเงินทดลอง ฿500,000")}
+          {t(`Log in to see your investments and simulated rental income. New accounts start with ${usd(500_000)} in demo funds.`, "เข้าสู่ระบบเพื่อดูทรัพย์ที่ลงทุนและรายได้ค่าเช่าจำลอง บัญชีใหม่เริ่มต้นด้วยเงินทดลอง ฿500,000")}
         </p>
         <div className="relative mt-7 flex flex-col justify-center gap-2 sm:flex-row">
           <DemoLauncher className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-[13px] font-medium text-ink hover:bg-cream" />
@@ -96,7 +96,7 @@ function SavedSection() {
 
 function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email: string; onClose: () => void }) {
   const { toast } = useUi();
-  const { t } = useLang();
+  const { t, money } = useLang();
   const p = getProperty(h.propertyId)!;
   const [percentage, setPercentage] = useState(100);
   const [mode, setMode] = useState<"order" | "instant">("order");
@@ -171,7 +171,7 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
               {t("Your asking price", "ตั้งราคาเสนอขาย")}
             </label>
             <span className="text-[15px] font-semibold">
-              {baht(askPrice)}{" "}
+              {money(askPrice)}{" "}
               <span className={cn("text-[11px] font-medium", pricePct > 0 ? "text-gain" : pricePct < 0 ? "text-accent" : "text-muted")}>
                 ({pricePct > 0 ? "+" : ""}{pricePct}%)
               </span>
@@ -190,15 +190,15 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
           <div className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3 text-[11px]">
             <div>
               <p className="text-muted">{t("Top buyer bid", "ราคารับซื้อสูงสุด")}</p>
-              <p className="font-semibold text-gain">{baht(topBid)}</p>
+              <p className="font-semibold text-gain">{money(topBid)}</p>
             </div>
             <div>
               <p className="text-muted">{t("Next bid", "ราคารับซื้อรอง")}</p>
-              <p className="font-medium">{baht(secondBid)}</p>
+              <p className="font-medium">{money(secondBid)}</p>
             </div>
             <div className="text-right">
               <p className="text-muted">{t("Lowest ask", "ราคาตั้งขายต่ำสุด")}</p>
-              <p className="font-medium">{baht(lowestAsk)}</p>
+              <p className="font-medium">{money(lowestAsk)}</p>
             </div>
           </div>
         </div>
@@ -208,11 +208,11 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
         {[
           [
             mode === "order" ? t("Listed ask price", "ราคาตั้งขายในตลาดรอง") : t("Amount to wallet", "ยอดเงินเข้ากระเป๋า"),
-            baht(mode === "order" ? askPrice : proceeds),
+            money(mode === "order" ? askPrice : proceeds),
           ],
-          [t("Estimated gain or loss", "กำไรหรือขาดทุนโดยประมาณ"), `${gain >= 0 ? "+" : ""}${baht(gain)}`],
-          [t("Remaining invested", "เงินลงทุนที่เหลือในทรัพย์"), baht(left)],
-          [t("Remaining monthly rent", "ค่าเช่าต่อเดือนจากสัดส่วนที่เหลือ"), baht(monthlyIncome(left, p))],
+          [t("Estimated gain or loss", "กำไรหรือขาดทุนโดยประมาณ"), `${gain >= 0 ? "+" : ""}${money(gain)}`],
+          [t("Remaining invested", "เงินลงทุนที่เหลือในทรัพย์"), money(left)],
+          [t("Remaining monthly rent", "ค่าเช่าต่อเดือนจากสัดส่วนที่เหลือ"), money(monthlyIncome(left, p))],
         ].map(([k, v]) => (
           <div key={k} className="flex justify-between px-4 py-2.5 text-[13px]">
             <dt className="text-muted">{k}</dt>
@@ -241,7 +241,7 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
                 return;
               }
               onClose();
-              toast(t(`Listed ${percentage}% on secondary market for ${baht(askPrice)}`, `ตั้งขาย ${percentage}% ในตลาดรองที่ ${baht(askPrice)} แล้ว`));
+              toast(t(`Listed ${percentage}% on secondary market for ${money(askPrice)}`, `ตั้งขาย ${percentage}% ในตลาดรองที่ ${money(askPrice)} แล้ว`));
             }}
             className="flex-1 rounded-full bg-ink px-3 py-3 text-[13px] font-medium text-white hover:bg-black disabled:opacity-40"
           >
@@ -257,11 +257,11 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
                 return;
               }
               onClose();
-              toast(t(`Sale proceeds of ${baht(received)} added to your wallet`, `เพิ่มเงินจากการขาย ${baht(received)} เข้ากระเป๋าแล้ว`));
+              toast(t(`Sale proceeds of ${money(received)} added to your wallet`, `เพิ่มเงินจากการขาย ${money(received)} เข้ากระเป๋าแล้ว`));
             }}
             className="flex-1 rounded-full bg-accent px-3 py-3 text-[13px] font-medium text-white hover:brightness-95 disabled:opacity-40"
           >
-            {t(`Sell for ${baht(proceeds)}`, `ขายทันทีที่ ${baht(proceeds)}`)}
+            {t(`Sell for ${money(proceeds)}`, `ขายทันทีที่ ${money(proceeds)}`)}
           </button>
         )}
       </div>
@@ -275,7 +275,7 @@ function monthKey(time: number) {
 }
 
 function PerformanceChart({ s, now, locale }: { s: State; now: number; locale: string }) {
-  const { t } = useLang();
+  const { t, money } = useLang();
   const [mode, setMode] = useState<"value" | "income">("income");
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
@@ -321,7 +321,7 @@ function PerformanceChart({ s, now, locale }: { s: State; now: number; locale: s
           </p>
           <div className="mt-1 flex items-baseline gap-2">
             <p className="text-[26px] font-medium tracking-tight">
-              {baht(mode === "value" ? activePoint.value : activePoint.income)}
+              {money(mode === "value" ? activePoint.value : activePoint.income)}
             </p>
             <span className="text-[12px] text-muted">{activePoint.label}</span>
           </div>
@@ -388,7 +388,7 @@ function PerformanceChart({ s, now, locale }: { s: State; now: number; locale: s
                 type="button"
                 onClick={() => setHoverIdx(i)}
                 aria-pressed={(hoverIdx ?? points.length - 1) === i}
-                aria-label={`${pt.label} · ${baht(pt.value)}`}
+                aria-label={`${pt.label} · ${money(pt.value)}`}
                 className={cn("min-h-10 rounded-lg hover:bg-canvas", (hoverIdx ?? points.length - 1) === i && "bg-canvas font-semibold text-ink")}
               >
                 {pt.label}
@@ -409,10 +409,10 @@ function PerformanceChart({ s, now, locale }: { s: State; now: number; locale: s
                 onMouseLeave={() => setHoverIdx(null)}
                 onClick={() => setHoverIdx(i)}
                 aria-pressed={isActive}
-                aria-label={`${pt.label} · ${baht(pt.income)}`}
+                aria-label={`${pt.label} · ${money(pt.income)}`}
                 className="flex h-full min-w-0 flex-col items-center justify-end gap-1.5"
               >
-                <span className="text-[10px] font-medium text-muted">{bahtShort(pt.income)}</span>
+                <span className="text-[10px] font-medium text-muted">{money(pt.income, { short: true })}</span>
                 <span
                   className={cn(
                     "w-full rounded-t-xl transition-colors",
@@ -431,7 +431,7 @@ function PerformanceChart({ s, now, locale }: { s: State; now: number; locale: s
 }
 
 function DemoTimeline({ s, now, locale, email }: { s: State; now: number; locale: string; email: string }) {
-  const { t } = useLang();
+  const { t, money } = useLang();
   const { toast } = useUi();
   const today = new Date(now).toISOString();
   const next = new Date(demoDate(s, 1)).toISOString();
@@ -458,7 +458,7 @@ function DemoTimeline({ s, now, locale, email }: { s: State; now: number; locale
       </dl>
       <p className="mt-4 text-[13px] text-muted">
         {projected > 0
-          ? t(`Estimated next rent: ${baht(projected)}`, `ค่าเช่ารอบถัดไปโดยประมาณ ${baht(projected)}`)
+          ? t(`Estimated next rent: ${money(projected)}`, `ค่าเช่ารอบถัดไปโดยประมาณ ${money(projected)}`)
           : t("Advance the calendar now, or invest to receive rent next month.", "เลื่อนวันในเดโมได้ หรือเริ่มลงทุนเพื่อรับค่าเช่าในเดือนถัดไป")}
       </p>
       <button
@@ -468,7 +468,7 @@ function DemoTimeline({ s, now, locale, email }: { s: State; now: number; locale
           if (!result) return;
           const date = formatDate(result.date, locale);
           toast(result.total
-            ? t(`${date} · ${baht(result.total)} rent added to wallet`, `${date} · รับค่าเช่าเข้ากระเป๋า ${baht(result.total)}`)
+            ? t(`${date} · ${money(result.total)} rent added to wallet`, `${date} · รับค่าเช่าเข้ากระเป๋า ${money(result.total)}`)
             : t(`Demo date moved to ${date}`, `เลื่อนวันที่ในเดโมเป็น ${date} แล้ว`));
         }}
         className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-4 text-[13px] font-medium text-white hover:bg-black"
@@ -483,7 +483,7 @@ function DemoTimeline({ s, now, locale, email }: { s: State; now: number; locale
               {lastPayouts.map((txn) => (
                 <li key={txn.id} className="flex justify-between gap-3 py-2 text-[12px]">
                   <span>{getProperty(txn.propertyId ?? "")?.title}</span>
-                  <span className="shrink-0 font-semibold text-gain">+{baht(txn.amount)}</span>
+                  <span className="shrink-0 font-semibold text-gain">+{money(txn.amount)}</span>
                 </li>
               ))}
             </ul>
@@ -504,7 +504,7 @@ export function Portfolio() {
 function SignedInPortfolio({ s, user }: { s: State; user: User }) {
   const now = demoDate(s);
   const { openInvest, toast } = useUi();
-  const { isTh, t } = useLang();
+  const { isTh, t, money } = useLang();
   const locale = isTh ? "th-TH" : "en-GB";
   const [sellingId, setSellingId] = useState<string | null>(null);
   const [walletAction, setWalletAction] = useState<"deposit" | "withdraw" | null>(null);
@@ -592,7 +592,7 @@ function SignedInPortfolio({ s, user }: { s: State; user: User }) {
         {s.holdings.length === 0 ? (
           <div className="mt-5 rounded-3xl bg-white px-6 py-14 text-center ring-1 ring-line">
             <p className="text-[17px] font-medium">{t("You don't own any properties yet", "ยังไม่มีทรัพย์ที่ลงทุน")}</p>
-            <p className="mt-1 text-[13px] text-muted">{t("Start with as little as ฿10,000 and earn rent every month.", "เริ่มทดลองลงทุนได้ตั้งแต่ ฿10,000")}</p>
+            <p className="mt-1 text-[13px] text-muted">{t(`Start with as little as ${usd(10_000)} and earn rent every month.`, "เริ่มทดลองลงทุนได้ตั้งแต่ ฿10,000")}</p>
             <Link href="/properties" className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-white hover:bg-black">
               {t("Browse properties", "ดูทรัพย์ที่เปิดให้ลงทุน")} <ArrowRight className="size-4" />
             </Link>
@@ -628,17 +628,17 @@ function SignedInPortfolio({ s, user }: { s: State; user: User }) {
                     <dl className="grid grid-cols-2 gap-3 border-y border-line py-3 text-[13px] sm:grid-cols-4 lg:border-0 lg:py-0">
                       <div>
                         <dt className="text-[11px] text-muted">{t("Invested", "เงินลงทุน")}</dt>
-                        <dd className="font-medium">{baht(h.amount)}</dd>
+                        <dd className="font-medium">{money(h.amount)}</dd>
                       </div>
                       <div>
                         <dt className="text-[11px] text-muted">{t("Current value", "มูลค่าปัจจุบัน")}</dt>
                         <dd className="font-medium">
-                          {baht(value)} <span className="whitespace-nowrap text-[11px] text-gain">+{growth.toFixed(2)}%</span>
+                          {money(value)} <span className="whitespace-nowrap text-[11px] text-gain">+{growth.toFixed(2)}%</span>
                         </dd>
                       </div>
                       <div>
                         <dt className="text-[11px] text-muted">{t("Monthly income", "รายได้ต่อเดือน")}</dt>
-                        <dd className="font-medium text-gain">{baht(monthlyIncome(h.amount, p))}</dd>
+                        <dd className="font-medium text-gain">{money(monthlyIncome(h.amount, p))}</dd>
                       </div>
                       <div>
                         <dt className="text-[11px] text-muted">{t("Since", "เริ่มลงทุน")}</dt>
@@ -686,7 +686,7 @@ function SignedInPortfolio({ s, user }: { s: State; user: User }) {
                         type="button"
                         onClick={() => {
                           const filled = actions.fillSellOrder(order.id, email);
-                          if (filled) toast(t(`Buyer matched! ${baht(filled)} added to wallet`, `จับคู่ผู้ซื้อสำเร็จ! รับเงิน ${baht(filled)} เข้ากระเป๋าแล้ว`));
+                          if (filled) toast(t(`Buyer matched! ${money(filled)} added to wallet`, `จับคู่ผู้ซื้อสำเร็จ! รับเงิน ${money(filled)} เข้ากระเป๋าแล้ว`));
                         }}
                         className="min-h-9 rounded-full bg-gain px-3.5 text-[12px] font-medium text-white hover:brightness-95"
                       >

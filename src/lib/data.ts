@@ -213,9 +213,9 @@ export const PROPERTY_TYPE_LABELS_TH: Record<PropertyType, string> = {
 };
 
 export const BUDGETS = [
-  { id: "lt15", label: "Under ฿15M", labelTh: "ต่ำกว่า ฿15 ล้าน", min: 0, max: 15_000_000 },
-  { id: "15-30", label: "฿15M – ฿30M", labelTh: "฿15–30 ล้าน", min: 15_000_000, max: 30_000_000 },
-  { id: "gt30", label: "฿30M+", labelTh: "฿30 ล้านขึ้นไป", min: 30_000_000, max: Infinity },
+  { id: "lt14", label: "Under $400K", labelTh: "ต่ำกว่า ฿14 ล้าน", min: 0, max: 14_000_000 },
+  { id: "14-28", label: "$400K – $800K", labelTh: "฿14–28 ล้าน", min: 14_000_000, max: 28_000_000 },
+  { id: "gt28", label: "$800K+", labelTh: "฿28 ล้านขึ้นไป", min: 28_000_000, max: Infinity },
 ] as const;
 
 export function getProperty(id: string) {

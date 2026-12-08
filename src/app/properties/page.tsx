@@ -1,3 +1,4 @@
+import { usd } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Browse } from "@/components/browse";
@@ -6,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Browse properties",
-  description: "Vetted Bangkok homes open for fractional investment from ฿10,000.",
+  description: `Vetted Bangkok homes open for fractional investment from ${usd(10_000)}.`,
 };
 
 function BrowseSkeleton() {

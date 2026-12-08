@@ -5,6 +5,7 @@ import { ArrowUpRight, Building2, PiggyBank, UserRoundCheck } from "lucide-react
 import { LocalizedText } from "./localized-text";
 import { Money } from "./money";
 import { SectionLabel } from "./section-label";
+import { usd } from "@/lib/utils";
 
 const steps = [
   {
@@ -20,7 +21,7 @@ const steps = [
     icon: Building2,
     title: "Choose a property",
     titleTh: "เลือกทรัพย์ที่ต้องการลงทุน",
-    body: "Browse vetted homes with full financials, inspection reports and projected yields. Invest from as little as ฿10,000.",
+    body: `Browse vetted homes with full financials, inspection reports and projected yields. Invest from as little as ${usd(10_000)}.`,
     bodyTh: "ดูรายละเอียดการเงิน ผลตรวจสภาพ และอัตราผลตอบแทนครบถ้วน เลือกลงทุนเริ่มต้นเพียง ฿10,000",
   },
   {

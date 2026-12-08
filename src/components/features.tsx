@@ -12,6 +12,7 @@ import { SmartMatch } from "./smart-match";
 const payouts = [38, 42, 40, 47, 45, 52, 50, 58, 55, 63, 61, 72];
 const screeningChecks = 120;
 const monthlyPayoutMillions = 84;
+const monthlyPayoutUsdMillions = 2.4;
 
 const hotspots = [
   { area: "Thonglor", growth: "+12.4%" },
@@ -110,8 +111,8 @@ export function Features() {
               <div>
                 <p className="text-[11px] text-muted"><LocalizedText en="Paid out this month" th="ยอดจ่ายเดือนนี้" /></p>
                 <p className="mt-1 text-[26px] font-medium tracking-tight tabular-nums">
-                  <span className="sr-only"><LocalizedText en={`${monthlyPayoutMillions} million baht`} th={`${monthlyPayoutMillions} ล้านบาท`} /></span>
-                  <span aria-hidden="true">฿{Math.floor(monthlyPayoutMillions * payoutProgress)}M</span>
+                  <span className="sr-only"><LocalizedText en={`${monthlyPayoutUsdMillions} million dollars`} th={`${monthlyPayoutMillions} ล้านบาท`} /></span>
+                  <span aria-hidden="true"><LocalizedText en={`$${(monthlyPayoutUsdMillions * payoutProgress).toFixed(1)}M`} th={`฿${Math.floor(monthlyPayoutMillions * payoutProgress)}M`} /></span>
                 </p>
               </div>
               <span className="flex items-center gap-1 rounded-full bg-gain/10 px-2 py-0.5 text-[10px] font-semibold text-gain">

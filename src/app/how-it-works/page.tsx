@@ -1,3 +1,4 @@
+import { usd } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Cta } from "@/components/cta";
 import { HowItWorks } from "@/components/how-it-works";
@@ -6,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "Start investing in vetted Bangkok real estate in three simple steps from ฿10,000.",
+  description: `Start investing in vetted Bangkok real estate in three simple steps from ${usd(10_000)}.`,
 };
 
 export default function HowItWorksPage() {

@@ -8,6 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 import { LocalizedText } from "./localized-text";
 import { useUi } from "./app-provider";
+import { usd } from "@/lib/utils";
 
 export function Cta() {
   const { user } = useStore();
@@ -27,7 +28,7 @@ export function Cta() {
           </h2>
           <p className="mx-auto mt-4 max-w-[440px] text-[15px] leading-relaxed text-white/75">
             <LocalizedText
-              en="Join 20,000+ investors earning passive income from real estate, starting at just ฿10,000."
+              en={`Join 20,000+ investors earning passive income from real estate, starting at just ${usd(10_000)}.`}
               th="ร่วมกับนักลงทุนกว่า 20,000+ คน สร้างรายได้ค่าเช่าจากอสังหาฯ เริ่มต้นเพียง ฿10,000"
             />
           </p>

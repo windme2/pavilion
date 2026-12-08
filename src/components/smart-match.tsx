@@ -6,12 +6,16 @@ import { useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { AREA_LABELS_TH, AREAS, properties, type Property, type PropertyType } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
+import { THB_PER_USD } from "@/lib/utils";
 import { LocalizedText } from "./localized-text";
 
 type Criteria = { type?: PropertyType; beds?: number; maxPrice?: number; minYield?: number; area?: string };
 
-/** Tiny rule-based parser (EN + TH): good enough for a demo, swap for an LLM call later. */
-export function parse(q: string): Criteria {
+/**
+ * Tiny rule-based parser (EN + TH): good enough for a demo, swap for an LLM call later.
+ * Prices without a currency sign are read in `currency` (dollars in English, baht in Thai).
+ */
+export function parse(q: string, currency: "THB" | "USD" = "THB"): Criteria {
   const s = q.toLowerCase();
   const c: Criteria = {};
   if (/teak|บ้านไม้สัก|ไม้สัก/.test(s)) c.type = "Teak House";
@@ -20,14 +24,17 @@ export function parse(q: string): Criteria {
   else if (/house|home|townhouse|บ้าน|ทาวน์โฮม/.test(s)) c.type = "House";
   const beds = s.match(/(\d+)\s*-?\s*(?:bed|br|bedroom|ห้องนอน)/);
   if (beds) c.beds = +beds[1];
-  const price = s.match(/(?:under|below|<|max|up to|ไม่เกิน|ต่ำกว่า)\s*(฿)?\s*(\d[\d,]*(?:\.\d+)?)\s*(m\b|k\b|ล้าน|แสน|บาท)?/);
+  const price = s.match(/(?:under|below|<|max|up to|ไม่เกิน|ต่ำกว่า)\s*(฿|\$)?\s*(\d[\d,]*(?:\.\d+)?)\s*(m\b|k\b|ล้าน|แสน|บาท)?/);
   if (price) {
-    const [, currency, digits, unit] = price;
+    const [, sign, digits, unit] = price;
     const amount = Number(digits.replaceAll(",", ""));
-    if (unit === "m" || unit === "ล้าน") c.maxPrice = amount * 1e6;
-    else if (unit === "k") c.maxPrice = amount * 1e3;
-    else if (unit === "แสน") c.maxPrice = amount * 1e5;
-    else c.maxPrice = currency || unit === "บาท" || amount >= 1_000 ? amount : amount * 1e6;
+    const inBaht = sign === "฿" || (sign !== "$" && (currency === "THB" || ["ล้าน", "แสน", "บาท"].includes(unit)));
+    let value: number;
+    if (unit === "m" || unit === "ล้าน") value = amount * 1e6;
+    else if (unit === "k") value = amount * 1e3;
+    else if (unit === "แสน") value = amount * 1e5;
+    else value = sign || unit === "บาท" || amount >= 1_000 ? amount : amount * 1e6;
+    c.maxPrice = inBaht ? value : value * THB_PER_USD;
   }
   const yld = s.match(/(\d+(?:\.\d+)?)\s*%/);
   if (yld) c.minYield = +yld[1];
@@ -50,24 +57,24 @@ function score(p: Property, c: Criteria) {
   return Math.min(99, Math.round(58 + avg * 36 + p.yield * 0.6));
 }
 
-function chips(c: Criteria) {
+function chips(c: Criteria, money: (thb: number, options?: { short?: boolean }) => string) {
   const out: string[] = [];
   if (c.type) out.push(c.type);
   if (c.beds) out.push(`${c.beds}+ beds`);
-  if (c.maxPrice) out.push(`≤ ฿${c.maxPrice >= 1e6 ? `${c.maxPrice / 1e6}M` : `${c.maxPrice / 1e3}K`}`);
+  if (c.maxPrice) out.push(`≤ ${money(c.maxPrice, { short: true })}`);
   if (c.minYield) out.push(`${c.minYield}%+ yield`);
   if (c.area) out.push(c.area);
   return out;
 }
 
 export function SmartMatch() {
-  const { t } = useLang();
+  const { t, money, isTh } = useLang();
   const [q, setQ] = useState("");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const suggestionsId = useId();
   const examples = [
-    t("Sathorn condo under ฿10M", "คอนโดสาทร ไม่เกิน 10 ล้าน"),
+    t("Sathorn condo under $450K", "คอนโดสาทร ไม่เกิน 15 ล้าน"),
     t("Villa with 7% yield", "วิลล่าผลตอบแทน 7%"),
     t("House in Ari", "บ้านอารีย์"),
   ];
@@ -77,8 +84,8 @@ export function SmartMatch() {
     return text !== query && text.includes(query);
   });
   const showSuggestions = suggestionsOpen && suggestions.length > 0;
-  const criteria = useMemo(() => parse(q), [q]);
-  const tags = chips(criteria);
+  const criteria = useMemo(() => parse(q, isTh ? "THB" : "USD"), [q, isTh]);
+  const tags = chips(criteria, money);
   const hasCriteria = tags.length > 0;
   const matches = useMemo(
     () =>
@@ -166,7 +173,7 @@ export function SmartMatch() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium">{p.title}</p>
                 <p className="truncate text-[11px] text-white/50">
-                  {p.type} · {p.beds} bed · ฿{(p.price / 1e6).toFixed(1)}M · {p.yield}% yield
+                  {p.type} · {p.beds} bed · {money(p.price, { short: true })} · {p.yield}% yield
                 </p>
               </div>
               {hasCriteria && (

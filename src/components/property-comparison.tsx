@@ -7,7 +7,7 @@ import { ArrowUpRight, Scale, X } from "lucide-react";
 import { AREA_LABELS_TH, getProperty, PROPERTY_TYPE_LABELS_TH, type Property } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { live, monthlyIncome, useStore } from "@/lib/store";
-import { baht, bahtShort, cn } from "@/lib/utils";
+import { cn, THB_PER_USD } from "@/lib/utils";
 import { useUi } from "./app-provider";
 import { Modal } from "./modal";
 import { ShareLink } from "./share-link";
@@ -26,7 +26,8 @@ export function PropertyComparison({
   onCloseShared?: () => void;
 }) {
   const s = useStore();
-  const { t } = useLang();
+  const { t, money, isTh } = useLang();
+  const incomeBase = isTh ? 100_000 : 3_000 * THB_PER_USD;
   const { openInvest } = useUi();
   const [compareOpen, setCompareOpen] = useState(openFromLink);
   const comparedList = ids.map(getProperty).filter((property): property is Property => !!property);
@@ -105,15 +106,15 @@ export function PropertyComparison({
               </thead>
               <tbody className="divide-y divide-line">
                 {([
-                  [t("Property value", "มูลค่าทรัพย์"), (p: Property) => bahtShort(p.price)],
+                  [t("Property value", "มูลค่าทรัพย์"), (p: Property) => money(p.price, { short: true })],
                   [t("Net rental yield", "ผลตอบแทนค่าเช่าสุทธิ"), (p: Property) => t(`${p.yield}% / yr`, `${p.yield}% ต่อปี`), true],
                   [t("Est. appreciation", "มูลค่าเพิ่มโดยประมาณ"), (p: Property) => t(`${p.appreciation}% / yr`, `${p.appreciation}% ต่อปี`)],
                   [t("Total est. return", "ผลตอบแทนรวมโดยประมาณ"), (p: Property) => t(`${(p.yield + p.appreciation).toFixed(1)}% / yr`, `${(p.yield + p.appreciation).toFixed(1)}% ต่อปี`), true],
-                  [t("Income on ฿100K", "รายได้จากเงินลงทุน ฿100,000"), (p: Property) => t(`${baht(monthlyIncome(100_000, p))}/mo`, `${baht(monthlyIncome(100_000, p))} ต่อเดือน`), true],
+                  [t(`Income on ${money(incomeBase)}`, "รายได้จากเงินลงทุน ฿100,000"), (p: Property) => t(`${money(monthlyIncome(incomeBase, p))}/mo`, `${money(monthlyIncome(incomeBase, p))} ต่อเดือน`), true],
                   [t("Occupancy rate", "อัตราเข้าพัก"), (p: Property) => `${p.occupancy}%`],
                   [t("Lease remaining", "สัญญาเช่าคงเหลือ"), (p: Property) => p.leaseRemaining],
                   [t("Funded", "ระดมทุนแล้ว"), (p: Property) => `${Math.round(live(p, s).funded)}%`],
-                  [t("Min. investment", "ลงทุนขั้นต่ำ"), (p: Property) => baht(p.minInvest)],
+                  [t("Min. investment", "ลงทุนขั้นต่ำ"), (p: Property) => money(p.minInvest)],
                   [t("Hold period", "ระยะเวลาถือครอง"), (p: Property) => t(`${p.holdYears} years`, `${p.holdYears} ปี`)],
                 ] satisfies [string, (p: Property) => string, boolean?][]).map(([label, format, highlight]) => (
                   <tr key={label}>

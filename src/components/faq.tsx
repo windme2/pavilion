@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, usd } from "@/lib/utils";
 import { LocalizedText } from "./localized-text";
 import { SectionLabel } from "./section-label";
 
@@ -9,7 +9,7 @@ const faqs = [
   {
     q: "How much do I need to start investing?",
     qTh: "ต้องใช้เงินเริ่มต้นเท่าไหร่ในการลงทุน?",
-    a: "Most properties accept investments from ฿10,000 (~$285). Some premium listings have a higher minimum, which is always shown on the property card.",
+    a: `Most properties accept investments from ${usd(10_000)} (฿10,000). Some premium listings have a higher minimum, which is always shown on the property card.`,
     aTh: "ทรัพย์ส่วนใหญ่เริ่มต้นลงทุนได้ที่ ฿10,000 ส่วนทรัพย์ระดับพรีเมียมบางรายการอาจมีขั้นต่ำสูงกว่าเล็กน้อยซึ่งจะแสดงชัดเจนบนการ์ดทรัพย์",
   },
   {

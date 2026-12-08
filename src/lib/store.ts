@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { getProperty, type Property } from "./data";
 import { addDemoMonths } from "./demo-clock";
+import { usd } from "./utils";
 
 /**
  * Demo-only client store. Everything lives in localStorage so the demo
@@ -315,8 +316,7 @@ export const actions = {
     if (!state.user) throw new DemoError("Please sign in first.", "กรุณาเข้าสู่ระบบก่อน");
     if (!p) throw new DemoError("Property not found.", "ไม่พบทรัพย์นี้");
     if (!Number.isSafeInteger(amount) || amount < p.minInvest) {
-      const minimum = `฿${p.minInvest.toLocaleString("en-US")}`;
-      throw new DemoError(`Minimum investment is ${minimum}.`, `ลงทุนขั้นต่ำ ${minimum}`);
+      throw new DemoError(`Minimum investment is ${usd(p.minInvest)}.`, `ลงทุนขั้นต่ำ ฿${p.minInvest.toLocaleString("en-US")}`);
     }
     if (amount > state.wallet) throw new DemoError("Not enough funds in your wallet.", "เงินในกระเป๋าไม่เพียงพอ");
     if (amount > remaining(p, state)) throw new DemoError("Amount exceeds what's left to fund.", "จำนวนเงินเกินยอดระดมทุนที่เหลือ");

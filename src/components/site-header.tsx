@@ -6,7 +6,7 @@ import { Bell, Briefcase, CheckCircle2, ChevronRight, Heart, LogOut, Menu, Rotat
 import { getProperty, properties } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { actions, live, useStore } from "@/lib/store";
-import { baht, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useUi } from "./app-provider";
 import { KycDialog } from "./kyc-dialog";
 import { Logo } from "./logo";
@@ -52,7 +52,7 @@ function LangToggle() {
 
 function NotificationBell({ onOpenKyc }: { onOpenKyc: () => void }) {
   const s = useStore();
-  const { t } = useLang();
+  const { t, money } = useLang();
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState<string[]>([]);
   const ref = useRef<HTMLDivElement>(null);
@@ -81,8 +81,8 @@ function NotificationBell({ onOpenKyc }: { onOpenKyc: () => void }) {
       id: `payout-${latestPayout.id}`,
       title: t("Rental payout credited", "ได้รับเงินปันผลค่าเช่าแล้ว"),
       body: t(
-        `+${baht(latestPayout.amount)} from ${p?.title ?? "your portfolio"}`,
-        `รับเข้ากระเป๋า +${baht(latestPayout.amount)} จาก ${p?.title ?? "พอร์ตของคุณ"}`,
+        `+${money(latestPayout.amount)} from ${p?.title ?? "your portfolio"}`,
+        `รับเข้ากระเป๋า +${money(latestPayout.amount)} จาก ${p?.title ?? "พอร์ตของคุณ"}`,
       ),
       href: "/portfolio",
     });
