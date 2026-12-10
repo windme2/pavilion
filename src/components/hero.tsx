@@ -188,7 +188,7 @@ function SearchBar({
 }
 
 function LiveActivity() {
-  const { money } = useLang();
+  const { money, t } = useLang();
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI((v) => (v + 1) % activity.length), 3800);
@@ -205,19 +205,20 @@ function LiveActivity() {
         <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-gain ring-2 ring-white" />
       </span>
       <p className="text-[11px] leading-tight">
-        <span className="font-semibold">{a.name}</span> invested <span className="font-semibold text-gain">{money(a.amount)}</span>
+        <span className="font-semibold">{a.name}</span> {t("invested", "ลงทุน")} <span className="font-semibold text-gain">{money(a.amount)}</span>
         <br />
-        <span className="text-muted">in {a.property} · just now</span>
+        <span className="text-muted">{t(`in ${a.property} · just now`, `ใน ${a.property} · เมื่อสักครู่`)}</span>
       </p>
     </div>
   );
 }
 
 function MarketPulse() {
+  const { t } = useLang();
   return (
     <div className="w-[210px] rounded-2xl bg-white/95 p-3.5 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.3)] ring-1 ring-black/5 backdrop-blur">
       <div className="flex items-center justify-between">
-        <p className="text-[11px] text-muted">Bangkok avg. rental yield</p>
+        <p className="text-[11px] text-muted">{t("Bangkok avg. rental yield", "ผลตอบแทนค่าเช่าเฉลี่ยกรุงเทพฯ")}</p>
         <span className="relative flex size-2">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-gain opacity-60" />
           <span className="relative inline-flex size-2 rounded-full bg-gain" />
@@ -226,7 +227,7 @@ function MarketPulse() {
       <div className="mt-1 flex items-end justify-between">
         <p className="text-[24px] leading-none font-medium tracking-tight">7.1%</p>
         <span className="flex items-center gap-0.5 text-[10px] font-semibold text-gain">
-          <TrendingUp className="size-3" /> +0.4% QoQ
+          <TrendingUp className="size-3" /> {t("+0.4% QoQ", "+0.4% จากไตรมาสก่อน")}
         </span>
       </div>
       <svg viewBox="0 0 180 36" className="mt-2 h-9 w-full" aria-hidden>
@@ -282,6 +283,10 @@ export function Hero() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
   const [showClusters, setShowClusters] = useState(true);
+  const areaName = (area: string) => t(area, AREA_LABELS_TH[area] ?? area);
+  const clusterToggleLabel = showClusters
+    ? t("Hide area clusters", "ซ่อนกลุ่มทรัพย์รายย่าน")
+    : t("Show area clusters", "แสดงกลุ่มทรัพย์รายย่าน");
   const [area, setArea] = useState("");
   const [type, setType] = useState("");
   const [budget, setBudget] = useState("");
@@ -494,18 +499,18 @@ export function Hero() {
         )}
         <div className="absolute top-4 right-4 z-40 flex flex-col items-end gap-2">
           <div className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
-            <button aria-label="Zoom in" onClick={() => setZoom((z) => clampZoom(z + 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
+            <button aria-label={t("Zoom in", "ซูมเข้า")} onClick={() => setZoom((z) => clampZoom(z + 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
               <Plus className="size-3.5" />
             </button>
             <span className="h-px bg-line" />
-            <button aria-label="Zoom out" onClick={() => setZoom((z) => clampZoom(z - 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
+            <button aria-label={t("Zoom out", "ซูมออก")} onClick={() => setZoom((z) => clampZoom(z - 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
               <Minus className="size-3.5" />
             </button>
           </div>
           <button
-            aria-label={showClusters ? "Hide area clusters" : "Show area clusters"}
+            aria-label={clusterToggleLabel}
             aria-pressed={showClusters}
-            title={showClusters ? "Hide area clusters" : "Show area clusters"}
+            title={clusterToggleLabel}
             onClick={() => setShowClusters((v) => !v)}
             className={cn(
               "hidden size-8 place-items-center rounded-xl shadow-sm ring-1 ring-line sm:grid",
@@ -529,13 +534,13 @@ export function Hero() {
               setZoom((z) => Math.min(1.3, Math.max(z, 1.15)));
               if (nearest) setActiveId(nearest.id);
             }}
-            aria-label={`Explore ${c.label} area`}
+            aria-label={t(`Explore ${c.label} area`, `ดูทรัพย์ย่าน${areaName(c.label)}`)}
             className="pin-pulse group absolute z-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-ink text-[12px] font-semibold text-white ring-4 ring-white/70 transition-[left,top,transform] duration-700 ease-out hover:scale-110"
             style={{ left: pos.x, top: pos.y }}
           >
             {c.count}
             <span className="pointer-events-none absolute top-full mt-2 rounded-md bg-ink px-2 py-1 text-[10px] font-medium whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100">
-              {c.count} properties in {c.label} · Click to inspect
+              {t(`${c.count} properties in ${c.label} · Click to inspect`, `${c.count} ทรัพย์ในย่าน${areaName(c.label)} · กดเพื่อดู`)}
             </span>
           </button>
         ))}
@@ -546,7 +551,7 @@ export function Hero() {
             <button
               key={p.id}
               onClick={() => setActiveId(isActive ? null : p.id)}
-              aria-label={`Show ${p.title}`}
+              aria-label={t(`Show ${p.title}`, `ดู ${p.title}`)}
               aria-pressed={isActive}
               className={cn(
                 "group absolute -translate-x-1/2 -translate-y-1/2 transition-[left,top] duration-700 ease-out",
@@ -578,7 +583,7 @@ export function Hero() {
                   isActive ? "opacity-0" : "translate-x-[-4px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
                 )}
               >
-                {p.area} · {money(p.price, { short: true })}
+                {areaName(p.area)} · {money(p.price, { short: true })}
               </span>
             </button>
           );

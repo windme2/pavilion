@@ -35,6 +35,8 @@ export type Property = {
   tenantType: string;
   description: string;
   highlights: string[];
+  /** Thai copy of the text fields above */
+  th: { description: string; highlights: string[]; tenantType: string; leaseRemaining: string };
 };
 
 export const properties: Property[] = [
@@ -46,6 +48,12 @@ export const properties: Property[] = [
     occupancy: 98, leaseRemaining: "26 months", tenantType: "Corporate executive",
     description: "A four-bedroom garden villa on a quiet soi off Thonglor, leased to a corporate tenant on a three-year contract. Walking distance to BTS Thong Lo, international schools and the Sukhumvit dining strip.",
     highlights: ["Corporate lease to 2028", "5 min walk to BTS", "Private pool & garden"],
+    th: {
+      description: "วิลล่าสวน 4 ห้องนอนในซอยเงียบย่านทองหล่อ ปล่อยเช่าให้ผู้เช่านิติบุคคลด้วยสัญญา 3 ปี เดินไป BTS ทองหล่อ โรงเรียนนานาชาติ และย่านร้านอาหารสุขุมวิทได้สะดวก",
+      highlights: ["สัญญาเช่านิติบุคคลถึงปี 2571", "เดิน 5 นาทีถึง BTS", "สระว่ายน้ำและสวนส่วนตัว"],
+      tenantType: "ผู้บริหารบริษัท",
+      leaseRemaining: "26 เดือน",
+    },
   },
   {
     id: "p2", title: "Sathorn Sky Residence", area: "Sathorn", location: "Sathorn, Bangkok", type: "Condo",
@@ -55,6 +63,12 @@ export const properties: Property[] = [
     occupancy: 96, leaseRemaining: "14 months", tenantType: "Expat finance lead",
     description: "High-floor two-bedroom unit in the heart of the Sathorn business district with skyline views. Strong demand from expat professionals keeps vacancy under 4%.",
     highlights: ["32nd floor, city view", "Vacancy < 4%", "Fully furnished"],
+    th: {
+      description: "ห้อง 2 ห้องนอนชั้นสูงใจกลางย่านธุรกิจสาทร เห็นวิวตึกสูงของเมือง ชาวต่างชาติวัยทำงานต้องการเช่ามาก อัตราห้องว่างจึงต่ำกว่า 4%",
+      highlights: ["ชั้น 32 วิวเมือง", "ห้องว่างต่ำกว่า 4%", "เฟอร์นิเจอร์ครบพร้อมอยู่"],
+      tenantType: "ผู้บริหารการเงินชาวต่างชาติ",
+      leaseRemaining: "14 เดือน",
+    },
   },
   {
     id: "p3", title: "Ari Courtyard House", area: "Ari", location: "Ari, Bangkok", type: "House",
@@ -64,6 +78,12 @@ export const properties: Property[] = [
     occupancy: 97, leaseRemaining: "19 months", tenantType: "Long-term family",
     description: "Renovated three-bedroom townhouse around a shaded courtyard in leafy Ari, one of Bangkok's fastest-appreciating neighbourhoods. Let to a family on a two-year lease.",
     highlights: ["Renovated 2024", "Top appreciation area", "Near BTS Ari"],
+    th: {
+      description: "ทาวน์เฮาส์ 3 ห้องนอนรีโนเวตใหม่ รอบลานกลางบ้านร่มรื่นในย่านอารีย์ ซึ่งเป็นหนึ่งในย่านที่ราคาขึ้นเร็วที่สุดของกรุงเทพฯ ปล่อยเช่าให้ครอบครัวด้วยสัญญา 2 ปี",
+      highlights: ["รีโนเวตปี 2567", "ย่านราคาขึ้นเร็ว", "ใกล้ BTS อารีย์"],
+      tenantType: "ครอบครัวเช่าระยะยาว",
+      leaseRemaining: "19 เดือน",
+    },
   },
   {
     id: "p4", title: "Bang Krachao Teak Retreat", area: "Bang Krachao", location: "Bang Krachao, Samut Prakan", type: "Teak House",
@@ -73,6 +93,12 @@ export const properties: Property[] = [
     occupancy: 86, leaseRemaining: "Managed short-stay", tenantType: "Boutique hospitality",
     description: "A restored Thai teak house in Bangkok's green lung, operated as a boutique short-stay rental. Higher yield from tourism demand, with seasonal variation.",
     highlights: ["Short-stay rental", "Restored teak, 2022", "Riverside green zone"],
+    th: {
+      description: "เรือนไม้สักไทยที่บูรณะใหม่ในพื้นที่สีเขียวที่ได้ชื่อว่าปอดของคนกรุงเทพฯ บริหารเป็นที่พักบูทีคระยะสั้น ให้ผลตอบแทนสูงจากนักท่องเที่ยว แต่รายได้ขึ้นลงตามฤดูกาล",
+      highlights: ["ที่พักระยะสั้น", "บูรณะเรือนไม้สักปี 2565", "พื้นที่สีเขียวริมแม่น้ำ"],
+      tenantType: "ที่พักบูทีค",
+      leaseRemaining: "บริหารเป็นที่พักระยะสั้น",
+    },
   },
   {
     id: "p5", title: "On Nut Pool Villa", area: "On Nut", location: "On Nut, Bangkok", type: "Villa",
@@ -82,6 +108,12 @@ export const properties: Property[] = [
     occupancy: 95, leaseRemaining: "22 months", tenantType: "Relocating family",
     description: "Modern four-bedroom pool villa in a gated community near BTS On Nut. Popular with relocating families, with long average tenancies.",
     highlights: ["Gated community", "Private pool", "Avg. tenancy 3.2 yrs"],
+    th: {
+      description: "พูลวิลล่าโมเดิร์น 4 ห้องนอนในหมู่บ้านระบบปิดใกล้ BTS อ่อนนุช เป็นที่นิยมของครอบครัวที่ย้ายมาทำงานในไทย และผู้เช่ามักอยู่ยาว",
+      highlights: ["หมู่บ้านระบบปิด", "สระว่ายน้ำส่วนตัว", "ผู้เช่าอยู่เฉลี่ย 3.2 ปี"],
+      tenantType: "ครอบครัวที่ย้ายมาทำงาน",
+      leaseRemaining: "22 เดือน",
+    },
   },
   {
     id: "p6", title: "Chao Phraya Riverside Estate", area: "Khlong San", location: "Khlong San, Bangkok", type: "Villa",
@@ -91,6 +123,12 @@ export const properties: Property[] = [
     occupancy: 100, leaseRemaining: "34 months", tenantType: "Diplomatic residence",
     description: "Flagship five-bedroom estate with private river frontage opposite ICONSIAM, leased to an embassy as a residence. Our highest-yielding property this year.",
     highlights: ["Embassy lease", "Private pier", "Opposite ICONSIAM"],
+    th: {
+      description: "คฤหาสน์ 5 ห้องนอนติดริมแม่น้ำ ตรงข้ามไอคอนสยาม ปล่อยเช่าให้สถานทูตใช้เป็นที่พัก และเป็นทรัพย์ที่ให้ผลตอบแทนสูงสุดของเราในปีนี้",
+      highlights: ["สัญญาเช่ากับสถานทูต", "ท่าเรือส่วนตัว", "ตรงข้ามไอคอนสยาม"],
+      tenantType: "บ้านพักทางการทูต",
+      leaseRemaining: "34 เดือน",
+    },
   },
   {
     id: "p7", title: "Rama 9 Modern Duplex", area: "Rama 9", location: "Rama 9, Bangkok", type: "House",
@@ -100,6 +138,12 @@ export const properties: Property[] = [
     occupancy: 94, leaseRemaining: "16 months", tenantType: "Tech founder",
     description: "Glass-fronted duplex in Bangkok's new CBD, steps from the MRT and the upcoming Rama 9 business district. Strong capital growth outlook.",
     highlights: ["New CBD", "Built 2022", "MRT Phra Ram 9"],
+    th: {
+      description: "ดูเพล็กซ์ผนังกระจกในย่าน CBD ใหม่ของกรุงเทพฯ เดินไม่กี่ก้าวถึง MRT และโครงการพัฒนาย่านพระราม 9 แนวโน้มราคาเติบโตดี",
+      highlights: ["ย่าน CBD ใหม่", "สร้างปี 2565", "MRT พระราม 9"],
+      tenantType: "ผู้ก่อตั้งบริษัทเทค",
+      leaseRemaining: "16 เดือน",
+    },
   },
   {
     id: "p8", title: "Ramkhamhaeng Family Home", area: "Bang Kapi", location: "Bang Kapi, Bangkok", type: "House",
@@ -109,6 +153,12 @@ export const properties: Property[] = [
     occupancy: 96, leaseRemaining: "18 months", tenantType: "Local family",
     description: "Spacious four-bedroom family home near the university district with steady local rental demand and low maintenance costs.",
     highlights: ["Near university", "Low maintenance", "Large garden"],
+    th: {
+      description: "บ้านครอบครัว 4 ห้องนอนกว้างขวางใกล้ย่านมหาวิทยาลัย คนในพื้นที่ต้องการเช่าต่อเนื่อง และค่าบำรุงรักษาต่ำ",
+      highlights: ["ใกล้มหาวิทยาลัย", "ค่าบำรุงรักษาต่ำ", "สวนกว้าง"],
+      tenantType: "ครอบครัวคนไทย",
+      leaseRemaining: "18 เดือน",
+    },
   },
   {
     id: "p9", title: "Pinklao Riverside Condo", area: "Bang Phlat", location: "Bang Phlat, Bangkok", type: "Condo",
@@ -118,6 +168,12 @@ export const properties: Property[] = [
     occupancy: 93, leaseRemaining: "12 months", tenantType: "Medical professional",
     description: "Two-bedroom river-view condo on the Thonburi side, a short hop to the Old Town. An entry-level property with a short hold period.",
     highlights: ["River view", "4-year hold", "Entry-level price"],
+    th: {
+      description: "คอนโด 2 ห้องนอนวิวแม่น้ำฝั่งธนบุรี เดินทางเข้าเกาะรัตนโกสินทร์ได้สะดวก ราคาเข้าถึงง่ายและถือครองไม่นาน เหมาะเป็นทรัพย์แรก",
+      highlights: ["วิวแม่น้ำ", "ถือครอง 4 ปี", "ราคาเข้าถึงง่าย"],
+      tenantType: "บุคลากรทางการแพทย์",
+      leaseRemaining: "12 เดือน",
+    },
   },
   {
     id: "p10", title: "Ekkamai Loft Townhome", area: "Ekkamai", location: "Ekkamai, Bangkok", type: "House",
@@ -127,6 +183,12 @@ export const properties: Property[] = [
     occupancy: 97, leaseRemaining: "20 months", tenantType: "Creative director",
     description: "Double-height modern townhome tucked into a leafy Ekkamai lane, minutes from Donki Mall and BTS Ekkamai. High demand from Japanese and European expats.",
     highlights: ["Double-height living", "Expat hotspot", "Private roof deck"],
+    th: {
+      description: "ทาวน์โฮมโมเดิร์นโถงเพดานสูงโปร่งในซอยร่มรื่นย่านเอกมัย ไม่กี่นาทีถึงดองกิ มอลล์ และ BTS เอกมัย เป็นที่ต้องการของชาวญี่ปุ่นและชาวยุโรปที่ทำงานในไทย",
+      highlights: ["ห้องนั่งเล่นเพดานสูงโปร่ง", "ย่านยอดนิยมของชาวต่างชาติ", "ดาดฟ้าส่วนตัว"],
+      tenantType: "ครีเอทีฟไดเรกเตอร์",
+      leaseRemaining: "20 เดือน",
+    },
   },
   {
     id: "p11", title: "Phrom Phong Park Suite", area: "Phrom Phong", location: "Phrom Phong, Bangkok", type: "Condo",
@@ -136,6 +198,12 @@ export const properties: Property[] = [
     occupancy: 99, leaseRemaining: "24 months", tenantType: "Corporate lease",
     description: "Overlooking Benchasiri Park and EmQuartier, this corner two-bedroom residence delivers consistent corporate occupancy year-round.",
     highlights: ["Park view", "Steps to BTS Phrom Phong", "99% historic occupancy"],
+    th: {
+      description: "ห้องมุม 2 ห้องนอน วิวสวนเบญจสิริและเอ็มควอเทียร์ มีนิติบุคคลเช่าต่อเนื่องตลอดทั้งปี",
+      highlights: ["วิวสวน", "ใกล้ BTS พร้อมพงษ์", "อัตราเข้าพักย้อนหลัง 99%"],
+      tenantType: "เช่าโดยนิติบุคคล",
+      leaseRemaining: "24 เดือน",
+    },
   },
   {
     id: "p12", title: "Silom Heritage Condo", area: "Silom", location: "Silom, Bangkok", type: "Condo",
@@ -145,6 +213,12 @@ export const properties: Property[] = [
     occupancy: 95, leaseRemaining: "15 months", tenantType: "Banking analyst",
     description: "Quiet, bright corner condo near Lumphini Park and Sala Daeng interchange, tailored for CBD professionals seeking walkable living.",
     highlights: ["3 min to Lumphini Park", "Dual BTS/MRT access", "Low common fee"],
+    th: {
+      description: "คอนโดห้องมุมเงียบสงบ แสงธรรมชาติดี ใกล้สวนลุมพินีและสถานีศาลาแดง เหมาะกับคนทำงานย่านสีลม-สาทรที่อยากเดินไปทำงานได้",
+      highlights: ["3 นาทีถึงสวนลุมพินี", "เชื่อมทั้ง BTS และ MRT", "ค่าส่วนกลางต่ำ"],
+      tenantType: "นักวิเคราะห์ธนาคาร",
+      leaseRemaining: "15 เดือน",
+    },
   },
   {
     id: "p13", title: "Asok Executive Penthouse", area: "Asok", location: "Asok, Bangkok", type: "Condo",
@@ -154,6 +228,12 @@ export const properties: Property[] = [
     occupancy: 96, leaseRemaining: "21 months", tenantType: "Regional VP",
     description: "Three-bedroom executive suite right by the Asok–Sukhumvit interchange with panoramic city views and dedicated private lift access.",
     highlights: ["Private lift lobby", "BTS & MRT interchange", "High rental demand"],
+    th: {
+      description: "ห้องชุดระดับพรีเมียม 3 ห้องนอน ติดสถานีเปลี่ยนสาย BTS อโศกและ MRT สุขุมวิท วิวเมืองแบบพาโนรามา พร้อมลิฟต์ส่วนตัว",
+      highlights: ["โถงลิฟต์ส่วนตัว", "สถานีเปลี่ยนสาย BTS–MRT", "ความต้องการเช่าสูง"],
+      tenantType: "รองประธานระดับภูมิภาค",
+      leaseRemaining: "21 เดือน",
+    },
   },
   {
     id: "p14", title: "Bang Na Resort Villa", area: "Bang Na", location: "Bang Na, Bangkok", type: "Villa",
@@ -163,6 +243,12 @@ export const properties: Property[] = [
     occupancy: 94, leaseRemaining: "28 months", tenantType: "International school family",
     description: "Resort-style pool villa in an exclusive low-density compound near Bangkok Patana School and Mega Bangna, favoured by long-stay expat families.",
     highlights: ["Near intl. schools", "Built 2023", "Saltwater lap pool"],
+    th: {
+      description: "พูลวิลล่าสไตล์รีสอร์ตในโครงการบ้านไม่หนาแน่น ใกล้โรงเรียนบางกอกพัฒนาและเมกาบางนา เป็นที่นิยมของครอบครัวชาวต่างชาติที่อยู่ระยะยาว",
+      highlights: ["ใกล้โรงเรียนนานาชาติ", "สร้างปี 2566", "สระว่ายน้ำระบบเกลือ"],
+      tenantType: "ครอบครัวที่ลูกเรียนนานาชาติ",
+      leaseRemaining: "28 เดือน",
+    },
   },
   {
     id: "p15", title: "Phaya Thai Garden Teak", area: "Phaya Thai", location: "Phaya Thai, Bangkok", type: "Teak House",
@@ -172,6 +258,12 @@ export const properties: Property[] = [
     occupancy: 91, leaseRemaining: "Managed boutique lease", tenantType: "Design studio & stay",
     description: "Characterful contemporary teak residence near Airport Rail Link Phaya Thai, leased to a boutique hospitality operator with strong occupancy.",
     highlights: ["Airport Rail Link", "Heritage teak design", "Operator guarantee"],
+    th: {
+      description: "เรือนไม้สักร่วมสมัยที่มีเอกลักษณ์ ใกล้แอร์พอร์ตเรลลิงก์พญาไท ปล่อยเช่าให้ผู้ประกอบการที่พักบูทีคซึ่งมีอัตราเข้าพักสูง",
+      highlights: ["ใกล้แอร์พอร์ตเรลลิงก์", "งานไม้สักแบบดั้งเดิม", "ผู้ประกอบการรับประกันรายได้"],
+      tenantType: "สตูดิโอออกแบบและที่พัก",
+      leaseRemaining: "เช่าโดยผู้ประกอบการที่พัก",
+    },
   },
   {
     id: "p16", title: "Ladprao Courtyard Residence", area: "Ladprao", location: "Ladprao, Bangkok", type: "House",
@@ -181,6 +273,12 @@ export const properties: Property[] = [
     occupancy: 95, leaseRemaining: "17 months", tenantType: "Young family",
     description: "Minimalist three-bedroom home close to MRT Phahon Yothin and Central Ladprao, offering balanced yield and steady suburban appreciation.",
     highlights: ["Near MRT & Central", "Solar roof installed", "Quiet cul-de-sac"],
+    th: {
+      description: "บ้านมินิมอล 3 ห้องนอนใกล้ MRT พหลโยธินและเซ็นทรัลลาดพร้าว ผลตอบแทนสมดุล และราคาเติบโตสม่ำเสมอแบบย่านที่อยู่อาศัย",
+      highlights: ["ใกล้ MRT และเซ็นทรัล", "ติดตั้งโซลาร์รูฟแล้ว", "ซอยตันเงียบสงบ"],
+      tenantType: "ครอบครัวรุ่นใหม่",
+      leaseRemaining: "17 เดือน",
+    },
   },
 ];
 
@@ -203,7 +301,23 @@ export const AREA_LABELS_TH: Record<string, string> = {
   "Bang Na": "บางนา",
   "Phaya Thai": "พญาไท",
   "Ladprao": "ลาดพร้าว",
+  // map cluster areas
+  "Siam": "สยาม",
+  "Huai Khwang": "ห้วยขวาง",
+  "Bangkok Noi": "บางกอกน้อย",
 };
+
+const PROVINCE_LABELS_TH: Record<string, string> = {
+  Bangkok: "กรุงเทพฯ",
+  "Samut Prakan": "สมุทรปราการ",
+};
+
+/** "Thonglor, Bangkok" in English, "ทองหล่อ กรุงเทพฯ" in Thai. */
+export function locationLabel(p: Property, isTh: boolean) {
+  if (!isTh) return p.location;
+  const province = p.location.split(", ").at(-1) ?? "";
+  return [AREA_LABELS_TH[p.area] ?? p.area, PROVINCE_LABELS_TH[province] ?? province].join(" ");
+}
 
 export const PROPERTY_TYPE_LABELS_TH: Record<PropertyType, string> = {
   House: "บ้าน",

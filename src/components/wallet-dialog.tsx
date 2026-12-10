@@ -17,7 +17,7 @@ const BANKS = [
 ] as const;
 
 /** Crisp deterministic SVG QR visual that updates slightly with the deposit amount. */
-function PromptPayQr({ amount }: { amount: number }) {
+function PromptPayQr({ amount, label }: { amount: number; label: string }) {
   const cells = useMemo(() => {
     const size = 21;
     const seed = (amount || 10000) * 2654435761;
@@ -45,7 +45,7 @@ function PromptPayQr({ amount }: { amount: number }) {
   );
 
   return (
-    <svg viewBox="0 0 21 21" className="size-36 shrink-0" role="img" aria-label="Demo PromptPay QR code">
+    <svg viewBox="0 0 21 21" className="size-36 shrink-0" role="img" aria-label={label}>
       <rect width="21" height="21" fill="#ffffff" />
       {finder(0, 0)}
       {finder(14, 0)}
@@ -177,11 +177,11 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
           <div className="mt-5 overflow-hidden rounded-2xl bg-white ring-1 ring-line">
             <div className="flex items-center justify-between bg-[#113566] px-4 py-2 text-white">
               <span className="text-[11px] font-semibold tracking-wider uppercase">Thai QR Payment · PromptPay</span>
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium">Demo</span>
+              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium">{t("Demo", "เดโม")}</span>
             </div>
             <div className="flex flex-col items-center gap-4 p-4 sm:flex-row">
               <div className="rounded-xl bg-white p-2 ring-1 ring-line">
-                <PromptPayQr amount={amount} />
+                <PromptPayQr amount={amount} label={t("Demo PromptPay QR code", "คิวอาร์โค้ดพร้อมเพย์จำลอง")} />
               </div>
               <div className="min-w-0 flex-1 text-center sm:text-left">
                 <p className="text-[11px] text-muted">{t("Recipient", "ผู้รับเงิน")}</p>
@@ -190,7 +190,7 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
                 <p className="text-[20px] font-semibold text-gain">{money(amount)}</p>
                 {!isTh && <p className="text-[11px] text-muted">{formatCurrency(amount, "THB")} by PromptPay</p>}
                 <p className="mt-1.5 flex items-center justify-center gap-1 text-[11px] text-muted sm:justify-start">
-                  <CheckCircle2 className="size-3.5 text-gain" /> Ref: {refCode}
+                  <CheckCircle2 className="size-3.5 text-gain" /> {t("Ref:", "อ้างอิง:")} {refCode}
                 </p>
               </div>
             </div>

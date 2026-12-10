@@ -124,7 +124,7 @@ export function KycDialog({ onClose }: { onClose: () => void }) {
       >
         {kyc.verified
           ? t("Update KYC & risk profile", "อัปเดตข้อมูล KYC และความเสี่ยง")
-          : t("Verify identity now (Demo)", "ยืนยันตัวตนทันที (Demo)")}
+          : t("Verify identity now (Demo)", "ยืนยันตัวตนทันที (เดโม)")}
       </button>
     </Modal>
   );

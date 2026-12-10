@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BadgeCheck, TrendingUp } from "lucide-react";
+import { AREA_LABELS_TH } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 import { useCountUp } from "@/lib/use-count-up";
 import { LocalizedText } from "./localized-text";
 import { SectionLabel } from "./section-label";
@@ -23,6 +25,7 @@ const hotspots = [
 export function Features() {
   const { ref: screeningRef, progress: screeningProgress } = useCountUp();
   const { ref: payoutRef, progress: payoutProgress } = useCountUp();
+  const { t } = useLang();
   return (
     <section id="about" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-[1200px] px-6">
@@ -159,7 +162,7 @@ export function Features() {
                 </div>
                 <Link
                   href="/#map"
-                  aria-label="Explore the map"
+                  aria-label={t("Explore the map", "ดูแผนที่ทรัพย์")}
                   className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-accent hover:text-white"
                 >
                   <ArrowUpRight className="size-5" />
@@ -168,7 +171,7 @@ export function Features() {
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-3.5 text-[12px]">
                 {hotspots.map((h) => (
                   <div key={h.area} className="flex items-baseline gap-1.5">
-                    <span className="text-white/70">{h.area}</span>
+                    <span className="text-white/70">{t(h.area, AREA_LABELS_TH[h.area] ?? h.area)}</span>
                     <span className="font-semibold text-[#6ee38a]">{h.growth}</span>
                   </div>
                 ))}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
+import { LocalizedText } from "@/components/localized-text";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { cn } from "@/lib/utils";
@@ -80,6 +81,12 @@ const PAGES = {
 
 type Slug = keyof typeof PAGES;
 
+const TITLES_TH: Record<Slug, string> = {
+  terms: "ข้อกำหนดการใช้งาน",
+  privacy: "นโยบายความเป็นส่วนตัว",
+  risk: "คำเตือนความเสี่ยง",
+};
+
 export function generateStaticParams() {
   return (Object.keys(PAGES) as Slug[]).map((slug) => ({ slug }));
 }
@@ -96,7 +103,7 @@ export default function LegalPage({ params }: { params: Promise<{ slug: string }
       <SiteHeader />
       <main className="mx-auto max-w-[820px] px-6 py-14">
         <Link href="/" className="inline-flex min-h-6 items-center gap-1.5 text-[13px] text-muted hover:text-ink">
-          <ArrowLeft className="size-3.5" /> Back to home
+          <ArrowLeft className="size-3.5" /> <LocalizedText en="Back to home" th="กลับหน้าแรก" />
         </Link>
         <Suspense fallback={<LegalSkeleton />}>
           <LegalContent params={params} />
@@ -127,11 +134,11 @@ async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
       <div className="mt-6 flex flex-wrap gap-2">
         {(
           [
-            ["terms", "Terms"],
-            ["privacy", "Privacy"],
-            ["risk", "Risk disclosure"],
+            ["terms", "Terms", "ข้อกำหนด"],
+            ["privacy", "Privacy", "ความเป็นส่วนตัว"],
+            ["risk", "Risk disclosure", "คำเตือนความเสี่ยง"],
           ] as const
-        ).map(([k, label]) => (
+        ).map(([k, label, labelTh]) => (
           <Link
             key={k}
             href={`/legal/${k}`}
@@ -140,20 +147,27 @@ async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
               k === slug ? "bg-ink text-white" : "bg-canvas text-muted hover:text-ink",
             )}
           >
-            {label}
+            <LocalizedText en={label} th={labelTh} />
           </Link>
         ))}
       </div>
 
-      <h1 className="mt-6 text-[34px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{page.title}</h1>
-      <p className="mt-2 text-[12px] text-muted">{page.updated}</p>
+      <h1 className="mt-6 text-[34px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">
+        <LocalizedText en={page.title} th={TITLES_TH[slug as Slug]} />
+      </h1>
+      <p className="mt-2 text-[12px] text-muted">
+        <LocalizedText en={page.updated} th="ปรับปรุงล่าสุด: เมษายน 2569" />
+      </p>
+      <p lang="th" className="th-only mt-4 rounded-xl bg-canvas px-4 py-3 text-[13px] leading-relaxed text-ink/80">
+        เอกสารฉบับนี้มีเฉพาะภาษาอังกฤษ เนื้อหาด้านล่างจึงแสดงเป็นภาษาอังกฤษ
+      </p>
 
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-cream p-4 text-[13px] leading-relaxed text-ink/80">
         <ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent" />
-        <p>{page.intro}</p>
+        <p lang="en">{page.intro}</p>
       </div>
 
-      <div className="mt-8 space-y-6">
+      <div lang="en" className="mt-8 space-y-6">
         {page.sections.map((sec) => (
           <section key={sec.heading} className="border-b border-line pb-6 last:border-0">
             <h2 className="text-[17px] font-semibold tracking-tight">{sec.heading}</h2>
