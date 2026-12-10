@@ -53,7 +53,7 @@ export function Cta() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("Enter your email", "กรอกอีเมลของคุณ")}
-                aria-label="Email"
+                aria-label={t("Email", "อีเมล")}
                 className="min-w-0 flex-1 bg-transparent px-4 text-[14px] text-white outline-none placeholder:text-white/60"
               />
               <button className="flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-ink transition-transform hover:scale-[1.03]">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Bath, BedDouble, Heart, MapPin, Maximize, Star, Users, X } from "lucide-react";
-import type { Property } from "@/lib/data";
+import { AREA_LABELS_TH, PROPERTY_TYPE_LABELS_TH, type Property } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { live, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ import { useUi } from "./app-provider";
 export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void }) {
   const [slide, setSlide] = useState(0);
   const s = useStore();
-  const { money } = useLang();
+  const { isTh, money, t } = useLang();
   const { toggleSave, openInvest } = useUi();
   const l = live(p, s);
   const liked = s.saved.includes(p.id);
@@ -33,20 +33,20 @@ export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void 
         ))}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2">
           <div className="flex gap-1">
-            {p.isNew && <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold">New</span>}
-            <span className="rounded-md bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">{p.type}</span>
+            {p.isNew && <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold">{t("New", "ใหม่")}</span>}
+            <span className="rounded-md bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">{t(p.type, PROPERTY_TYPE_LABELS_TH[p.type])}</span>
           </div>
           <div className="flex gap-1">
             <button
               onClick={() => toggleSave(p.id)}
-              aria-label={liked ? "Remove from saved" : "Save"}
+              aria-label={liked ? t("Remove from saved", "นำออกจากรายการบันทึก") : t("Save property", "บันทึกทรัพย์")}
               className="grid size-7 place-items-center rounded-full bg-white/90 backdrop-blur transition-transform hover:scale-110"
             >
               <Heart className={cn("size-3.5", liked && "fill-accent text-accent")} />
             </button>
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("Close", "ปิด")}
               className="grid size-7 place-items-center rounded-full bg-white/90 backdrop-blur transition-transform hover:scale-110"
             >
               <X className="size-3.5" />
@@ -57,7 +57,7 @@ export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void 
           {p.images.map((src, i) => (
             <button
               key={src}
-              aria-label={`Photo ${i + 1}`}
+              aria-label={t(`Photo ${i + 1}`, `ภาพที่ ${i + 1}`)}
               aria-pressed={i === slide}
               onClick={() => setSlide(i)}
               className="grid h-6 min-w-6 place-items-center px-0.5"
@@ -79,25 +79,25 @@ export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void 
           </span>
         </div>
         <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
-          <MapPin className="size-3" /> {p.location}
+          <MapPin className="size-3" /> {isTh ? AREA_LABELS_TH[p.area] ?? p.area : p.location}
         </p>
         <div className="mt-2 flex items-center gap-2 text-[10px] text-ink/80">
-          <span className="flex items-center gap-1"><Maximize className="size-3" />{p.sqm} m²</span>
+          <span className="flex items-center gap-1"><Maximize className="size-3" />{p.sqm} {t("m²", "ตร.ม.")}</span>
           <span className="h-3 w-px bg-line" />
-          <span className="flex items-center gap-1"><BedDouble className="size-3" />{p.beds} bed</span>
+          <span className="flex items-center gap-1"><BedDouble className="size-3" />{p.beds} {t("bed", "ห้องนอน")}</span>
           <span className="h-3 w-px bg-line" />
-          <span className="flex items-center gap-1"><Bath className="size-3" />{p.baths} bath</span>
+          <span className="flex items-center gap-1"><Bath className="size-3" />{p.baths} {t("bath", "ห้องน้ำ")}</span>
         </div>
 
         <div className="mt-3 rounded-lg bg-canvas px-2.5 py-2">
           <div className="flex items-center justify-between text-[10px]">
-            <span className="font-medium">{Math.round(l.funded)}% funded</span>
-            <span className="flex items-center gap-1 text-muted"><Users className="size-3" />{l.investors} investors</span>
+            <span className="font-medium">{t(`${Math.round(l.funded)}% funded`, `ระดมทุนแล้ว ${Math.round(l.funded)}%`)}</span>
+            <span className="flex items-center gap-1 text-muted"><Users className="size-3" />{t(`${l.investors} investors`, `นักลงทุน ${l.investors} คน`)}</span>
           </div>
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-black/10">
             <div className="h-full origin-left animate-[grow_.8s_ease-out] rounded-full bg-ink" style={{ width: `${l.funded}%` }} />
           </div>
-          <p className="mt-1.5 text-[10px] text-muted">Min. investment <span className="font-medium text-ink">{money(p.minInvest)}</span></p>
+          <p className="mt-1.5 text-[10px] text-muted">{t("Min. investment", "ลงทุนขั้นต่ำ")} <span className="font-medium text-ink">{money(p.minInvest)}</span></p>
         </div>
 
         <div className="mt-3 flex items-center justify-between">
@@ -108,7 +108,7 @@ export function PropertyCard({ p, onClose }: { p: Property; onClose: () => void 
             onClick={() => openInvest(p.id)}
             className="rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-black"
           >
-            Invest Now
+            {t("Invest now", "ลงทุนเลย")}
           </button>
         </div>
       </div>

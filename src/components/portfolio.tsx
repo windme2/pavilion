@@ -125,7 +125,7 @@ function SellDialog({ h, now, email, onClose }: { h: Holding; now: number; email
         {(
           [
             ["order", t("Secondary Market", "ตั้งขายในตลาดรอง")],
-            ["instant", t("Instant Exit (Demo)", "ขายทันที (Demo)")],
+            ["instant", t("Instant Exit (Demo)", "ขายทันที (เดโม)")],
           ] as const
         ).map(([k, label]) => (
           <button

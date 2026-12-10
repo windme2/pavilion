@@ -112,7 +112,7 @@ export function PropertyComparison({
                   [t("Total est. return", "ผลตอบแทนรวมโดยประมาณ"), (p: Property) => t(`${(p.yield + p.appreciation).toFixed(1)}% / yr`, `${(p.yield + p.appreciation).toFixed(1)}% ต่อปี`), true],
                   [t(`Income on ${money(incomeBase)}`, "รายได้จากเงินลงทุน ฿100,000"), (p: Property) => t(`${money(monthlyIncome(incomeBase, p))}/mo`, `${money(monthlyIncome(incomeBase, p))} ต่อเดือน`), true],
                   [t("Occupancy rate", "อัตราเข้าพัก"), (p: Property) => `${p.occupancy}%`],
-                  [t("Lease remaining", "สัญญาเช่าคงเหลือ"), (p: Property) => p.leaseRemaining],
+                  [t("Lease remaining", "สัญญาเช่าคงเหลือ"), (p: Property) => t(p.leaseRemaining, p.th.leaseRemaining)],
                   [t("Funded", "ระดมทุนแล้ว"), (p: Property) => `${Math.round(live(p, s).funded)}%`],
                   [t("Min. investment", "ลงทุนขั้นต่ำ"), (p: Property) => money(p.minInvest)],
                   [t("Hold period", "ระยะเวลาถือครอง"), (p: Property) => t(`${p.holdYears} years`, `${p.holdYears} ปี`)],

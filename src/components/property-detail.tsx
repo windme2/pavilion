@@ -20,7 +20,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
-import { AREA_LABELS_TH, getProperty, MAP_ZOOM, properties, PROPERTY_TYPE_LABELS_TH, toTile, type Property } from "@/lib/data";
+import { AREA_LABELS_TH, getProperty, locationLabel, MAP_ZOOM, properties, PROPERTY_TYPE_LABELS_TH, toTile, type Property } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { live, monthlyIncome, useStore } from "@/lib/store";
 import { cn, THB_PER_USD } from "@/lib/utils";
@@ -30,70 +30,93 @@ import { Modal } from "./modal";
 
 type DocType = "Offering memorandum" | "Inspection report" | "Valuation report" | "Lease agreement";
 
+const DOC_TYPES: DocType[] = ["Offering memorandum", "Inspection report", "Valuation report", "Lease agreement"];
+
+const DOC_LABELS_TH: Record<DocType, string> = {
+  "Offering memorandum": "หนังสือชี้ชวน",
+  "Inspection report": "รายงานตรวจสภาพ",
+  "Valuation report": "รายงานประเมินมูลค่า",
+  "Lease agreement": "สัญญาเช่า",
+};
+
 function DocumentModal({ p, doc, onClose }: { p: Property; doc: DocType; onClose: () => void }) {
-  const { money } = useLang();
+  const { money, t } = useLang();
   const grossMonthly = Math.round((p.price * (p.yield + 1.5)) / 100 / 12);
   const pricePerSqm = Math.round(p.price / p.sqm);
+  const area = t(p.area, AREA_LABELS_TH[p.area] ?? p.area);
+  const docLabel = t(doc, DOC_LABELS_TH[doc]);
 
   const content: Record<DocType, { subtitle: string; rows: [string, string][]; summary: string }> = {
     "Offering memorandum": {
       subtitle: `SPV Series ${p.id.toUpperCase()} · Bangkok Fractional Trust`,
       rows: [
-        ["Acquisition price", money(p.price)],
-        ["Minimum ticket", money(p.minInvest)],
-        ["Target net rental yield", `${p.yield}% / year`],
-        ["Projected appreciation", `${p.appreciation}% / year`],
-        ["Recommended hold", `${p.holdYears} years`],
-        ["Custody structure", "Ring-fenced Thai SPV"],
+        [t("Acquisition price", "ราคาซื้อทรัพย์"), money(p.price)],
+        [t("Minimum ticket", "ลงทุนขั้นต่ำ"), money(p.minInvest)],
+        [t("Target net rental yield", "เป้าหมายผลตอบแทนค่าเช่าสุทธิ"), t(`${p.yield}% / year`, `${p.yield}% ต่อปี`)],
+        [t("Projected appreciation", "มูลค่าเพิ่มโดยประมาณ"), t(`${p.appreciation}% / year`, `${p.appreciation}% ต่อปี`)],
+        [t("Recommended hold", "ระยะเวลาถือครองที่แนะนำ"), t(`${p.holdYears} years`, `${p.holdYears} ปี`)],
+        [t("Custody structure", "โครงสร้างการถือครอง"), t("Ring-fenced Thai SPV", "นิติบุคคลเฉพาะกิจไทย แยกทรัพย์ชัดเจน")],
       ],
-      summary: `Investors hold proportional beneficial shares in the SPV owning ${p.title}. Rental income is collected into an escrow account and distributed monthly net of 1% platform fee and upkeep reserve.`,
+      summary: t(
+        `Investors hold proportional beneficial shares in the SPV owning ${p.title}. Rental income is collected into an escrow account and distributed monthly net of 1% platform fee and upkeep reserve.`,
+        `ผู้ลงทุนถือสิทธิประโยชน์ตามสัดส่วนในนิติบุคคลเฉพาะกิจที่เป็นเจ้าของ ${p.title} ค่าเช่าจะเข้าบัญชีเอสโครว์ และจ่ายให้ทุกเดือนหลังหักค่าธรรมเนียมแพลตฟอร์ม 1% และเงินสำรองค่าดูแลรักษา`,
+      ),
     },
     "Inspection report": {
-      subtitle: "120-point independent structural & MEP review",
+      subtitle: t("120-point independent structural & MEP review", "ตรวจโครงสร้างและงานระบบ 120 จุดโดยผู้ตรวจอิสระ"),
       rows: [
-        ["Overall score", "96 / 100 (Grade A)"],
-        ["Structure & roof", "Passed — no defects"],
-        ["Electrical & plumbing", "Passed — updated 2024"],
-        ["Year built", String(p.built)],
-        ["Usable area", `${p.sqm} m² (${p.beds} bed / ${p.baths} bath)`],
-        ["CapEx reserve", "1.5% of gross rent"],
+        [t("Overall score", "คะแนนรวม"), t("96 / 100 (Grade A)", "96 / 100 (เกรด A)")],
+        [t("Structure & roof", "โครงสร้างและหลังคา"), t("Passed, no defects", "ผ่าน ไม่พบความเสียหาย")],
+        [t("Electrical & plumbing", "ระบบไฟฟ้าและประปา"), t("Passed, updated 2024", "ผ่าน ปรับปรุงปี 2567")],
+        [t("Year built", "ปีที่สร้าง"), String(p.built)],
+        [t("Usable area", "พื้นที่ใช้สอย"), t(`${p.sqm} m² (${p.beds} bed / ${p.baths} bath)`, `${p.sqm} ตร.ม. (${p.beds} ห้องนอน / ${p.baths} ห้องน้ำ)`)],
+        [t("CapEx reserve", "เงินสำรองปรับปรุง"), t("1.5% of gross rent", "1.5% ของค่าเช่ารวม")],
       ],
-      summary: "Inspected on-site by an independent engineering firm prior to listing. Only 2% of reviewed Bangkok properties meet Pavilion's condition and yield standards.",
+      summary: t(
+        "Inspected on-site by an independent engineering firm prior to listing. Only 2% of reviewed Bangkok properties meet Pavilion's condition and yield standards.",
+        "บริษัทวิศวกรรมอิสระเข้าตรวจหน้างานก่อนเปิดระดมทุน มีเพียง 2% ของทรัพย์ในกรุงเทพฯ ที่ผ่านการพิจารณาตามเกณฑ์สภาพและผลตอบแทนของ Pavilion",
+      ),
     },
     "Valuation report": {
-      subtitle: "Independent RICS-aligned appraisal summary",
+      subtitle: t("Independent RICS-aligned appraisal summary", "สรุปผลประเมินมูลค่าอิสระตามแนวทาง RICS"),
       rows: [
-        ["Appraised market value", money(Math.round(p.price * 1.03))],
-        ["Pavilion acquisition price", money(p.price)],
-        ["Price per m²", `${money(pricePerSqm)} / m²`],
-        ["Submarket", `${p.area}, Bangkok`],
-        ["3-yr area growth", `+${(p.appreciation * 3).toFixed(1)}%`],
-        ["Valuation discount", "3.0% below market comp"],
+        [t("Appraised market value", "มูลค่าตลาดที่ประเมินได้"), money(Math.round(p.price * 1.03))],
+        [t("Pavilion acquisition price", "ราคาที่ Pavilion ซื้อ"), money(p.price)],
+        [t("Price per m²", "ราคาต่อ ตร.ม."), t(`${money(pricePerSqm)} / m²`, `${money(pricePerSqm)} / ตร.ม.`)],
+        [t("Submarket", "ทำเล"), t(`${area}, Bangkok`, `${area} กรุงเทพฯ`)],
+        [t("3-yr area growth", "ราคาย่านเติบโต 3 ปี"), `+${(p.appreciation * 3).toFixed(1)}%`],
+        [t("Valuation discount", "ส่วนลดจากราคาตลาด"), t("3.0% below market comp", "ต่ำกว่าราคาเทียบเคียง 3.0%")],
       ],
-      summary: `Acquired off-market slightly below comparable transactions in ${p.area}, creating built-in equity buffer from day one.`,
+      summary: t(
+        `Acquired off-market slightly below comparable transactions in ${area}, creating built-in equity buffer from day one.`,
+        `ซื้อนอกตลาดในราคาต่ำกว่ารายการซื้อขายเทียบเคียงในย่าน${area}เล็กน้อย จึงมีส่วนต่างมูลค่ารองรับตั้งแต่วันแรก`,
+      ),
     },
     "Lease agreement": {
-      subtitle: "Verified tenancy & rental cashflow terms",
+      subtitle: t("Verified tenancy & rental cashflow terms", "ข้อมูลผู้เช่าและกระแสค่าเช่าที่ตรวจสอบแล้ว"),
       rows: [
-        ["Occupancy rate", `${p.occupancy}%`],
-        ["Tenant profile", p.tenantType],
-        ["Lease remaining", p.leaseRemaining],
-        ["Est. gross monthly rent", money(grossMonthly)],
-        ["Security deposit", "2 months held in escrow"],
-        ["Rent payout schedule", "1st of every month"],
+        [t("Occupancy rate", "อัตราเข้าพัก"), `${p.occupancy}%`],
+        [t("Tenant profile", "ประเภทผู้เช่า"), t(p.tenantType, p.th.tenantType)],
+        [t("Lease remaining", "สัญญาเช่าคงเหลือ"), t(p.leaseRemaining, p.th.leaseRemaining)],
+        [t("Est. gross monthly rent", "ค่าเช่ารวมต่อเดือนโดยประมาณ"), money(grossMonthly)],
+        [t("Security deposit", "เงินประกัน"), t("2 months held in escrow", "2 เดือน เก็บในบัญชีเอสโครว์")],
+        [t("Rent payout schedule", "รอบจ่ายค่าเช่า"), t("1st of every month", "ทุกวันที่ 1 ของเดือน")],
       ],
-      summary: `Active tenancy verified with rent paid into a dedicated collection account. Property management handles renewals, maintenance, and tenant screening.`,
+      summary: t(
+        "Active tenancy verified with rent paid into a dedicated collection account. Property management handles renewals, maintenance, and tenant screening.",
+        "ตรวจสอบแล้วว่ามีผู้เช่าอยู่จริง และค่าเช่าเข้าบัญชีรับเงินเฉพาะ ฝ่ายบริหารทรัพย์ดูแลการต่อสัญญา การซ่อมบำรุง และการคัดกรองผู้เช่า",
+      ),
     },
   };
 
   const c = content[doc];
 
   return (
-    <Modal open onClose={onClose} label={doc} className="sm:max-w-[520px]">
+    <Modal open onClose={onClose} label={docLabel} className="sm:max-w-[520px]">
       <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-accent uppercase">
-        <FileText className="size-3.5" /> Document preview · Demo
+        <FileText className="size-3.5" /> {t("Document preview · Demo", "ตัวอย่างเอกสาร · เดโม")}
       </div>
-      <h2 className="mt-1.5 pr-8 text-[22px] font-medium tracking-[-0.03em]">{doc}</h2>
+      <h2 className="mt-1.5 pr-8 text-[22px] font-medium tracking-[-0.03em]">{docLabel}</h2>
       <p className="mt-0.5 text-[12px] text-muted">{c.subtitle}</p>
 
       <dl className="mt-5 divide-y divide-line rounded-2xl bg-canvas/60 px-4 ring-1 ring-line">
@@ -109,13 +132,13 @@ function DocumentModal({ p, doc, onClose }: { p: Property; doc: DocType; onClose
 
       <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
         <span className="flex items-center gap-1.5 text-[11px] text-muted">
-          <ShieldCheck className="size-3.5 text-gain" /> Verified for {p.title}
+          <ShieldCheck className="size-3.5 text-gain" /> {t(`Verified for ${p.title}`, `ตรวจสอบแล้วสำหรับ ${p.title}`)}
         </span>
         <button
           onClick={onClose}
           className="rounded-full bg-ink px-4 py-2 text-[12px] font-medium text-white hover:bg-black"
         >
-          Close preview
+          {t("Close preview", "ปิดตัวอย่าง")}
         </button>
       </div>
     </Modal>
@@ -183,6 +206,7 @@ function Gallery({ p }: { p: Property }) {
 }
 
 function LocationMap({ p }: { p: Property }) {
+  const { isTh } = useLang();
   const t = toTile(p.lat, p.lon);
   const tx = Math.floor(t.x);
   const ty = Math.floor(t.y);
@@ -212,7 +236,7 @@ function LocationMap({ p }: { p: Property }) {
       <span className="pin-pulse absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white ring-4 ring-white">
         <MapPin className="size-4" />
       </span>
-      <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[12px] font-medium shadow-sm">{p.location}</span>
+      <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[12px] font-medium shadow-sm">{locationLabel(p, isTh)}</span>
       <a href="https://www.openstreetmap.org/copyright" className="absolute right-2 bottom-1 inline-flex min-h-6 items-center rounded-sm bg-white/90 px-1.5 text-[10px] text-muted hover:underline">
         © OpenStreetMap
       </a>
@@ -322,7 +346,7 @@ export function PropertyDetail({ id }: { id: string }) {
             </div>
             <h1 className="mt-2 text-[32px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{p.title}</h1>
             <p className="mt-1 flex items-center gap-3 text-[13px] text-muted">
-              <span className="flex items-center gap-1"><MapPin className="size-3.5" /> {p.location}</span>
+              <span className="flex items-center gap-1"><MapPin className="size-3.5" /> {locationLabel(p, isTh)}</span>
               <span className="flex items-center gap-1 text-ink"><Star className="size-3.5 fill-amber-400 text-amber-400" /> {p.rating.toFixed(1)}</span>
             </p>
           </div>
@@ -367,9 +391,9 @@ export function PropertyDetail({ id }: { id: string }) {
 
             <section>
               <h2 className="text-[20px] font-medium tracking-tight">{t("About this property", "เกี่ยวกับทรัพย์นี้")}</h2>
-              <p className="mt-3 max-w-[640px] text-[14px] leading-relaxed text-ink/75">{p.description}</p>
+              <p className="mt-3 max-w-[640px] text-[14px] leading-relaxed text-ink/75">{t(p.description, p.th.description)}</p>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {p.highlights.map((h) => (
+                {(isTh ? p.th.highlights : p.highlights).map((h) => (
                   <li key={h} className="rounded-full bg-cream px-3 py-1.5 text-[12px] font-medium">{h}</li>
                 ))}
               </ul>
@@ -384,8 +408,8 @@ export function PropertyDetail({ id }: { id: string }) {
                   [t("Net rental yield", "ผลตอบแทนค่าเช่าสุทธิ"), t(`${p.yield}% per year`, `${p.yield}% ต่อปี`)],
                   [t("Projected appreciation", "มูลค่าเพิ่มโดยประมาณ"), t(`${p.appreciation}% per year`, `${p.appreciation}% ต่อปี`)],
                   [t("Occupancy rate", "อัตราเข้าพัก"), `${p.occupancy}%`],
-                  [t("Lease remaining", "สัญญาเช่าคงเหลือ"), p.leaseRemaining],
-                  [t("Tenant profile", "ประเภทผู้เช่า"), p.tenantType],
+                  [t("Lease remaining", "สัญญาเช่าคงเหลือ"), t(p.leaseRemaining, p.th.leaseRemaining)],
+                  [t("Tenant profile", "ประเภทผู้เช่า"), t(p.tenantType, p.th.tenantType)],
                   [t("Recommended hold", "ระยะเวลาถือครองที่แนะนำ"), t(`${p.holdYears} years`, `${p.holdYears} ปี`)],
                   [t("Minimum investment", "ลงทุนขั้นต่ำ"), money(p.minInvest)],
                   [t("Platform fee", "ค่าธรรมเนียมแพลตฟอร์ม"), t("1% of annual rent", "1% ของค่าเช่าต่อปี")],
@@ -404,7 +428,7 @@ export function PropertyDetail({ id }: { id: string }) {
                 {[
                   { step: "01", title: t("Open funding", "เปิดระดมทุน"), desc: t(`${Math.round(l.funded)}% funded · min ${money(p.minInvest)}`, `ระดมทุนแล้ว ${Math.round(l.funded)}% · ขั้นต่ำ ${money(p.minInvest)}`), done: true },
                   { step: "02", title: t("Deed in trust", "โอนโฉนด"), desc: t("Title held by a dedicated company", "ถือกรรมสิทธิ์ผ่านบริษัทเฉพาะกิจ"), done: l.funded >= 100 },
-                  { step: "03", title: t("Active lease", "มีสัญญาเช่า"), desc: t(`${p.occupancy}% occupied · ${p.leaseRemaining}`, `อัตราเข้าพัก ${p.occupancy}%`), done: false },
+                  { step: "03", title: t("Active lease", "มีสัญญาเช่า"), desc: t(`${p.occupancy}% occupied · ${p.leaseRemaining}`, `อัตราเข้าพัก ${p.occupancy}% · ${p.th.leaseRemaining}`), done: false },
                   { step: "04", title: t("Monthly rent", "ค่าเช่ารายเดือน"), desc: t("Simulated payout to your wallet", "จำลองรายได้เข้ากระเป๋าเงิน"), done: false },
                 ].map((t) => (
                   <li key={t.step} className="rounded-2xl bg-canvas p-4 ring-1 ring-line">
@@ -482,14 +506,14 @@ export function PropertyDetail({ id }: { id: string }) {
             <div className="mt-4 rounded-3xl p-5 ring-1 ring-line">
               <p className="text-[13px] font-semibold">{t("Documents", "เอกสารตัวอย่าง")}</p>
               <ul className="mt-3 space-y-1">
-                {(["Offering memorandum", "Inspection report", "Valuation report", "Lease agreement"] as DocType[]).map((d) => (
+                {DOC_TYPES.map((d) => (
                   <li key={d}>
                     <button
                       onClick={() => setActiveDoc(d)}
                       className="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left text-[13px] hover:bg-canvas"
                     >
-                      <FileText className="size-4 text-muted" /> {d}
-                      <span className="ml-auto text-[11px] font-medium text-muted">Preview</span>
+                      <FileText className="size-4 text-muted" /> {t(d, DOC_LABELS_TH[d])}
+                      <span className="ml-auto text-[11px] font-medium text-muted">{t("Preview", "ดูตัวอย่าง")}</span>
                     </button>
                   </li>
                 ))}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { AREA_LABELS_TH, AREAS, properties, type Property, type PropertyType } from "@/lib/data";
+import { AREA_LABELS_TH, AREAS, properties, PROPERTY_TYPE_LABELS_TH, type Property, type PropertyType } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { THB_PER_USD } from "@/lib/utils";
 import { LocalizedText } from "./localized-text";
@@ -57,13 +57,13 @@ function score(p: Property, c: Criteria) {
   return Math.min(99, Math.round(58 + avg * 36 + p.yield * 0.6));
 }
 
-function chips(c: Criteria, money: (thb: number, options?: { short?: boolean }) => string) {
+function chips(c: Criteria, money: (thb: number, options?: { short?: boolean }) => string, isTh: boolean) {
   const out: string[] = [];
-  if (c.type) out.push(c.type);
-  if (c.beds) out.push(`${c.beds}+ beds`);
+  if (c.type) out.push(isTh ? PROPERTY_TYPE_LABELS_TH[c.type] : c.type);
+  if (c.beds) out.push(isTh ? `${c.beds}+ ห้องนอน` : `${c.beds}+ beds`);
   if (c.maxPrice) out.push(`≤ ${money(c.maxPrice, { short: true })}`);
-  if (c.minYield) out.push(`${c.minYield}%+ yield`);
-  if (c.area) out.push(c.area);
+  if (c.minYield) out.push(isTh ? `ผลตอบแทน ${c.minYield}%+` : `${c.minYield}%+ yield`);
+  if (c.area) out.push(isTh ? AREA_LABELS_TH[c.area] ?? c.area : c.area);
   return out;
 }
 
@@ -85,7 +85,7 @@ export function SmartMatch() {
   });
   const showSuggestions = suggestionsOpen && suggestions.length > 0;
   const criteria = useMemo(() => parse(q, isTh ? "THB" : "USD"), [q, isTh]);
-  const tags = chips(criteria, money);
+  const tags = chips(criteria, money, isTh);
   const hasCriteria = tags.length > 0;
   const matches = useMemo(
     () =>
@@ -173,7 +173,10 @@ export function SmartMatch() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium">{p.title}</p>
                 <p className="truncate text-[11px] text-white/50">
-                  {p.type} · {p.beds} bed · {money(p.price, { short: true })} · {p.yield}% yield
+                  {t(
+                    `${p.type} · ${p.beds} bed · ${money(p.price, { short: true })} · ${p.yield}% yield`,
+                    `${PROPERTY_TYPE_LABELS_TH[p.type]} · ${p.beds} นอน · ${money(p.price, { short: true })} · ${p.yield}%`,
+                  )}
                 </p>
               </div>
               {hasCriteria && (
