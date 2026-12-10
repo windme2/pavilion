@@ -14,7 +14,7 @@ Pavilion lets you own a slice of a Bangkok home from ฿10,000 and collect your 
 
 ## Features
 
-- The home page opens on a map of Bangkok with clustered pins that show each property's yield. Tapping a pin opens a card, and the map switches to a list.
+- The home page opens on a map of Bangkok with clustered pins that show each property's yield. Tapping a pin opens a card, and pins that sit close together are spread apart so none hide another.
 - Two demo accounts, one tap each: a fresh investor with ฿500,000 in demo funds, or a sample portfolio with three holdings and several months of rent already paid. Either one can be reset before opening.
 - The listings filter by area, type, value and minimum yield, and can show saved properties only. Search understands plain English and Thai, so "ทองหล่อ", "คอนโดสาทร" or "villa under $900K with 7%" all work.
 - Up to three properties can be compared side by side, and the comparison has its own link to share.
@@ -25,13 +25,13 @@ Pavilion lets you own a slice of a Bangkok home from ฿10,000 and collect your 
 - The income planner works backwards from the rent you want each month to the capital needed, splits it across three properties and lets you test changes in occupancy and rent. Plans can be shared by link.
 - A demo e-KYC and risk profile, notifications in the header, an FAQ, a how-it-works page and terms, privacy and risk disclosure pages.
 - English and Thai throughout, with prices in US dollars in English and in baht in Thai. Headline figures count up to the new amount when the language changes, and the language is remembered between visits.
-- On phones, dialogs open as bottom sheets with scrollable content.
+- On phones, dialogs open as bottom sheets with scrollable content, and holdings and saved properties in the portfolio scroll sideways so the page stays short.
 
 ![Income planner](docs/planner.jpg)
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack, Cache Components, partial prefetching), React 19, TypeScript and Tailwind CSS v4. Icons from Lucide; `clsx` and `tailwind-merge` for class names. Fonts are Inter Tight, Instrument Serif, IBM Plex Sans Thai and Noto Serif Thai through `next/font`. Photos are in `public/images/`. The map tiles are © OpenStreetMap contributors, saved in `public/map-bkk/` so the map needs no API key.
+Next.js 16 (App Router, Turbopack, Cache Components, partial prefetching), React 19, TypeScript and Tailwind CSS v4. Icons from Lucide; `clsx` and `tailwind-merge` for class names. Fonts are Inter Tight, Instrument Serif, IBM Plex Sans Thai and Kanit (italic, for Thai accent words) through `next/font`. Photos are in `public/images/`. The map tiles are © OpenStreetMap contributors, saved in `public/map-bkk/` so the map needs no API key.
 
 ## Running it
 
