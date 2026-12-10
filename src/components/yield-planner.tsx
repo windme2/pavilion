@@ -321,7 +321,7 @@ function Planner({ initial, standalone }: { initial: IncomePlan; standalone: boo
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-canvas">
                       <div
                         className={b.highlight ? "h-full rounded-full bg-gain" : "h-full rounded-full bg-ink/20"}
-                        style={{ width: `${(b.rate / 8.5) * 100}%` }}
+                        style={{ width: `${((b.rate / 8.5) * 100).toFixed(2)}%` }}
                       />
                     </div>
                     <p className="mt-1 text-[11px] text-muted">

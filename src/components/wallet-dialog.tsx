@@ -108,7 +108,7 @@ export function WalletDialog({ kind, email, onClose }: { kind: "deposit" | "with
       <h2 className="mt-3 pr-8 text-[24px] font-medium tracking-tight">{title}</h2>
       <p className="mt-1 text-[13px] text-muted">
         {withdrawing
-          ? t("Demo withdrawal — settles instantly to your linked account.", "การถอนเงินจำลอง — บันทึกรายการเข้าบัญชีที่ผูกไว้ทันที")
+          ? t("Demo withdrawal — settles instantly to your linked account.", "การถอนเงินจำลอง บันทึกรายการเข้าบัญชีที่ผูกไว้ทันที")
           : t("Scan with any Thai banking app or confirm below to credit demo funds.", "สแกนด้วยแอปธนาคารไทย หรือกดยืนยันด้านล่างเพื่อเติมเงินทดลองทันที")}
       </p>
 

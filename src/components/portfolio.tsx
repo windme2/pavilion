@@ -602,7 +602,7 @@ function SignedInPortfolio({ s, user }: { s: State; user: User }) {
             {/* allocation */}
             <div className="mt-5 flex h-2.5 overflow-hidden rounded-full" aria-hidden>
               {s.holdings.map((h, i) => (
-                <span key={h.propertyId} style={{ flexGrow: h.amount, background: PALETTE[i % PALETTE.length] }} />
+                <span key={h.propertyId} style={{ flexGrow: Math.round(h.amount), background: PALETTE[i % PALETTE.length] }} />
               ))}
             </div>
             <ul className="mt-4 grid gap-3">

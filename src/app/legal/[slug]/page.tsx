@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -82,11 +84,13 @@ export function generateStaticParams() {
   return (Object.keys(PAGES) as Slug[]).map((slug) => ({ slug }));
 }
 
-export default async function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  if (!(slug in PAGES)) notFound();
   const page = PAGES[slug as Slug];
+  return page ? { title: page.title, description: page.intro } : { title: "Page not found" };
+}
 
+export default function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <div className="min-h-screen bg-white">
       <SiteHeader />
@@ -94,46 +98,69 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
         <Link href="/" className="inline-flex min-h-6 items-center gap-1.5 text-[13px] text-muted hover:text-ink">
           <ArrowLeft className="size-3.5" /> Back to home
         </Link>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {(
-            [
-              ["terms", "Terms"],
-              ["privacy", "Privacy"],
-              ["risk", "Risk disclosure"],
-            ] as const
-          ).map(([k, label]) => (
-            <Link
-              key={k}
-              href={`/legal/${k}`}
-              className={cn(
-                "rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors",
-                k === slug ? "bg-ink text-white" : "bg-canvas text-muted hover:text-ink",
-              )}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-
-        <h1 className="mt-6 text-[34px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{page.title}</h1>
-        <p className="mt-2 text-[12px] text-muted">{page.updated}</p>
-
-        <div className="mt-6 flex items-start gap-3 rounded-2xl bg-cream p-4 text-[13px] leading-relaxed text-ink/80">
-          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent" />
-          <p>{page.intro}</p>
-        </div>
-
-        <div className="mt-8 space-y-6">
-          {page.sections.map((sec) => (
-            <section key={sec.heading} className="border-b border-line pb-6 last:border-0">
-              <h2 className="text-[17px] font-semibold tracking-tight">{sec.heading}</h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">{sec.body}</p>
-            </section>
-          ))}
-        </div>
+        <Suspense fallback={<LegalSkeleton />}>
+          <LegalContent params={params} />
+        </Suspense>
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+function LegalSkeleton() {
+  return (
+    <div className="mt-6">
+      <div className="h-8 w-64 animate-pulse rounded-full bg-black/5" />
+      <div className="mt-6 h-12 w-80 max-w-full animate-pulse rounded-xl bg-black/5" />
+      <div className="mt-6 h-24 animate-pulse rounded-2xl bg-black/5" />
+    </div>
+  );
+}
+
+async function LegalContent({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!(slug in PAGES)) notFound();
+  const page = PAGES[slug as Slug];
+
+  return (
+    <>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {(
+          [
+            ["terms", "Terms"],
+            ["privacy", "Privacy"],
+            ["risk", "Risk disclosure"],
+          ] as const
+        ).map(([k, label]) => (
+          <Link
+            key={k}
+            href={`/legal/${k}`}
+            className={cn(
+              "rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors",
+              k === slug ? "bg-ink text-white" : "bg-canvas text-muted hover:text-ink",
+            )}
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
+
+      <h1 className="mt-6 text-[34px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{page.title}</h1>
+      <p className="mt-2 text-[12px] text-muted">{page.updated}</p>
+
+      <div className="mt-6 flex items-start gap-3 rounded-2xl bg-cream p-4 text-[13px] leading-relaxed text-ink/80">
+        <ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent" />
+        <p>{page.intro}</p>
+      </div>
+
+      <div className="mt-8 space-y-6">
+        {page.sections.map((sec) => (
+          <section key={sec.heading} className="border-b border-line pb-6 last:border-0">
+            <h2 className="text-[17px] font-semibold tracking-tight">{sec.heading}</h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-muted">{sec.body}</p>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ||
       (vercelHost ? `https://${vercelHost}` : `http://localhost:${process.env.PORT || 3000}`),
   ),
-  title: { default: "Pavilion — Easily invest in real estate", template: "%s · Pavilion" },
+  title: { default: "Pavilion | Easily invest in real estate", template: "%s | Pavilion" },
   description:
     "Diversify your portfolio with secure, high-yield real estate properties.",
   openGraph: { type: "website", siteName: "Pavilion" },
