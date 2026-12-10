@@ -15,7 +15,7 @@ const TXN: Record<TxnType, { label: [string, string]; sign: 1 | -1; icon: typeof
   withdraw: { label: ["Withdrawal", "ถอนเงิน"], sign: -1, icon: ArrowUpRight, tone: "bg-canvas text-ink" },
 };
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 5;
 
 export function PortfolioActivity({ transactions, locale }: { transactions: Txn[]; locale: string }) {
   const { t, money } = useLang();

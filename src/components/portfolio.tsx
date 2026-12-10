@@ -80,9 +80,11 @@ function SavedSection() {
         </Link>
       </div>
       {list.length ? (
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {list.map((p) => (
-            <ListingCard key={p.id} p={p} />
+            <div key={p.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <ListingCard p={p} />
+            </div>
           ))}
         </div>
       ) : (
@@ -527,7 +529,6 @@ function SignedInPortfolio({ s, user }: { s: State; user: User }) {
 
       <nav aria-label={t("Portfolio sections", "เมนูภายในพอร์ต")} className="mt-5 flex flex-wrap gap-2">
         {[
-          ["#wallet", t("Wallet", "กระเป๋าเงิน")],
           ["#holdings", t("Holdings", "ทรัพย์ที่ลงทุน")],
           ["#saved", t("Saved properties", "ทรัพย์ที่บันทึกไว้")],
           ["#activity", t("Activity", "ประวัติรายการ")],
@@ -605,14 +606,14 @@ function SignedInPortfolio({ s, user }: { s: State; user: User }) {
                 <span key={h.propertyId} style={{ flexGrow: Math.round(h.amount), background: PALETTE[i % PALETTE.length] }} />
               ))}
             </div>
-            <ul className="mt-4 grid gap-3">
+            <ul className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0">
               {s.holdings.map((h, i) => {
                 const p = getProperty(h.propertyId);
                 if (!p) return null;
                 const value = holdingValue(h, now);
                 const growth = ((value - h.amount) / h.amount) * 100;
                 return (
-                  <li key={p.id} className="grid items-center gap-4 rounded-3xl bg-white p-4 ring-1 ring-line sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)_auto]">
+                  <li key={p.id} className="grid w-[85%] shrink-0 snap-start items-center gap-4 rounded-3xl bg-white p-4 ring-1 ring-line sm:w-auto sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)_auto]">
                     <Link href={`/properties/${p.id}`} className="flex min-w-0 items-center gap-3 hover:underline">
                       <span className="relative size-12 shrink-0 overflow-hidden rounded-lg">
                         <Image src={p.images[0]} alt="" fill sizes="48px" className="object-cover" />
