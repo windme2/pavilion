@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Thai, Instrument_Serif, Inter_Tight, Noto_Serif_Thai } from "next/font/google";
+import { IBM_Plex_Sans_Thai, Instrument_Serif, Inter_Tight, Kanit } from "next/font/google";
 import { AppProvider } from "@/components/app-provider";
 import "./globals.css";
 
@@ -21,10 +21,11 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const notoSerifThai = Noto_Serif_Thai({
-  variable: "--font-noto-serif-thai",
+const kanit = Kanit({
+  variable: "--font-kanit",
   subsets: ["thai"],
-  weight: ["400", "500", "600"],
+  weight: "300",
+  style: "italic",
 });
 
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${ibmPlexThai.variable} ${instrumentSerif.variable} ${notoSerifThai.variable}`}
+      className={`${interTight.variable} ${ibmPlexThai.variable} ${instrumentSerif.variable} ${kanit.variable}`}
     >
       <body className="min-h-screen">
         <AppProvider>{children}</AppProvider>
