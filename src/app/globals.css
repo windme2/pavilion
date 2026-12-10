@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter-tight), var(--font-ibm-plex-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), var(--font-noto-serif-thai), ui-serif, Georgia, serif;
+  --font-serif: var(--font-instrument-serif), var(--font-kanit), ui-serif, Georgia, serif;
 
   --color-ink: #121212;
   --color-muted: #6b6b6b;
@@ -44,11 +44,6 @@ html[lang="th"] h1:not(:has(.localized-text)) {
 h2 .localized-text > [lang="th"],
 html[lang="th"] h2:not(:has(.localized-text)) {
   font-size: clamp(1.75rem, 3.1vw, 2.75rem);
-}
-.localized-text > [lang="th"] .font-serif.italic,
-html[lang="th"] .font-serif.italic:not(.localized-text *) {
-  font-style: normal;
-  font-weight: 500;
 }
 
 /* Faint dashed guide lines framing the page, as in the reference */

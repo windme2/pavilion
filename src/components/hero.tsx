@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type TouchList } from "react";
-import { ChevronDown, Layers, List, Map as MapIcon, Minus, Plus, Search, Star, TrendingUp, X } from "lucide-react";
+import { ChevronDown, Layers, Minus, Plus, Search, Star, TrendingUp, X } from "lucide-react";
 import { AREA_LABELS_TH, AREAS, BUDGETS, clusters, MAP_CENTER, MAP_ZOOM, properties, PROPERTY_TYPE_LABELS_TH, PROPERTY_TYPES, toTile } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
@@ -246,12 +246,41 @@ function MarketPulse() {
 const clampZoom = (z: number) => Math.min(1.6, Math.max(0.7, +z.toFixed(2)));
 const touchDistance = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 
+// Pins are 40px photos with a yield label underneath; keep their centres this far apart.
+const PIN_GAP = 50;
+
+/** Nudge pins that land on top of each other apart, splitting the push between each pair. */
+function spreadPins<T extends { pos: { x: number; y: number } }>(items: T[]): T[] {
+  const out = items.map((item) => ({ ...item, pos: { ...item.pos } }));
+  for (let pass = 0; pass < 8; pass++) {
+    let moved = false;
+    for (let i = 0; i < out.length; i++) {
+      for (let j = i + 1; j < out.length; j++) {
+        const a = out[i].pos;
+        const b = out[j].pos;
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let dist = Math.hypot(dx, dy);
+        if (dist >= PIN_GAP) continue;
+        if (dist < 0.5) [dx, dy, dist] = [1, 0, 1];
+        const push = (PIN_GAP - dist) / 2;
+        a.x -= (dx / dist) * push;
+        a.y -= (dy / dist) * push;
+        b.x += (dx / dist) * push;
+        b.y += (dy / dist) * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return out;
+}
+
 export function Hero() {
   const { t, money } = useLang();
   const { user } = useStore();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
-  const [view, setView] = useState<"map" | "list">("map");
   const [showClusters, setShowClusters] = useState(true);
   const [area, setArea] = useState("");
   const [type, setType] = useState("");
@@ -348,7 +377,7 @@ export function Hero() {
   };
   const inView = ({ x, y }: { x: number; y: number }) => x > 24 && x < layout.stageW - 24 && y > 24 && y < layout.stageH - 24;
 
-  const pins = filtered.map((p) => ({ p, pos: project(p.lat, p.lon) })).filter(({ pos }) => inView(pos));
+  const pins = spreadPins(filtered.map((p) => ({ p, pos: project(p.lat, p.lon) }))).filter(({ pos }) => inView(pos));
   const clusterPins = (showClusters && !hasFilter ? clusters : []).map((c) => ({ c, pos: project(c.lat, c.lon) })).filter(({ pos }) => inView(pos));
 
   const active = pins.find(({ p }) => p.id === activeId) ?? null;
@@ -464,183 +493,135 @@ export function Hero() {
           </div>
         )}
         <div className="absolute top-4 right-4 z-40 flex flex-col items-end gap-2">
-          <div role="group" aria-label={t("Property view", "มุมมองรายการทรัพย์")} className="flex rounded-full bg-white p-1 shadow-sm ring-1 ring-line">
-            {([["map", MapIcon], ["list", List]] as const).map(([v, Icon]) => (
-              <button
-                key={v}
-                onClick={() => setView(v)}
-                aria-pressed={view === v}
-                className={cn(
-                  "flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors sm:px-3",
-                  view === v ? "bg-ink text-white" : "text-muted hover:text-ink",
-                )}
-              >
-                <Icon aria-hidden className="size-3" /> {v === "map" ? t("Map", "แผนที่") : t("List", "รายการ")}
-              </button>
-            ))}
+          <div className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
+            <button aria-label="Zoom in" onClick={() => setZoom((z) => clampZoom(z + 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
+              <Plus className="size-3.5" />
+            </button>
+            <span className="h-px bg-line" />
+            <button aria-label="Zoom out" onClick={() => setZoom((z) => clampZoom(z - 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
+              <Minus className="size-3.5" />
+            </button>
           </div>
-          {view === "map" && (
-            <>
-              <div className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
-                <button aria-label="Zoom in" onClick={() => setZoom((z) => clampZoom(z + 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
-                  <Plus className="size-3.5" />
-                </button>
-                <span className="h-px bg-line" />
-                <button aria-label="Zoom out" onClick={() => setZoom((z) => clampZoom(z - 0.15))} className="grid size-10 place-items-center hover:bg-canvas sm:size-8">
-                  <Minus className="size-3.5" />
-                </button>
-              </div>
-              <button
-                aria-label={showClusters ? "Hide area clusters" : "Show area clusters"}
-                aria-pressed={showClusters}
-                title={showClusters ? "Hide area clusters" : "Show area clusters"}
-                onClick={() => setShowClusters((v) => !v)}
-                className={cn(
-                  "hidden size-8 place-items-center rounded-xl shadow-sm ring-1 ring-line sm:grid",
-                  showClusters ? "bg-white hover:bg-canvas" : "bg-ink text-white",
-                )}
-              >
-                <Layers className="size-3.5" />
-              </button>
-            </>
-          )}
-        </div>
-
-        {view === "map" ? (
-          <>
-            {clusterPins.map(({ c, pos }) => (
-              <button
-                key={c.label}
-                type="button"
-                onClick={() => {
-                  const nearest = [...properties].sort(
-                    (a, b) =>
-                      Math.hypot(a.lat - c.lat, a.lon - c.lon) -
-                      Math.hypot(b.lat - c.lat, b.lon - c.lon),
-                  )[0];
-                  setZoom((z) => Math.min(1.3, Math.max(z, 1.15)));
-                  if (nearest) setActiveId(nearest.id);
-                }}
-                aria-label={`Explore ${c.label} area`}
-                className="pin-pulse group absolute z-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-ink text-[12px] font-semibold text-white ring-4 ring-white/70 transition-[left,top,transform] duration-700 ease-out hover:scale-110"
-                style={{ left: pos.x, top: pos.y }}
-              >
-                {c.count}
-                <span className="pointer-events-none absolute top-full mt-2 rounded-md bg-ink px-2 py-1 text-[10px] font-medium whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100">
-                  {c.count} properties in {c.label} · Click to inspect
-                </span>
-              </button>
-            ))}
-
-            {pins.map(({ p, pos }, idx) => {
-              const isActive = p.id === activeId;
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => setActiveId(isActive ? null : p.id)}
-                  aria-label={`Show ${p.title}`}
-                  aria-pressed={isActive}
-                  className={cn(
-                    "group absolute -translate-x-1/2 -translate-y-1/2 transition-[left,top] duration-700 ease-out",
-                    isActive ? "z-20" : "z-10 hover:z-20",
-                  )}
-                  style={{ left: pos.x, top: pos.y }}
-                >
-                  <span className="block animate-[pin-drop_.6s_cubic-bezier(.2,1.4,.4,1)_both]" style={{ animationDelay: `${0.4 + idx * 0.08}s` }}>
-                    <span
-                      className={cn(
-                        "relative block size-10 overflow-hidden rounded-full shadow-lg transition-all duration-300 group-hover:scale-110",
-                        isActive ? "scale-125 ring-[3px] ring-ink" : "ring-[3px] ring-white",
-                      )}
-                    >
-                      <Image src={p.images[0]} alt="" fill sizes="48px" className="object-cover" />
-                    </span>
-                    <span
-                      className={cn(
-                        "pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2 rounded-full px-1.5 py-px text-[9px] font-bold whitespace-nowrap shadow transition-colors",
-                        isActive ? "bg-ink text-white" : "bg-white text-ink",
-                      )}
-                    >
-                      {p.yield}%
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      "pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap shadow-md ring-1 ring-line transition-all",
-                      isActive ? "opacity-0" : "translate-x-[-4px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
-                    )}
-                  >
-                    {p.area} · {money(p.price, { short: true })}
-                  </span>
-                </button>
-              );
-            })}
-
-            {active && card && (
-              <div
-                key={active.p.id}
-                className="absolute z-30 animate-[pop_.38s_cubic-bezier(.2,1.3,.4,1)]"
-                style={{
-                  left: card.left,
-                  top: card.top,
-                  width: card.w,
-                  transformOrigin: {
-                    above: `${card.tail}px 100%`,
-                    below: `${card.tail}px 0%`,
-                    right: `0% ${card.tail}px`,
-                    left: `100% ${card.tail}px`,
-                  }[card.side],
-                }}
-              >
-                <PropertyCard p={active.p} onClose={() => setActiveId(null)} />
-                <span
-                  className={cn(
-                    "absolute size-3.5 rotate-45 bg-white",
-                    card.side === "above" && "-bottom-1.5 -translate-x-1/2",
-                    card.side === "below" && "-top-1.5 -translate-x-1/2",
-                    card.side === "right" && "-left-1.5 -translate-y-1/2",
-                    card.side === "left" && "-right-1.5 -translate-y-1/2",
-                  )}
-                  style={card.side === "above" || card.side === "below" ? { left: card.tail } : { top: card.tail }}
-                />
-              </div>
-            )}
-
-            <div className="pointer-events-none absolute inset-x-4 bottom-7 z-20 hidden items-end justify-between md:flex">
-              <div className="pointer-events-auto">
-                <LiveActivity />
-              </div>
-              <div className="pointer-events-auto hidden lg:block">
-                <MarketPulse />
-              </div>
-            </div>
-          </>
-        ) : filtered.length > 0 ? (
-          <ul
-            aria-label={t("Properties", "รายการทรัพย์")}
+          <button
+            aria-label={showClusters ? "Hide area clusters" : "Show area clusters"}
+            aria-pressed={showClusters}
+            title={showClusters ? "Hide area clusters" : "Show area clusters"}
+            onClick={() => setShowClusters((v) => !v)}
             className={cn(
-              "absolute inset-x-4 bottom-6 z-10 grid auto-rows-max grid-cols-1 gap-3 overflow-y-auto rounded-2xl bg-white/80 p-3 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-3",
-              hasFilter ? "top-24" : "top-16",
+              "hidden size-8 place-items-center rounded-xl shadow-sm ring-1 ring-line sm:grid",
+              showClusters ? "bg-white hover:bg-canvas" : "bg-ink text-white",
             )}
           >
-            {filtered.map((p) => (
-              <li key={p.id} className="min-w-0">
-                <Link href={`/properties/${p.id}`} className="flex items-center gap-3 rounded-xl bg-white p-2 text-left ring-1 ring-line transition-shadow hover:shadow-md">
-                  <span className="relative size-16 shrink-0 overflow-hidden rounded-lg">
-                    <Image src={p.images[0]} alt="" fill sizes="64px" className="object-cover" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-semibold">{p.title}</span>
-                    <span className="block text-[11px] text-muted">{p.location}</span>
-                    <span className="mt-1 block text-[12px] font-semibold">
-                      {money(p.price, { short: true })} <span className="text-gain">({p.yield}%)</span>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+            <Layers className="size-3.5" />
+          </button>
+        </div>
+
+        {clusterPins.map(({ c, pos }) => (
+          <button
+            key={c.label}
+            type="button"
+            onClick={() => {
+              const nearest = [...properties].sort(
+                (a, b) =>
+                  Math.hypot(a.lat - c.lat, a.lon - c.lon) -
+                  Math.hypot(b.lat - c.lat, b.lon - c.lon),
+              )[0];
+              setZoom((z) => Math.min(1.3, Math.max(z, 1.15)));
+              if (nearest) setActiveId(nearest.id);
+            }}
+            aria-label={`Explore ${c.label} area`}
+            className="pin-pulse group absolute z-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-ink text-[12px] font-semibold text-white ring-4 ring-white/70 transition-[left,top,transform] duration-700 ease-out hover:scale-110"
+            style={{ left: pos.x, top: pos.y }}
+          >
+            {c.count}
+            <span className="pointer-events-none absolute top-full mt-2 rounded-md bg-ink px-2 py-1 text-[10px] font-medium whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100">
+              {c.count} properties in {c.label} · Click to inspect
+            </span>
+          </button>
+        ))}
+
+        {pins.map(({ p, pos }, idx) => {
+          const isActive = p.id === activeId;
+          return (
+            <button
+              key={p.id}
+              onClick={() => setActiveId(isActive ? null : p.id)}
+              aria-label={`Show ${p.title}`}
+              aria-pressed={isActive}
+              className={cn(
+                "group absolute -translate-x-1/2 -translate-y-1/2 transition-[left,top] duration-700 ease-out",
+                isActive ? "z-20" : "z-10 hover:z-20",
+              )}
+              style={{ left: pos.x, top: pos.y }}
+            >
+              <span className="block animate-[pin-drop_.6s_cubic-bezier(.2,1.4,.4,1)_both]" style={{ animationDelay: `${0.4 + idx * 0.08}s` }}>
+                <span
+                  className={cn(
+                    "relative block size-10 overflow-hidden rounded-full shadow-lg transition-all duration-300 group-hover:scale-110",
+                    isActive ? "scale-125 ring-[3px] ring-ink" : "ring-[3px] ring-white",
+                  )}
+                >
+                  <Image src={p.images[0]} alt="" fill sizes="48px" className="object-cover" />
+                </span>
+                <span
+                  className={cn(
+                    "pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2 rounded-full px-1.5 py-px text-[9px] font-bold whitespace-nowrap shadow transition-colors",
+                    isActive ? "bg-ink text-white" : "bg-white text-ink",
+                  )}
+                >
+                  {p.yield}%
+                </span>
+              </span>
+              <span
+                className={cn(
+                  "pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap shadow-md ring-1 ring-line transition-all",
+                  isActive ? "opacity-0" : "translate-x-[-4px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
+                )}
+              >
+                {p.area} · {money(p.price, { short: true })}
+              </span>
+            </button>
+          );
+        })}
+
+        {active && card && (
+          <div
+            key={active.p.id}
+            className="absolute z-30 animate-[pop_.38s_cubic-bezier(.2,1.3,.4,1)]"
+            style={{
+              left: card.left,
+              top: card.top,
+              width: card.w,
+              transformOrigin: {
+                above: `${card.tail}px 100%`,
+                below: `${card.tail}px 0%`,
+                right: `0% ${card.tail}px`,
+                left: `100% ${card.tail}px`,
+              }[card.side],
+            }}
+          >
+            <PropertyCard p={active.p} onClose={() => setActiveId(null)} />
+            <span
+              className={cn(
+                "absolute size-3.5 rotate-45 bg-white",
+                card.side === "above" && "-bottom-1.5 -translate-x-1/2",
+                card.side === "below" && "-top-1.5 -translate-x-1/2",
+                card.side === "right" && "-left-1.5 -translate-y-1/2",
+                card.side === "left" && "-right-1.5 -translate-y-1/2",
+              )}
+              style={card.side === "above" || card.side === "below" ? { left: card.tail } : { top: card.tail }}
+            />
+          </div>
+        )}
+
+        <div className="pointer-events-none absolute inset-x-4 bottom-7 z-20 hidden items-end justify-between md:flex">
+          <div className="pointer-events-auto">
+            <LiveActivity />
+          </div>
+          <div className="pointer-events-auto hidden lg:block">
+            <MarketPulse />
+          </div>
+        </div>
 
         {filtered.length === 0 && (
           <div className="absolute top-1/2 left-1/2 z-20 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white/95 px-6 py-5 text-center shadow-lg ring-1 ring-line backdrop-blur">
