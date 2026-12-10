@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
@@ -14,7 +17,7 @@ export default function NotFound() {
           </span>
           <p className="mt-5 text-[12px] font-semibold tracking-widest text-muted uppercase">404 · Page not found</p>
           <h1 className="mt-2 text-[36px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">
-            We couldn&apos;t find that listing
+            We couldn&apos;t find that page
           </h1>
           <p className="mt-3 text-[14px] leading-relaxed text-muted">
             The page or property you&apos;re looking for may have moved or closed. Explore open Bangkok properties instead.

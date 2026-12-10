@@ -261,9 +261,9 @@ function ReturnsCalculator({ p }: { p: Property }) {
         {rows.map((r) => (
           <div key={r.y} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
             <span className="text-[10px] font-medium">{money(r.total, { short: true })}</span>
-            <div className="flex w-full flex-col overflow-hidden rounded-t-md" style={{ height: `${(r.total / maxTotal) * 100}%` }}>
-              <span className="bg-gain/80" style={{ flexGrow: r.income }} />
-              <span className="bg-ink" style={{ flexGrow: r.value }} />
+            <div className="flex w-full flex-col overflow-hidden rounded-t-md" style={{ height: `${((r.total / maxTotal) * 100).toFixed(2)}%` }}>
+              <span className="bg-gain/80" style={{ flexGrow: Math.round(r.income) }} />
+              <span className="bg-ink" style={{ flexGrow: Math.round(r.value) }} />
             </div>
             <span className="text-[10px] text-muted">{t(`Yr ${r.y}`, `ปี ${r.y}`)}</span>
           </div>

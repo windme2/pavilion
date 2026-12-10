@@ -14,8 +14,10 @@ export function ListingCard({
   p,
   compared,
   onToggleCompare,
+  eager,
 }: {
   p: Property;
+  eager?: boolean;
   compared?: boolean;
   onToggleCompare?: (id: string) => void;
 }) {
@@ -38,6 +40,7 @@ export function ListingCard({
           alt={p.title}
           fill
           sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 90vw"
+          preload={eager}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-x-2 top-2 z-10 flex items-center justify-between">

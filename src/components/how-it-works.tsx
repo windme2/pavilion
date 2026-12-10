@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Building2, PiggyBank, UserRoundCheck } from "lucide-react";
 import { LocalizedText } from "./localized-text";
 import { Money } from "./money";
@@ -37,10 +38,10 @@ const steps = [
 export function HowItWorks({ standalone = false }: { standalone?: boolean }) {
   const HeadingTag = standalone ? "h1" : "h2";
   return (
-    <section id="how" className={standalone ? "scroll-mt-16 bg-white py-14" : "scroll-mt-16 bg-white py-24"}>
+    <section id="how" className={standalone ? "scroll-mt-16 bg-white pt-14" : "scroll-mt-16 bg-white py-24"}>
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
         <div className="relative h-[460px] overflow-hidden rounded-3xl sm:h-[540px]">
-          <Image src="/images/int-2.jpg" alt="Modern living room in an investment property" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+          <Image src="/images/int-2.jpg" alt="Modern living room in an investment property" fill sizes="(min-width:1024px) 560px, 100vw" preload={standalone} className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
           {/* Clean grounded summary bar instead of floating animated cards */}
@@ -94,9 +95,9 @@ export function HowItWorks({ standalone = false }: { standalone?: boolean }) {
               </li>
             ))}
           </ol>
-          <a href="#join" className="mt-8 inline-flex min-h-6 items-center gap-1.5 text-[13px] font-medium underline-offset-4 hover:underline">
-            <LocalizedText en="Learn more about our process" th="เริ่มต้นสร้างบัญชีเลย" /> <ArrowUpRight className="size-4" />
-          </a>
+          <Link href="/faq" className="mt-8 inline-flex min-h-6 items-center gap-1.5 text-[13px] font-medium underline-offset-4 hover:underline">
+            <LocalizedText en="Read the FAQ" th="อ่าน FAQ" /> <ArrowUpRight className="size-4" />
+          </Link>
         </div>
       </div>
     </section>
