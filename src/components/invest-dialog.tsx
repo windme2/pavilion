@@ -75,7 +75,7 @@ export function InvestDialog({ propertyId, initialAmount, onClose }: { propertyI
 
       {step === "amount" && (
         <>
-          <div className="mt-6 rounded-2xl bg-canvas p-4">
+          <div className="mt-6 rounded-2xl bg-canvas p-4 focus-within:ring-2 focus-within:ring-ink">
             <label htmlFor="amount" className="text-[12px] text-muted">
               {t("Investment amount", "จำนวนเงินลงทุน")}
             </label>

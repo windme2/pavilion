@@ -165,7 +165,7 @@ export function Testimonials() {
             <span className="text-[32px] font-medium tracking-tight">4.9</span>
             <div className="text-left">
               <Stars />
-              <p className="mt-0.5 text-[11px] text-muted"><LocalizedText en="from 2,400+ verified reviews" th="จากรีวิวยืนยันตัวตนกว่า 2,400+ รายการ" /></p>
+              <p className="mt-0.5 text-[11px] text-muted"><LocalizedText en="from 2,400+ verified reviews" th="จากรีวิวยืนยันตัวตนกว่า 2,400 รายการ" /></p>
             </div>
           </div>
           <span className="hidden h-8 w-px bg-line sm:block" />

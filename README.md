@@ -15,7 +15,7 @@ Pavilion lets you own a slice of a Bangkok home from ฿10,000 and collect your 
 ## Features
 
 - The home page opens on a map of Bangkok with clustered pins that show each property's yield. Tapping a pin opens a card, and pins that sit close together are spread apart so none hide another.
-- Two demo accounts, one tap each: a fresh investor with ฿500,000 in demo funds, or a sample portfolio with three holdings and several months of rent already paid. Either one can be reset before opening.
+- Two demo accounts, one tap each: a fresh investor with ฿525,000 ($15,000) in demo funds, or a sample portfolio with three holdings and several months of rent already paid. Either one can be reset before opening.
 - The listings filter by area, type, value and minimum yield, and can show saved properties only. Search understands plain English and Thai, so "ทองหล่อ", "คอนโดสาทร" or "villa under $900K with 7%" all work.
 - Up to three properties can be compared side by side, and the comparison has its own link to share.
 - Each property page has a photo gallery, the financials and tenancy, an "if you invest" calculator and its spot on the map.

@@ -23,6 +23,7 @@ import {
   portfolioSummary,
   saleQuote,
   demoDate,
+  STARTING_WALLET,
   useStore,
   type Holding,
   type State,
@@ -42,13 +43,13 @@ const PALETTE = ["#121212", "#f0522d", "#2f9e44", "#c9a227", "#5b6cff", "#8c8c8c
 function SignedOut() {
   const { openAuth } = useUi();
   const { saved } = useStore();
-  const { t } = useLang();
+  const { t, money } = useLang();
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-16">
       <div className="rounded-[28px] bg-ink bg-[radial-gradient(circle_13rem_at_right_3rem_top_3rem,color-mix(in_srgb,var(--color-accent)_30%,transparent)_15%,transparent)] px-6 py-16 text-center text-white sm:px-12">
         <h1 className="relative text-[32px] leading-tight font-medium tracking-[-0.04em] sm:text-[44px]">{t("Your portfolio", "พอร์ตการลงทุนของคุณ")}</h1>
         <p className="relative mx-auto mt-3 max-w-[420px] text-[14px] text-white/70">
-          {t(`Log in to see your investments and simulated rental income. New accounts start with ${usd(500_000)} in demo funds.`, "เข้าสู่ระบบเพื่อดูทรัพย์ที่ลงทุนและรายได้ค่าเช่าจำลอง บัญชีใหม่เริ่มต้นด้วยเงินทดลอง ฿500,000")}
+          {t(`Log in to see your investments and simulated rental income. New accounts start with ${money(STARTING_WALLET)} in demo funds.`, `เข้าสู่ระบบเพื่อดูทรัพย์ที่ลงทุนและรายได้ค่าเช่าจำลอง บัญชีใหม่เริ่มต้นด้วยเงินทดลอง ${money(STARTING_WALLET)}`)}
         </p>
         <div className="relative mt-7 flex flex-col justify-center gap-2 sm:flex-row">
           <DemoLauncher className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-[13px] font-medium text-ink hover:bg-cream" />
