@@ -3,7 +3,10 @@ import { Portfolio } from "@/components/portfolio";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
-export const metadata: Metadata = { title: "My portfolio" };
+export const metadata: Metadata = {
+  title: "My portfolio",
+  description: "Track your Bangkok property holdings, rental income and wallet in one place.",
+};
 
 export default function PortfolioPage() {
   return (
