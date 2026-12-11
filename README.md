@@ -44,7 +44,7 @@ pnpm dev
 
 `pnpm build && pnpm start` for a production build, `pnpm lint` to lint.
 
-No environment variables are needed for local development. For link previews when deploying outside Vercel or using a custom domain, set `NEXT_PUBLIC_SITE_URL` to the site's public origin (for example, `https://pavilion.example.com`) before building. Vercel deployments can use the domain provided by Vercel automatically.
+No environment variables are needed for local development. For link previews, robots.txt and the sitemap when deploying outside Vercel or using a custom domain, set `NEXT_PUBLIC_SITE_URL` to the site's public origin (for example, `https://pavilion.example.com`) before building. Vercel deployments can use the domain provided by Vercel automatically.
 
 ## Notes
 

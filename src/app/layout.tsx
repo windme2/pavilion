@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Thai, Instrument_Serif, Inter_Tight, Kanit } from "next/font/google";
 import { AppProvider } from "@/components/app-provider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -28,13 +29,8 @@ const kanit = Kanit({
   style: "italic",
 });
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (vercelHost ? `https://${vercelHost}` : `http://localhost:${process.env.PORT || 3000}`),
-  ),
+  metadataBase: SITE_URL,
   title: { default: "Pavilion | Easily invest in real estate", template: "%s | Pavilion" },
   description:
     "Diversify your portfolio with secure, high-yield real estate properties.",
