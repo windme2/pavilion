@@ -4,12 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Briefcase, Building2, Play } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { actions, useStore } from "@/lib/store";
+import { actions, STARTING_WALLET, useStore } from "@/lib/store";
 import { Modal } from "./modal";
-import { usd } from "@/lib/utils";
 
 export function DemoLauncher({ className }: { className: string }) {
-  const { t } = useLang();
+  const { t, money } = useLang();
   const { user } = useStore();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -19,7 +18,7 @@ export function DemoLauncher({ className }: { className: string }) {
   const choices = [
     {
       name: t("Make your first investment", "ลองลงทุนครั้งแรก"),
-      description: t(`Start with ${usd(500_000)} in demo funds and choose a property.`, "เริ่มด้วยเงินทดลอง ฿500,000 แล้วเลือกทรัพย์ที่จะลงทุน"),
+      description: t(`Start with ${money(STARTING_WALLET)} in demo funds and choose a property.`, `เริ่มด้วยเงินทดลอง ${money(STARTING_WALLET)} แล้วเลือกทรัพย์ที่จะลงทุน`),
       icon: Building2,
       href: "/properties",
       signIn: actions.signInStarter,

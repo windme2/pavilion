@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { actions } from "@/lib/store";
-import { cn, usd } from "@/lib/utils";
+import { actions, STARTING_WALLET } from "@/lib/store";
+import { cn } from "@/lib/utils";
 import { Field, inputCls, Modal } from "./modal";
 import { LogoMark } from "./logo";
 
@@ -29,7 +29,7 @@ export function AuthDialog({
   onClose: () => void;
   onDone: (name: string) => void;
 }) {
-  const { t } = useLang();
+  const { t, money } = useLang();
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState(initialEmail ?? "");
@@ -78,8 +78,11 @@ export function AuthDialog({
       </h2>
       <p className="mt-1.5 text-[13px] text-muted">
         {isLogin
-          ? t("Use the same email on this browser to return to your portfolio.", "ใช้อีเมลเดิมในเบราว์เซอร์นี้เพื่อกลับไปยังพอร์ตของคุณ")
-          : t(`Start with ${usd(500_000)} in simulated funds.`, "เริ่มต้นด้วยเงินทดลอง ฿500,000")}
+          ? t(
+              `Use the same email on this browser to return to your portfolio. A new email opens a fresh demo account with ${money(STARTING_WALLET)}.`,
+              `ใช้อีเมลเดิมในเบราว์เซอร์นี้เพื่อกลับไปยังพอร์ตของคุณ อีเมลใหม่จะได้บัญชีทดลองใหม่พร้อมเงิน ${money(STARTING_WALLET)}`,
+            )
+          : t(`Start with ${money(STARTING_WALLET)} in simulated funds.`, `เริ่มต้นด้วยเงินทดลอง ${money(STARTING_WALLET)}`)}
       </p>
 
       <div className="mt-5 grid grid-cols-2 rounded-full bg-canvas p-1 text-[13px] font-medium">

@@ -29,7 +29,7 @@ export function Cta() {
           <p className="mx-auto mt-4 max-w-[440px] text-[15px] leading-relaxed text-white/75">
             <LocalizedText
               en={`Join 20,000+ investors earning passive income from real estate, starting at just ${usd(10_000)}.`}
-              th="ร่วมกับนักลงทุนกว่า 20,000+ คน สร้างรายได้ค่าเช่าจากอสังหาฯ เริ่มต้นเพียง ฿10,000"
+              th="ร่วมกับนักลงทุนกว่า 20,000 คน สร้างรายได้ค่าเช่าจากอสังหาฯ เริ่มต้นเพียง ฿10,000"
             />
           </p>
           {user ? (
@@ -45,7 +45,7 @@ export function Cta() {
                 e.preventDefault();
                 openAuth({ mode: "signup", email });
               }}
-              className="mx-auto mt-8 flex max-w-[440px] gap-2 rounded-full bg-white/15 p-1.5 ring-1 ring-white/25 backdrop-blur-md"
+              className="mx-auto mt-8 flex max-w-[440px] gap-2 rounded-full bg-white/15 p-1.5 ring-1 ring-white/25 backdrop-blur-md focus-within:ring-2 focus-within:ring-white"
             >
               <input
                 type="email"

@@ -112,7 +112,7 @@ function SearchField({
   className?: string;
 }) {
   return (
-    <label className={cn("relative flex min-w-0 flex-1 flex-col px-3 py-1 text-left sm:px-4", className)}>
+    <label className={cn("relative flex min-w-0 flex-1 flex-col rounded-xl px-3 py-1 text-left sm:px-4 has-[select:focus-visible]:ring-2 has-[select:focus-visible]:ring-ink", className)}>
       <span className="text-[11px] text-muted">{label}</span>
       <select
         value={value}
@@ -459,7 +459,7 @@ export function Hero() {
                 <Image key={s} src={s} alt="" width={20} height={20} className="size-5 rounded-full object-cover ring-2 ring-white" />
               ))}
             </span>
-            <LocalizedText en="Joined by 20K+ investors" th="นักลงทุนกว่า 20,000+ คน" />
+            <LocalizedText en="Joined by 20K+ investors" th="นักลงทุนกว่า 20,000 คน" />
           </span>
           <span className="flex items-center gap-1"><Star className="size-3.5 fill-amber-400 text-amber-400" /> <LocalizedText en="4.9 average rating" th="คะแนนเฉลี่ย 4.9" /></span>
           <span className="hidden sm:inline"><LocalizedText en="Title deeds held in trust" th="โฉนดถือครองผ่านทรัสต์อย่างปลอดภัย" /></span>

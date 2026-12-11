@@ -33,7 +33,8 @@ export type State = {
 };
 
 const KEY = "pavilion-demo-v1";
-const STARTING_WALLET = 500_000;
+/** New demo accounts start with ฿525,000, which is exactly $15,000 at the fixed ฿35 rate. */
+export const STARTING_WALLET = 525_000;
 const defaultKyc: KycProfile = { verified: false, riskLevel: "Balanced", idLast4: "" };
 
 const empty: State = {
