@@ -71,7 +71,7 @@ html[lang="th"] h2:not(:has(.localized-text)):not(:lang(en)) {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: #121212;
+  background: var(--color-accent);
   animation: pin-pulse 1.8s ease-out infinite;
   z-index: -1;
 }

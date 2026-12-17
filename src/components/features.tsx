@@ -48,8 +48,8 @@ export function Features() {
           <div>
             <p className="max-w-[380px] text-[15px] leading-relaxed text-muted">
               <LocalizedText
-                en="We do the heavy lifting: in-depth research, number-crunching and on-site inspections, so you only see properties built to perform."
-                th="เราดูทำเล ตรวจสภาพอาคารจริง และประเมินรายได้ค่าเช่า ให้คุณมีข้อมูลประกอบการตัดสินใจ"
+                en="Every home is walked through by a surveyor, valued independently and checked against real rents on its street. Most never make the list."
+                th="ทุกหลังผ่านการเดินตรวจโดยผู้สำรวจ ประเมินราคาโดยผู้ประเมินอิสระ และเทียบกับค่าเช่าจริงในซอยเดียวกัน ส่วนใหญ่ไม่ผ่านเข้ารายการ"
               />
             </p>
             <Link
@@ -139,7 +139,7 @@ export function Features() {
             </div>
           </article>
 
-          {/* Invest where it matters */}
+          {/* Neighborhoods on the rise */}
           <article className="group relative min-h-[300px] overflow-hidden rounded-[28px] lg:col-span-2">
             <Image
               src="/images/bld-2.jpg"
@@ -152,11 +152,11 @@ export function Features() {
             <div className="absolute inset-x-6 bottom-6 text-white">
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <h3 className="text-[20px] font-medium tracking-tight"><LocalizedText en="Invest where it matters" th="ลงทุนในทำเลศักยภาพสูง" /></h3>
+                  <h3 className="text-[20px] font-medium tracking-tight"><LocalizedText en="Neighborhoods on the rise" th="ย่านที่กำลังโต" /></h3>
                   <p className="mt-1.5 max-w-[320px] text-[12px] leading-relaxed text-white/75">
                     <LocalizedText
-                      en="We pinpoint high-demand, high-growth neighborhoods backed by live market data."
-                      th="คัดเลือกย่านที่ความต้องการเช่าสูงและราคาเติบโตต่อเนื่องจากข้อมูลตลาดจริง"
+                      en="Close to new train lines, offices and schools, where tenants are waiting and prices are still climbing."
+                      th="ใกล้รถไฟฟ้าสายใหม่ ออฟฟิศ และโรงเรียน มีคนรอเช่า และราคายังขยับขึ้นทุกปี"
                     />
                   </p>
                 </div>

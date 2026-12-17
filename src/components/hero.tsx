@@ -23,10 +23,10 @@ const CARD_H = 368;
 const headlineHouses = ["/images/house-8.jpg", "/images/house-1.jpg", "/images/house-6.jpg", "/images/house-2.jpg"];
 
 const activity = [
-  { name: "Ploy", amount: 25_000, property: "Thonglor Garden Villa", avatar: "/images/avatar-6.jpg" },
-  { name: "Krit", amount: 10_000, property: "Sathorn Sky Residence", avatar: "/images/avatar-2.jpg" },
-  { name: "Mint", amount: 50_000, property: "Chao Phraya Riverside Estate", avatar: "/images/avatar-7.jpg" },
-  { name: "Ton", amount: 15_000, property: "Ari Courtyard House", avatar: "/images/avatar-3.jpg" },
+  { name: "Ploy", amount: 25_000, property: "Thonglor Garden Villa", avatar: "/images/investor-5.jpg" },
+  { name: "Krit", amount: 10_000, property: "Sathorn Sky Residence", avatar: "/images/investor-2.jpg" },
+  { name: "Mint", amount: 50_000, property: "Chao Phraya Riverside Estate", avatar: "/images/investor-7.jpg" },
+  { name: "Ton", amount: 15_000, property: "Ari Courtyard House", avatar: "/images/investor-3.jpg" },
 ];
 
 type Layout = { stageW: number; stageH: number; ax: number; ay: number; ready: boolean };
@@ -91,11 +91,23 @@ function HeroHeading() {
   return (
     <h1 className="mx-auto max-w-[680px] animate-[fade-up_.7s_ease_both] text-[40px] leading-[1.06] font-medium tracking-[-0.035em] sm:text-[64px]">
       <LocalizedText
-        en={<>Easily Invest in Real Estate to Grow <HeadlineHouse index={index} /> Your Future</>}
-        th={<>ลงทุนอสังหาฯ ได้ง่ายๆ สร้าง <HeadlineHouse index={index} /> อนาคตที่มั่นคง</>}
+        en={<>Own a Slice of Bangkok, Earn <HeadlineHouse index={index} /> Every Month</>}
+        th={<>เป็นเจ้าของบ้านในกรุงเทพฯ <span className="whitespace-nowrap">รับ <HeadlineHouse index={index} /> ค่าเช่าทุกเดือน</span></>}
       />
     </h1>
   );
+}
+
+type Filters = { area: string; type: string; budget: string };
+
+function matches(p: (typeof properties)[number], f: Filters) {
+  if (f.area && p.area !== f.area) return false;
+  if (f.type && p.type !== f.type) return false;
+  if (f.budget) {
+    const b = BUDGETS.find((x) => x.id === f.budget);
+    if (b && (p.price < b.min || p.price >= b.max)) return false;
+  }
+  return true;
 }
 
 function SearchField({
@@ -179,7 +191,7 @@ function SearchBar({
         type="submit"
         aria-label={t("Focus map", "ดูบนแผนที่")}
         title={t("Focus map", "ดูบนแผนที่")}
-        className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition-all hover:scale-105 hover:bg-accent"
+        className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:scale-105 hover:bg-ink"
       >
         <Search className="size-4" />
       </button>
@@ -296,40 +308,22 @@ export function Hero() {
   const [layout, setLayout] = useState<Layout>({ stageW: 1200, stageH: 560, ax: 720, ay: 820, ready: false });
 
   const hasFilter = Boolean(area || type || budget);
-  const filtered = properties.filter((p) => {
-    if (area && p.area !== area) return false;
-    if (type && p.type !== type) return false;
-    if (budget) {
-      const b = BUDGETS.find((x) => x.id === budget);
-      if (b && (p.price < b.min || p.price >= b.max)) return false;
-    }
-    return true;
-  });
+  const filtered = properties.filter((p) => matches(p, { area, type, budget }));
 
-  const applyFilter = (next: { area?: string; type?: string; budget?: string }) => {
-    const nextArea = next.area ?? area;
-    const nextType = next.type ?? type;
-    const nextBudget = next.budget ?? budget;
+  const applyFilter = (next: Partial<Filters>) => {
+    const f: Filters = { area, type, budget, ...next };
     if (next.area !== undefined) setArea(next.area);
     if (next.type !== undefined) setType(next.type);
     if (next.budget !== undefined) setBudget(next.budget);
 
-    const nextList = properties.filter((p) => {
-      if (nextArea && p.area !== nextArea) return false;
-      if (nextType && p.type !== nextType) return false;
-      if (nextBudget) {
-        const b = BUDGETS.find((x) => x.id === nextBudget);
-        if (b && (p.price < b.min || p.price >= b.max)) return false;
-      }
-      return true;
-    });
+    const nextList = properties.filter((p) => matches(p, f));
 
-    if (nextArea || nextType || nextBudget) {
+    if (f.area || f.type || f.budget) {
       setActiveId(nextList[0]?.id ?? null);
-      if (nextArea && nextList.length > 0) setZoom((z) => Math.max(z, 1.2));
+      if (f.area && nextList.length > 0) setZoom((z) => Math.max(z, 1.2));
     } else {
       setZoom(layout.stageW < 640 ? 0.7 : 1);
-      setActiveId(layout.stageW >= 768 ? "p1" : null);
+      setActiveId(null);
     }
   };
 
@@ -347,8 +341,6 @@ export function Hero() {
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage) return;
-    // open a property by default on wide screens only; on phones it would hide the other pins
-    if (stage.clientWidth >= 768) setActiveId("p1");
     // phones show a narrow slice of the city, so start zoomed out a little
     if (stage.clientWidth < 640) setZoom(0.7);
     const measure = () =>
@@ -455,7 +447,7 @@ export function Hero() {
         <div className="mt-5 flex animate-[fade-up_.7s_ease_.3s_both] flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="flex -space-x-1.5">
-              {["/images/avatar-4.jpg", "/images/avatar-5.jpg", "/images/avatar-6.jpg"].map((s) => (
+              {["/images/investor-4.jpg", "/images/investor-5.jpg", "/images/investor-6.jpg"].map((s) => (
                 <Image key={s} src={s} alt="" width={20} height={20} className="size-5 rounded-full object-cover ring-2 ring-white" />
               ))}
             </span>
@@ -535,7 +527,7 @@ export function Hero() {
               if (nearest) setActiveId(nearest.id);
             }}
             aria-label={t(`Explore ${c.label} area`, `ดูทรัพย์ย่าน${areaName(c.label)}`)}
-            className="pin-pulse group absolute z-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-ink text-[12px] font-semibold text-white ring-4 ring-white/70 transition-[left,top,transform] duration-700 ease-out hover:scale-110"
+            className="pin-pulse group absolute z-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-accent text-[12px] font-semibold text-white ring-4 ring-white/70 transition-[left,top,transform] duration-700 ease-out hover:scale-110"
             style={{ left: pos.x, top: pos.y }}
           >
             {c.count}
@@ -619,7 +611,7 @@ export function Hero() {
           </div>
         )}
 
-        <div className="pointer-events-none absolute inset-x-4 bottom-7 z-20 hidden items-end justify-between md:flex">
+        <div className="pointer-events-none absolute inset-x-4 bottom-11 z-20 hidden items-end justify-between md:flex">
           <div className="pointer-events-auto">
             <LiveActivity />
           </div>

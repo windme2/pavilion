@@ -31,7 +31,7 @@ const kanit = Kanit({
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
-  title: { default: "Pavilion | Easily invest in real estate", template: "%s | Pavilion" },
+  title: { default: "Pavilion | Own a slice of Bangkok real estate", template: "%s | Pavilion" },
   description:
     "Diversify your portfolio with secure, high-yield real estate properties.",
   openGraph: { type: "website", siteName: "Pavilion" },

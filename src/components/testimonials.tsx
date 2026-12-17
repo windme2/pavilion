@@ -22,33 +22,36 @@ const columns: { mt: number; tiles: Tile[] }[] = [
 const reviews = [
   {
     quote:
-      "Pavilion made property investing feel effortless. I funded my first share of a rental home in ten minutes and the monthly payouts have been like clockwork.",
+      "I bought my first stake in a Thonglor villa on a Sunday evening. Rent has landed at the start of every month since, and I've never had to chase a tenant.",
     quoteTh:
-      "Pavilion ทำให้การลงทุนอสังหาฯ ง่ายมาก ผมเริ่มลงทุนทรัพย์แรกเสร็จใน 10 นาที และได้รับเงินค่าเช่าโอนเข้าตรงเวลาทุกเดือน",
-    name: "Daniel R.",
+      "ผมซื้อส่วนแบ่งแรกในวิลล่าย่านทองหล่อตอนเย็นวันอาทิตย์ ตั้งแต่นั้นค่าเช่าก็เข้าทุกต้นเดือน ไม่เคยต้องตามผู้เช่าเองเลย",
+    name: "Thanakorn S.",
+    nameTh: "ธนกร ส.",
     role: "Startup Founder",
     roleTh: "ผู้ก่อตั้งสตาร์ทอัป",
-    avatar: "/images/avatar-8.jpg",
+    avatar: "/images/investor-8.jpg",
   },
   {
     quote:
-      "I wanted real estate exposure without being a landlord. The due-diligence reports are clear and the dashboard shows exactly where my returns come from.",
+      "I could never have bought a condo in Sathorn on my own. Now I own a small piece of one, and my portfolio shows exactly how much rent each home has paid me.",
     quoteTh:
-      "อยากลงทุนอสังหาฯ โดยไม่ต้องคอยดูแลผู้เช่าเอง รายงานวิเคราะห์ชัดเจนมาก และหน้าพอร์ตก็แสดงที่มาของผลตอบแทนครบถ้วน",
-    name: "Maya L.",
+      "ลำพังตัวเองคงซื้อคอนโดย่านสาทรไม่ไหว ตอนนี้ได้เป็นเจ้าของส่วนหนึ่งแล้ว แถมหน้าพอร์ตยังบอกชัดว่าแต่ละหลังจ่ายค่าเช่าให้เท่าไหร่",
+    name: "Pornnapa P.",
+    nameTh: "พรนภา พ.",
     role: "UX Designer",
     roleTh: "นักออกแบบ UX",
-    avatar: "/images/avatar-6.jpg",
+    avatar: "/images/investor-6.jpg",
   },
   {
     quote:
-      "Love the variety of listings. Whether I want steady rental yield or long-term appreciation, there's always a property that fits my strategy.",
+      "I split my money between a riverside villa for rent and a Rama 9 house for growth. The income planner showed me what each mix would pay before I put in a baht.",
     quoteTh:
-      "ชอบที่มีทรัพย์ให้เลือกหลากหลาย ไม่ว่าจะเน้นกระแสเงินสดค่าเช่าสม่ำเสมอหรือเน้นมูลค่าเพิ่มระยะยาว ก็มีตัวเลือกตรงแผนตลอด",
-    name: "Grace T.",
+      "ฉันแบ่งเงินลงวิลล่าริมเจ้าพระยาเพื่อรับค่าเช่า กับบ้านย่านพระราม 9 เพื่อรอราคาขึ้น ใช้หน้าวางแผนรายได้ดูก่อนเลยว่าแต่ละแบบจะได้เท่าไหร่",
+    name: "Siriporn K.",
+    nameTh: "ศิริพร ก.",
     role: "Financial Analyst",
     roleTh: "นักวิเคราะห์การเงิน",
-    avatar: "/images/avatar-4.jpg",
+    avatar: "/images/investor-4.jpg",
   },
 ];
 
@@ -152,7 +155,7 @@ export function Testimonials() {
               <figcaption className="mt-5 flex items-center gap-3">
                 <Image src={r.avatar} alt={r.name} width={40} height={40} className="size-10 rounded-full object-cover" />
                 <div>
-                  <p className="text-[14px] font-semibold">{r.name}</p>
+                  <p className="text-[14px] font-semibold"><LocalizedText en={r.name} th={r.nameTh} /></p>
                   <p className="text-[12px] text-muted"><LocalizedText en={r.role} th={r.roleTh} /></p>
                 </div>
               </figcaption>
@@ -170,7 +173,7 @@ export function Testimonials() {
           </div>
           <span className="hidden h-8 w-px bg-line sm:block" />
           <div className="flex -space-x-2">
-            {["/images/avatar-1.jpg", "/images/avatar-2.jpg", "/images/avatar-3.jpg", "/images/avatar-5.jpg", "/images/avatar-7.jpg"].map((s) => (
+            {["/images/investor-1.jpg", "/images/investor-2.jpg", "/images/investor-3.jpg", "/images/investor-5.jpg", "/images/investor-7.jpg"].map((s) => (
               <Image key={s} src={s} alt="" width={32} height={32} className="size-8 rounded-full object-cover ring-2 ring-white" />
             ))}
             <span className="grid size-8 place-items-center rounded-full bg-ink text-[10px] font-semibold text-white ring-2 ring-white">

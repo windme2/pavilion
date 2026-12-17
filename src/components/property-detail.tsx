@@ -233,7 +233,7 @@ function LocationMap({ p }: { p: Property }) {
           />
         ))}
       </div>
-      <span className="pin-pulse absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white ring-4 ring-white">
+      <span className="pin-pulse absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-white ring-4 ring-white">
         <MapPin className="size-4" />
       </span>
       <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[12px] font-medium shadow-sm">{locationLabel(p, isTh)}</span>
