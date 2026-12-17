@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     "Diversify your portfolio with secure, high-yield real estate properties.",
   openGraph: { type: "website", siteName: "Pavilion" },
   twitter: { card: "summary_large_image" },
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
