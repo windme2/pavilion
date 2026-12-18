@@ -43,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${interTight.variable} ${ibmPlexThai.variable} ${instrumentSerif.variable} ${kanit.variable}`}
     >
       <body className="min-h-screen">

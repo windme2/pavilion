@@ -235,7 +235,8 @@ export function Browse() {
               <ListingCard
                 key={p.id}
                 p={p}
-                eager={i < 2}
+                // The whole first row (four cards on wide screens) is above the fold.
+                eager={i < 4}
                 compared={compareIds.includes(p.id)}
                 onToggleCompare={toggleCompare}
               />
