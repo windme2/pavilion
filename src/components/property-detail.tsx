@@ -221,7 +221,7 @@ function LocationMap({ p }: { p: Property }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={`${x}-${y}`}
-            src={`/map-bkk/${MAP_ZOOM}-${x}-${y}.png`}
+            src={`/map-bkk/${MAP_ZOOM}-${x}-${y}.webp`}
             alt=""
             width={256}
             height={256}

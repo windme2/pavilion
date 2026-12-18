@@ -19,7 +19,7 @@ export function Cta() {
   return (
     <section id="join" className="bg-white px-4 py-20 sm:px-6">
       <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[28px] px-6 py-20 text-center text-white sm:px-12 sm:py-28">
-        <Image src="/images/cta-bg.jpg" alt="" fill sizes="1200px" className="object-cover" />
+        <Image src="/images/cta-bg.webp" alt="" fill sizes="1200px" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/75" />
         <div className="relative">
           <p className="text-[12px] font-medium tracking-wide text-white/70 uppercase"><LocalizedText en="Start today" th="เริ่มต้นวันนี้" /></p>

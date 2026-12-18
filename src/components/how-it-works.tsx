@@ -41,7 +41,7 @@ export function HowItWorks({ standalone = false }: { standalone?: boolean }) {
     <section id="how" className={standalone ? "scroll-mt-16 bg-white pt-14" : "scroll-mt-16 bg-white py-24"}>
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
         <div className="relative h-[460px] overflow-hidden rounded-3xl sm:h-[540px]">
-          <Image src="/images/int-2.jpg" alt="Modern living room in an investment property" fill sizes="(min-width:1024px) 560px, 100vw" preload={standalone} className="object-cover" />
+          <Image src="/images/int-2.webp" alt="Modern living room in an investment property" fill sizes="(min-width:1024px) 560px, 100vw" preload={standalone} className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
           {/* Clean grounded summary bar instead of floating animated cards */}

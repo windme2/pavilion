@@ -9,14 +9,14 @@ type Tile = { src: string; h: number; alt: string };
 // Columns of the photo collage. The middle columns are short so the
 // headline can sit in the hollow beneath them, framed by the taller outer columns.
 const columns: { mt: number; tiles: Tile[] }[] = [
-  { mt: 40, tiles: [{ src: "/images/int-1.jpg", h: 170, alt: "Bright living room" }, { src: "/images/people-keys.jpg", h: 170, alt: "House keys" }] },
-  { mt: 20, tiles: [{ src: "/images/int-8.jpg", h: 120, alt: "Modern kitchen" }, { src: "/images/people-hand.jpg", h: 120, alt: "Handshake" }, { src: "/images/int-5.jpg", h: 120, alt: "Cozy apartment" }] },
-  { mt: 40, tiles: [{ src: "/images/house-2.jpg", h: 235, alt: "Glass villa" }] },
-  { mt: 0, tiles: [{ src: "/images/people-meet.jpg", h: 235, alt: "Investor meetup" }] },
-  { mt: 0, tiles: [{ src: "/images/house-6.jpg", h: 235, alt: "Palm courtyard estate" }] },
-  { mt: 40, tiles: [{ src: "/images/int-10.jpg", h: 235, alt: "Open-plan interior" }] },
-  { mt: 20, tiles: [{ src: "/images/bld-2.jpg", h: 120, alt: "City towers" }, { src: "/images/house-5.jpg", h: 120, alt: "Colonial home" }, { src: "/images/int-9.jpg", h: 120, alt: "Sunlit lounge" }] },
-  { mt: 40, tiles: [{ src: "/images/house-3.jpg", h: 170, alt: "Coastal villa" }, { src: "/images/int-4.jpg", h: 170, alt: "Reading nook" }] },
+  { mt: 40, tiles: [{ src: "/images/int-1.webp", h: 170, alt: "Bright living room" }, { src: "/images/people-keys.webp", h: 170, alt: "House keys" }] },
+  { mt: 20, tiles: [{ src: "/images/int-8.webp", h: 120, alt: "Modern kitchen" }, { src: "/images/people-hand.webp", h: 120, alt: "Handshake" }, { src: "/images/int-5.webp", h: 120, alt: "Cozy apartment" }] },
+  { mt: 40, tiles: [{ src: "/images/house-2.webp", h: 235, alt: "Glass villa" }] },
+  { mt: 0, tiles: [{ src: "/images/people-meet.webp", h: 235, alt: "Investor meetup" }] },
+  { mt: 0, tiles: [{ src: "/images/house-6.webp", h: 235, alt: "Palm courtyard estate" }] },
+  { mt: 40, tiles: [{ src: "/images/int-10.webp", h: 235, alt: "Open-plan interior" }] },
+  { mt: 20, tiles: [{ src: "/images/bld-2.webp", h: 120, alt: "City towers" }, { src: "/images/house-5.webp", h: 120, alt: "Colonial home" }, { src: "/images/int-9.webp", h: 120, alt: "Sunlit lounge" }] },
+  { mt: 40, tiles: [{ src: "/images/house-3.webp", h: 170, alt: "Coastal villa" }, { src: "/images/int-4.webp", h: 170, alt: "Reading nook" }] },
 ];
 
 const reviews = [
@@ -29,7 +29,7 @@ const reviews = [
     nameTh: "ธนกร ส.",
     role: "Startup Founder",
     roleTh: "ผู้ก่อตั้งสตาร์ทอัป",
-    avatar: "/images/investor-8.jpg",
+    avatar: "/images/investor-8.webp",
   },
   {
     quote:
@@ -40,7 +40,7 @@ const reviews = [
     nameTh: "พรนภา พ.",
     role: "UX Designer",
     roleTh: "นักออกแบบ UX",
-    avatar: "/images/investor-6.jpg",
+    avatar: "/images/investor-6.webp",
   },
   {
     quote:
@@ -51,7 +51,7 @@ const reviews = [
     nameTh: "ศิริพร ก.",
     role: "Financial Analyst",
     roleTh: "นักวิเคราะห์การเงิน",
-    avatar: "/images/investor-4.jpg",
+    avatar: "/images/investor-4.webp",
   },
 ];
 
@@ -128,7 +128,7 @@ export function Testimonials() {
         {/* Mobile: compact strip + heading */}
         <div className="md:hidden">
           <div className="grid grid-cols-3 gap-2">
-            {["/images/house-2.jpg", "/images/people-meet.jpg", "/images/int-10.jpg"].map((src, i) => (
+            {["/images/house-2.webp", "/images/people-meet.webp", "/images/int-10.webp"].map((src, i) => (
               <Image
                 key={src}
                 src={src}
@@ -173,7 +173,7 @@ export function Testimonials() {
           </div>
           <span className="hidden h-8 w-px bg-line sm:block" />
           <div className="flex -space-x-2">
-            {["/images/investor-1.jpg", "/images/investor-2.jpg", "/images/investor-3.jpg", "/images/investor-5.jpg", "/images/investor-7.jpg"].map((s) => (
+            {["/images/investor-1.webp", "/images/investor-2.webp", "/images/investor-3.webp", "/images/investor-5.webp", "/images/investor-7.webp"].map((s) => (
               <Image key={s} src={s} alt="" width={32} height={32} className="size-8 rounded-full object-cover ring-2 ring-white" />
             ))}
             <span className="grid size-8 place-items-center rounded-full bg-ink text-[10px] font-semibold text-white ring-2 ring-white">

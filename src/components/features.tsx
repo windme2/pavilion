@@ -142,7 +142,7 @@ export function Features() {
           {/* Neighborhoods on the rise */}
           <article className="group relative min-h-[300px] overflow-hidden rounded-[28px] lg:col-span-2">
             <Image
-              src="/images/bld-2.jpg"
+              src="/images/bld-2.webp"
               alt="City skyline"
               fill
               sizes="(min-width:1024px) 600px, 100vw"

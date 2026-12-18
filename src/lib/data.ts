@@ -42,7 +42,7 @@ export type Property = {
 export const properties: Property[] = [
   {
     id: "p1", title: "Thonglor Garden Villa", area: "Thonglor", location: "Thonglor, Bangkok", type: "Villa",
-    images: ["/images/house-1.jpg", "/images/int-1.jpg", "/images/int-8.jpg"],
+    images: ["/images/house-1.webp", "/images/int-1.webp", "/images/int-8.webp"],
     sqm: 420, beds: 4, baths: 4, price: 38_500_000, minInvest: 10_000, yield: 7.2, appreciation: 4.5, holdYears: 5, built: 2019,
     funded: 72, investors: 318, rating: 4.9, isNew: true, lat: 13.732, lon: 100.581,
     occupancy: 98, leaseRemaining: "26 months", tenantType: "Corporate executive",
@@ -57,7 +57,7 @@ export const properties: Property[] = [
   },
   {
     id: "p2", title: "Sathorn Sky Residence", area: "Sathorn", location: "Sathorn, Bangkok", type: "Condo",
-    images: ["/images/bld-3.jpg", "/images/int-7.jpg", "/images/int-4.jpg"],
+    images: ["/images/bld-3.webp", "/images/int-7.webp", "/images/int-4.webp"],
     sqm: 86, beds: 2, baths: 2, price: 14_200_000, minInvest: 10_000, yield: 6.4, appreciation: 3.8, holdYears: 5, built: 2021,
     funded: 54, investors: 204, rating: 4.8, lat: 13.72, lon: 100.53,
     occupancy: 96, leaseRemaining: "14 months", tenantType: "Expat finance lead",
@@ -72,7 +72,7 @@ export const properties: Property[] = [
   },
   {
     id: "p3", title: "Ari Courtyard House", area: "Ari", location: "Ari, Bangkok", type: "House",
-    images: ["/images/house-5.jpg", "/images/int-9.jpg", "/images/int-1.jpg"],
+    images: ["/images/house-5.webp", "/images/int-9.webp", "/images/int-1.webp"],
     sqm: 260, beds: 3, baths: 3, price: 22_900_000, minInvest: 10_000, yield: 6.8, appreciation: 5.2, holdYears: 6, built: 2016,
     funded: 88, investors: 412, rating: 4.9, isNew: true, lat: 13.7785, lon: 100.545,
     occupancy: 97, leaseRemaining: "19 months", tenantType: "Long-term family",
@@ -87,7 +87,7 @@ export const properties: Property[] = [
   },
   {
     id: "p4", title: "Bang Krachao Teak Retreat", area: "Bang Krachao", location: "Bang Krachao, Samut Prakan", type: "Teak House",
-    images: ["/images/house-4.jpg", "/images/int-4.jpg", "/images/int-5.jpg"],
+    images: ["/images/house-4.webp", "/images/int-4.webp", "/images/int-5.webp"],
     sqm: 210, beds: 3, baths: 2, price: 12_800_000, minInvest: 10_000, yield: 8.1, appreciation: 3.0, holdYears: 7, built: 2012,
     funded: 41, investors: 156, rating: 4.7, lat: 13.695, lon: 100.565,
     occupancy: 86, leaseRemaining: "Managed short-stay", tenantType: "Boutique hospitality",
@@ -102,7 +102,7 @@ export const properties: Property[] = [
   },
   {
     id: "p5", title: "On Nut Pool Villa", area: "On Nut", location: "On Nut, Bangkok", type: "Villa",
-    images: ["/images/house-7.jpg", "/images/int-6.jpg", "/images/int-8.jpg"],
+    images: ["/images/house-7.webp", "/images/int-6.webp", "/images/int-8.webp"],
     sqm: 340, beds: 4, baths: 3, price: 26_500_000, minInvest: 10_000, yield: 7.6, appreciation: 4.1, holdYears: 5, built: 2020,
     funded: 63, investors: 287, rating: 4.8, lat: 13.705, lon: 100.602,
     occupancy: 95, leaseRemaining: "22 months", tenantType: "Relocating family",
@@ -117,7 +117,7 @@ export const properties: Property[] = [
   },
   {
     id: "p6", title: "Chao Phraya Riverside Estate", area: "Khlong San", location: "Khlong San, Bangkok", type: "Villa",
-    images: ["/images/house-6.jpg", "/images/int-10.jpg", "/images/int-2.jpg"],
+    images: ["/images/house-6.webp", "/images/int-10.webp", "/images/int-2.webp"],
     sqm: 520, beds: 5, baths: 5, price: 62_000_000, minInvest: 20_000, yield: 8.9, appreciation: 4.8, holdYears: 7, built: 2018,
     funded: 93, investors: 530, rating: 5.0, lat: 13.731, lon: 100.508,
     occupancy: 100, leaseRemaining: "34 months", tenantType: "Diplomatic residence",
@@ -132,7 +132,7 @@ export const properties: Property[] = [
   },
   {
     id: "p7", title: "Rama 9 Modern Duplex", area: "Rama 9", location: "Rama 9, Bangkok", type: "House",
-    images: ["/images/house-2.jpg", "/images/int-2.jpg", "/images/int-10.jpg"],
+    images: ["/images/house-2.webp", "/images/int-2.webp", "/images/int-10.webp"],
     sqm: 280, beds: 3, baths: 3, price: 19_800_000, minInvest: 10_000, yield: 6.9, appreciation: 5.6, holdYears: 5, built: 2022,
     funded: 37, investors: 121, rating: 4.7, lat: 13.756, lon: 100.566,
     occupancy: 94, leaseRemaining: "16 months", tenantType: "Tech founder",
@@ -147,7 +147,7 @@ export const properties: Property[] = [
   },
   {
     id: "p8", title: "Ramkhamhaeng Family Home", area: "Bang Kapi", location: "Bang Kapi, Bangkok", type: "House",
-    images: ["/images/house-3.jpg", "/images/int-6.jpg", "/images/int-9.jpg"],
+    images: ["/images/house-3.webp", "/images/int-6.webp", "/images/int-9.webp"],
     sqm: 230, beds: 4, baths: 3, price: 11_900_000, minInvest: 10_000, yield: 7.4, appreciation: 3.4, holdYears: 5, built: 2014,
     funded: 79, investors: 342, rating: 4.8, lat: 13.765, lon: 100.64,
     occupancy: 96, leaseRemaining: "18 months", tenantType: "Local family",
@@ -162,7 +162,7 @@ export const properties: Property[] = [
   },
   {
     id: "p9", title: "Pinklao Riverside Condo", area: "Bang Phlat", location: "Bang Phlat, Bangkok", type: "Condo",
-    images: ["/images/bld-1.jpg", "/images/int-5.jpg", "/images/int-7.jpg"],
+    images: ["/images/bld-1.webp", "/images/int-5.webp", "/images/int-7.webp"],
     sqm: 72, beds: 2, baths: 1, price: 7_600_000, minInvest: 10_000, yield: 6.2, appreciation: 3.2, holdYears: 4, built: 2017,
     funded: 58, investors: 233, rating: 4.6, lat: 13.778, lon: 100.482,
     occupancy: 93, leaseRemaining: "12 months", tenantType: "Medical professional",
@@ -177,7 +177,7 @@ export const properties: Property[] = [
   },
   {
     id: "p10", title: "Ekkamai Loft Townhome", area: "Ekkamai", location: "Ekkamai, Bangkok", type: "House",
-    images: ["/images/house-8.jpg", "/images/int-3.jpg", "/images/int-1.jpg"],
+    images: ["/images/house-8.webp", "/images/int-3.webp", "/images/int-1.webp"],
     sqm: 245, beds: 3, baths: 3, price: 24_500_000, minInvest: 10_000, yield: 7.3, appreciation: 4.9, holdYears: 5, built: 2021,
     funded: 68, investors: 274, rating: 4.9, isNew: true, lat: 13.726, lon: 100.587,
     occupancy: 97, leaseRemaining: "20 months", tenantType: "Creative director",
@@ -192,7 +192,7 @@ export const properties: Property[] = [
   },
   {
     id: "p11", title: "Phrom Phong Park Suite", area: "Phrom Phong", location: "Phrom Phong, Bangkok", type: "Condo",
-    images: ["/images/bld-2.jpg", "/images/int-8.jpg", "/images/int-2.jpg"],
+    images: ["/images/bld-2.webp", "/images/int-8.webp", "/images/int-2.webp"],
     sqm: 112, beds: 2, baths: 2, price: 21_400_000, minInvest: 10_000, yield: 6.9, appreciation: 4.4, holdYears: 5, built: 2020,
     funded: 81, investors: 365, rating: 4.9, lat: 13.731, lon: 100.569,
     occupancy: 99, leaseRemaining: "24 months", tenantType: "Corporate lease",
@@ -207,7 +207,7 @@ export const properties: Property[] = [
   },
   {
     id: "p12", title: "Silom Heritage Condo", area: "Silom", location: "Silom, Bangkok", type: "Condo",
-    images: ["/images/bld-3.jpg", "/images/int-3.jpg", "/images/int-5.jpg"],
+    images: ["/images/bld-3.webp", "/images/int-3.webp", "/images/int-5.webp"],
     sqm: 94, beds: 2, baths: 2, price: 16_800_000, minInvest: 10_000, yield: 6.7, appreciation: 3.9, holdYears: 5, built: 2018,
     funded: 49, investors: 189, rating: 4.7, lat: 13.729, lon: 100.536,
     occupancy: 95, leaseRemaining: "15 months", tenantType: "Banking analyst",
@@ -222,7 +222,7 @@ export const properties: Property[] = [
   },
   {
     id: "p13", title: "Asok Executive Penthouse", area: "Asok", location: "Asok, Bangkok", type: "Condo",
-    images: ["/images/bld-1.jpg", "/images/int-10.jpg", "/images/int-4.jpg"],
+    images: ["/images/bld-1.webp", "/images/int-10.webp", "/images/int-4.webp"],
     sqm: 148, beds: 3, baths: 3, price: 31_200_000, minInvest: 15_000, yield: 7.5, appreciation: 4.2, holdYears: 5, built: 2022,
     funded: 62, investors: 298, rating: 4.8, isNew: true, lat: 13.739, lon: 100.561,
     occupancy: 96, leaseRemaining: "21 months", tenantType: "Regional VP",
@@ -237,7 +237,7 @@ export const properties: Property[] = [
   },
   {
     id: "p14", title: "Bang Na Resort Villa", area: "Bang Na", location: "Bang Na, Bangkok", type: "Villa",
-    images: ["/images/hero-villa.jpg", "/images/int-6.jpg", "/images/int-9.jpg"],
+    images: ["/images/hero-villa.webp", "/images/int-6.webp", "/images/int-9.webp"],
     sqm: 390, beds: 4, baths: 4, price: 29_400_000, minInvest: 10_000, yield: 7.8, appreciation: 4.6, holdYears: 6, built: 2023,
     funded: 44, investors: 172, rating: 4.8, lat: 13.668, lon: 100.625,
     occupancy: 94, leaseRemaining: "28 months", tenantType: "International school family",
@@ -252,7 +252,7 @@ export const properties: Property[] = [
   },
   {
     id: "p15", title: "Phaya Thai Garden Teak", area: "Phaya Thai", location: "Phaya Thai, Bangkok", type: "Teak House",
-    images: ["/images/cabin.jpg", "/images/int-5.jpg", "/images/int-1.jpg"],
+    images: ["/images/cabin.webp", "/images/int-5.webp", "/images/int-1.webp"],
     sqm: 235, beds: 3, baths: 3, price: 18_600_000, minInvest: 10_000, yield: 8.3, appreciation: 3.7, holdYears: 6, built: 2015,
     funded: 76, investors: 311, rating: 4.9, lat: 13.761, lon: 100.539,
     occupancy: 91, leaseRemaining: "Managed boutique lease", tenantType: "Design studio & stay",
@@ -267,7 +267,7 @@ export const properties: Property[] = [
   },
   {
     id: "p16", title: "Ladprao Courtyard Residence", area: "Ladprao", location: "Ladprao, Bangkok", type: "House",
-    images: ["/images/house-2.jpg", "/images/int-7.jpg", "/images/int-3.jpg"],
+    images: ["/images/house-2.webp", "/images/int-7.webp", "/images/int-3.webp"],
     sqm: 215, beds: 3, baths: 3, price: 13_400_000, minInvest: 10_000, yield: 7.1, appreciation: 4.3, holdYears: 5, built: 2020,
     funded: 53, investors: 215, rating: 4.7, lat: 13.806, lon: 100.562,
     occupancy: 95, leaseRemaining: "17 months", tenantType: "Young family",

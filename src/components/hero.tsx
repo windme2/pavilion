@@ -20,13 +20,13 @@ const ROWS = Array.from({ length: 7 }, (_, i) => Math.floor(CENTER.y) - 4 + i);
 const CARD_W = 288;
 const CARD_H = 368;
 
-const headlineHouses = ["/images/house-8.jpg", "/images/house-1.jpg", "/images/house-6.jpg", "/images/house-2.jpg"];
+const headlineHouses = ["/images/house-8.webp", "/images/house-1.webp", "/images/house-6.webp", "/images/house-2.webp"];
 
 const activity = [
-  { name: "Ploy", amount: 25_000, property: "Thonglor Garden Villa", avatar: "/images/investor-5.jpg" },
-  { name: "Krit", amount: 10_000, property: "Sathorn Sky Residence", avatar: "/images/investor-2.jpg" },
-  { name: "Mint", amount: 50_000, property: "Chao Phraya Riverside Estate", avatar: "/images/investor-7.jpg" },
-  { name: "Ton", amount: 15_000, property: "Ari Courtyard House", avatar: "/images/investor-3.jpg" },
+  { name: "Ploy", amount: 25_000, property: "Thonglor Garden Villa", avatar: "/images/investor-5.webp" },
+  { name: "Krit", amount: 10_000, property: "Sathorn Sky Residence", avatar: "/images/investor-2.webp" },
+  { name: "Mint", amount: 50_000, property: "Chao Phraya Riverside Estate", avatar: "/images/investor-7.webp" },
+  { name: "Ton", amount: 15_000, property: "Ari Courtyard House", avatar: "/images/investor-3.webp" },
 ];
 
 type Layout = { stageW: number; stageH: number; ax: number; ay: number; ready: boolean };
@@ -53,7 +53,7 @@ function MapBackground({ layout, zoom, centerTile }: { layout: Layout; zoom: num
         {ROWS.flatMap((y) =>
           COLS.map((x) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={`${x}-${y}`} src={`/map-bkk/${MAP_ZOOM}-${x}-${y}.png`} alt="" width={TILE} height={TILE} loading="lazy" decoding="async" className="block" />
+            <img key={`${x}-${y}`} src={`/map-bkk/${MAP_ZOOM}-${x}-${y}.webp`} alt="" width={TILE} height={TILE} loading="lazy" decoding="async" className="block" />
           )),
         )}
       </div>
@@ -447,7 +447,7 @@ export function Hero() {
         <div className="mt-5 flex animate-[fade-up_.7s_ease_.3s_both] flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="flex -space-x-1.5">
-              {["/images/investor-4.jpg", "/images/investor-5.jpg", "/images/investor-6.jpg"].map((s) => (
+              {["/images/investor-4.webp", "/images/investor-5.webp", "/images/investor-6.webp"].map((s) => (
                 <Image key={s} src={s} alt="" width={20} height={20} className="size-5 rounded-full object-cover ring-2 ring-white" />
               ))}
             </span>
